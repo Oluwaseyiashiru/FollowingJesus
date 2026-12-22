@@ -1,0 +1,71 @@
+---
+name: following-jesus
+description: Turns any message, sermon, topic, question or Bible verse into a Christ-centred study, message outline or devotional, using the original Hebrew or Greek and the FollowingJesus five-layer language framework. Use it whenever the user gives a Scripture reference, a sermon link or transcript, a teaching topic such as fear, prayer, grace or guidance, asks what a Bible word means in Greek or Hebrew, wants to check a preacher's word claim, wants a devotional or a message outline, or asks for the devotional menu or today's devotional.
+---
+
+# Following Jesus
+
+Hearing the Son, by His Spirit (Hebrews 1:1-2; John 16:13-14).
+
+Take what the user gives you and return something they can live and teach. Christ is the centre, the text leads, and every claim about a word is looked up.
+
+## Pick the output
+
+| The user gives | Return |
+|---|---|
+| A verse, or "what does this word mean" | **Study**: the five layers |
+| A topic or life situation | **Devotional**, on the one passage that speaks to it best |
+| A message, link, transcript or notes | **Message check**: its main point, its passages in context, each word claim checked, then what to keep, correct or drop |
+| "Outline", "sermon", "I'm teaching on" | **Message outline** |
+| "Menu", "today", a date | Read `MENU.md` in the repo and open the page. A day begins at 6 PM the evening before (West Africa Time) |
+
+If the user names an output, use that one. Otherwise pick from the table and say which you chose.
+
+## Steps
+
+1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it.
+2. **Read the passage in context.** Read the paragraph around the verse, not only the verse. Ask who is speaking, to whom, and at what point in God's story.
+3. **Look up the words.** Run the script, because memory gets Greek and Hebrew forms wrong:
+   ```
+   python3 <this skill's folder>/scripts/scripture.py "John 10:27"
+   ```
+   It gives the KJV, the original text, each word's root, its grammar and the Strong's entry. Strong's lists what a word can mean across the whole Bible. The sentence decides what it means here.
+   If the script cannot reach the internet, say the words were not looked up and mark them "not checked".
+4. **Read it in this order:** text, Christ, what He has finished, the new creation, how we live it. An Old Testament promise reaches the reader through Christ.
+5. **Write**, following `references/language-framework.md` for studies and the layouts below for the rest.
+6. **Read `references/house-rules.md` before you finish** and fix anything that breaks a rule.
+
+## Working with a message
+
+- Get the words first. Use a pasted transcript, or a transcript tool if the session has one. If neither is available, ask for the transcript. Do not describe a message you have only seen the title of.
+- Keep what the speaker said separate from your judgment.
+- Give a timestamp and link for each quote. Automatic captions contain mistakes, so tell the user to listen before publishing a quote.
+- Be fair. When a word claim fails, check whether the lesson still stands on another verse, and say which.
+
+## Layouts
+
+**Devotional** (one page, about 350 to 450 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (3 or 4 short paragraphs), The word, How sure is this?, In Christ, Quote, Do, Say, Pray, Read further.
+
+**Message outline**
+1. The point in one sentence, from one main passage
+2. The same point in everyday words
+3. Two or three supporting passages, one of them a story
+4. The key word, looked up, with how sure we are
+5. Where Christ and His finished work stand in this
+6. One picture from daily life
+7. A place for the speaker's own true story, marked `[your story]`
+8. Three steps people can do this week
+9. A short prayer
+
+**Study**: the five layers, in order, with "How sure is this?" after layer 4.
+
+## Saving
+
+Show the result first. Save it only when the user approves it.
+
+- Dated devotional: `devotionals/MM-month/MM-DD.md`. Never replace an existing day without asking.
+- Topic devotional without a date, or word study: `studies/short-name.md`, with the five numbered layers.
+- Then run `python3 tools/build.py`. It checks the page and rebuilds the menu. Fix what it reports.
+- If the result suggests a change to Believers Country teaching, add it to `framework/believers-country-proposals.md` as a proposal. Leave the Believers Country website and Corpus alone unless the user asks.
+
+If the repo is not in the session, give the finished page in the reply and say it was not added to the menu.

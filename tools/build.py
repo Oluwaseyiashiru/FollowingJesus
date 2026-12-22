@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Check every devotional and study, then rebuild MENU.md.   python3 tools/build.py
+
+Stops without touching MENU.md if a page breaks a rule, and says which page and why.
+"""
+import re, sys
+from calendar import month_name
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / ".claude/skills/following-jesus/scripts"))
+from scripture import bare, kjv, parse, words  # noqa: E402
+
+NEED = "date title scripture word topics situations quote_source sure".split()
+SURE = {"Settled", "Likely", "Disputed"}
+PARTS = ["## The word", "## In Christ", "## Quote", "## Do", "## Say", "## Pray"]
+LAYERS = [f"### {i}." for i in range(1, 6)]
+
+
+def load(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if not m:
+        return {}, text
+    return dict(l.split(": ", 1) for l in m[1].splitlines() if ": " in l), m[2]
+
+
+def problems(path, meta, body, study=False):
+    need = [k for k in NEED if not (study and k in ("date", "quote_source"))]
+    out = [f"missing '{k}'" for k in need if not meta.get(k)]
+    if out:
+        return out
+    if meta["sure"] not in SURE:
+        out.append(f"'sure' must be one of {sorted(SURE)}")
+    if not study and path.stem != meta["date"]:
+        out.append("the file name and date differ")
+    full = study or "full_study" in meta
+    out += [f"missing section {p!r}" for p in ([] if study else PARTS) + (LAYERS if full else []) if p not in body]
+    if "How sure is this?" not in body:
+        out.append("missing the 'How sure is this?' line")
+    try:
+        quoted = re.search(r"^> (.+?)$", body, re.M)[1]
+        clean = lambda s: re.sub(r"\W+", " ", s).strip().lower()
+        if clean(quoted) not in clean(kjv(meta["scripture"])):
+            out.append("the first quoted verse does not match the KJV")
+        found = {bare(w[0]) for w in words(meta["scripture"])}
+        out += [f"{w} is not in {meta['scripture']}" for w in meta["word"].split(", ") if bare(w) not in found]
+    except (ValueError, KeyError, TypeError) as e:
+        out.append(f"scripture check failed: {e}")
+    return out
+
+
+def main():
+    days = {p: load(p) for p in sorted((ROOT / "devotionals").glob("*/*.md"))}
+    studies = {p: load(p) for p in sorted((ROOT / "studies").glob("*.md")) if p.stem != "README"}
+    bad = {p: e for d, s in ((days, False), (studies, True)) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
+    if bad:
+        for p, e in bad.items():
+            print(f"{p.relative_to(ROOT)}: {'; '.join(e)}")
+        sys.exit(1)
+
+    link = lambda p, m: f"[{m['title']}]({p.relative_to(ROOT).as_posix()})"
+    lines = ["# Menu", "", "*Built by `tools/build.py`. Do not edit by hand.*", "",
+             f"**{len(days)} of 366 days written · {len(studies)} separate word studies**", "",
+             "[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · "
+             "[By Scripture](#by-scripture) · [Word studies](#word-studies)", "", "## By date"]
+    month = None
+    for p, (m, _) in days.items():
+        mm, dd = m["date"].split("-")
+        if mm != month:
+            month = mm
+            lines += ["", f"### {month_name[int(mm)]}", "", "| Day | Devotional | Scripture | Word |", "|---|---|---|---|"]
+        star = " ★" if "full_study" in m else ""
+        lines.append(f"| {int(dd)} | {link(p, m)}{star} | {m['scripture']} | {m['word']} |")
+    lines += ["", "★ = full five-layer study"]
+    both = {**days, **studies}
+    for head, key in (("By topic", "topics"), ("By life situation", "situations")):
+        idx = defaultdict(list)
+        for p, (m, _) in both.items():
+            for t in m[key].split(", "):
+                idx[t].append(link(p, m))
+        lines += ["", f"## {head}", ""] + [f"- **{t}:** {' · '.join(idx[t])}" for t in sorted(idx, key=str.lower)]
+    from scripture import NT, OT
+    order = [*OT, *NT]
+    key = lambda kv: (order.index(parse(kv[1][0]["scripture"])[0]), parse(kv[1][0]["scripture"])[1:])
+    lines += ["", "## By Scripture", ""] + [f"- {m['scripture']}: {link(p, m)}" for p, (m, _) in sorted(both.items(), key=key)]
+    lines += ["", "## Word studies", ""] + [f"- {link(p, m)} ({m['scripture']})" for p, (m, _) in studies.items()]
+    (ROOT / "MENU.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"All pages passed. MENU.md rebuilt: {len(days)} days, {len(studies)} studies.")
+
+
+if __name__ == "__main__":
+    main()

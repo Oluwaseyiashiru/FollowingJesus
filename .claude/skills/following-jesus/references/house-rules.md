@@ -1,0 +1,34 @@
+# House rules
+
+Taken from the CMI Master Leadership Corpus v2.1 and the choices made for this project.
+
+## Teaching
+- Scripture is primary. Christ is its centre. The New Creation shapes how a believer reads earlier promises.
+- Finished work first, response second. Never make obedience, giving, confession or feelings the price of life in Christ.
+- *Basileia* means reign or kingdom. "Country" is house language. Do not claim it is the translation.
+- *Christianos* is a biblical word. "Believer" is the house preference.
+- Hebrew letters, numbers and the calendar may illustrate. They do not prove doctrine.
+- The Spirit is a Person who makes Jesus known. Weigh any claimed word from God by Christ, Scripture, its fruit and mature believers.
+
+## Care for people
+- Health: pray, and never suggest delaying or stopping medical care.
+- Suffering: do not tell people that their words, thoughts or weak faith caused it.
+- Money: do not promise wealth. "Success" in Joshua 1:8 is wise obedience.
+- Confession agrees with what God has said. It is not a formula that makes things happen.
+- If someone is in danger or being abused, point them to real help as well as prayer.
+
+## Words
+- No word claim without a lookup.
+- A word's root or its parts do not settle its meaning. Usage and context do.
+- A grammatical tense supports a point. It rarely proves one alone.
+- Do not load every possible meaning into one verse.
+- Where scholars differ, say so in one line.
+
+## Quotes
+- Mix them: Pastor Poju Oyemade, the 2 Minutes messages, and older writers whose work is in the public domain.
+- Every quote needs a source someone can open. If you cannot find the source, leave the quote out.
+- Keep quotes from living speakers under about 25 words. A short summary written for a 2 Minutes episode is labelled "published episode summary", because it is not a transcript.
+
+## Style
+- Plain words and short sentences. Speak to one person.
+- Leave out invented stories. Use Scripture's own stories, or leave `[your story]`.
