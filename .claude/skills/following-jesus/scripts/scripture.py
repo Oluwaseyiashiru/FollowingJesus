@@ -59,6 +59,8 @@ def words(ref):
     """[(word as written, root or Strong's number, parsing)]. English verse numbers are converted to Hebrew ones."""
     book, ch, vs = parse(ref)
     if book in NT:
+        if (book, ch, vs) == ("2 Corinthians", 13, [14]):
+            vs = [13]  # Greek Bibles end this chapter at verse 13
         n = int(NT[book].split("-")[0]) - 60
         keys = {f"{n:02}{ch:02}{v:02}" for v in vs}
         rows = [l.split() for l in fetch(f"morphgnt/sblgnt/master/{NT[book]}-morphgnt.txt").splitlines()]
