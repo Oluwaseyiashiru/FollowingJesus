@@ -2,14 +2,28 @@
 import html
 import re
 from calendar import month_name
+from pathlib import PurePosixPath
+
+import journey
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
 WALK = ["In Christ", "Receive", "Meditate", "Say", "Do", "Pray", "For His glory"]
+PAGES = {"a-people-for-his-glory.md": "people.html", "building-a-country.md": "s/building-a-country.html"}
+WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
+
+
+def local(m):
+    """A link from one page in the repo to another becomes a link between the pages built from them."""
+    p = PurePosixPath(m[2])
+    if p.name in PAGES:
+        return f'<a href="../{PAGES[p.name]}">{m[1]}</a>'
+    return f'<a href="../s/{p.stem}.html">{m[1]}</a>'
 
 
 def inline(s):
     s = html.escape(s, quote=False)
+    s = re.sub(r"\[([^\]]+)\]\(((?!http)[^)\s]+\.md)\)", local, s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda m: f'<a href="{m[2].replace(chr(34), "%22")}">{m[1]}</a>', s)
     s = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
@@ -19,7 +33,7 @@ def inline(s):
 
 
 def render(md):
-    """The small part of Markdown these pages use: headings, quotes, paragraphs, lists nested once."""
+    """The small part of Markdown these pages use: headings, quotes, paragraphs, tables, lists nested once."""
     out = []
     for block in re.split(r"\n\s*\n", md.strip()):
         lines = block.split("\n")
@@ -30,6 +44,11 @@ def render(md):
                 out.append(render(block))
         elif block.startswith("> "):
             out.append(f"<blockquote>{inline(' '.join(l.lstrip('> ') for l in lines))}</blockquote>")
+        elif block.startswith("|"):
+            head, _, *body = [[inline(c.strip()) for c in l.strip("| ").split(" | ")] for l in lines]
+            cells = lambda row, t: "".join(f"<{t}>{c}</{t}>" for c in row)
+            out.append(f'<div class="table" tabindex="0"><table><thead><tr>{cells(head, "th")}</tr></thead><tbody>'
+                       + "".join(f"<tr>{cells(r, 'td')}</tr>" for r in body) + "</tbody></table></div>")
         elif re.match(r"(-|\d+\.) ", block):
             tag, items = "ul" if block[0] == "-" else "ol", ""
             for l in lines:
@@ -43,14 +62,16 @@ def render(md):
 
 def shell(title, body, here="", up="", attrs="", foot=""):
     nav = "".join(f'<a href="{up}{f}"{" aria-current=page" if f == here else ""}>{t}</a>'
-                  for f, t in (("index.html", "Today"), ("year.html", "The year"), ("people.html", "Why country")))
+                  for f, t in (("index.html", "Journey"), ("today.html", "Today"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14244a">
+<meta name="theme-color" content="#3a2a72">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:image" content="https://oluwaseyiashiru.github.io/FollowingJesus/docs/cover.png">
 <title>{html.escape(title)}</title>
 <link rel="icon" href="{up}icon.svg">
 <link rel="stylesheet" href="{up}site.css">
@@ -88,13 +109,15 @@ def day_page(meta, body, prev, nxt):
         if name in WALK:
             n = WALK.index(name) + 1
             extra = f'<p class="more">{inline(more)}</p>' if n == len(WALK) else ""
-            bands += f'<section class="dip d{n}"><div class="w">{render(p)}{extra}</div></section>\n'
+            told = render(p).replace("</h2>", f" <small>{WHEN[n - 1]}</small></h2>", 1)
+            bands += f'<section class="dip d{n}"><div class="w">{told}{extra}</div></section>\n'
         else:
             plain += f'\n<div class="part">{render(p)}</div>'
     foot = (f'<nav class="foot" aria-label="Other days"><div class="w"><a rel="prev" href="{prev["date"]}.html">Before: {inline(prev["title"])}</a>'
             f'<a rel="next" href="{nxt["date"]}.html">Next: {inline(nxt["title"])}</a></div></nav>')
     return shell(f'{meta["title"]} ({int(dd)} {month_name[int(mm)]})',
-                 f'<div class="w open">\n{opening}\n{plain}</div>\n{bands}', up="../", attrs=f' data-day="{meta["date"]}"', foot=foot)
+                 f'<div class="dusk"><div class="w open">\n{opening}</div>\n{journey.strip(int(mm))}</div>\n<div class="w told">{plain}</div>\n<div class="walk"><i class="trail"></i>{bands}</div>',
+                 up="../", attrs=f' class="day" data-day="{meta["date"]}"', foot=foot)
 
 
 def write(root, days, studies):
@@ -105,11 +128,9 @@ def write(root, days, studies):
     for i, (m, b) in enumerate(days.values()):
         (docs / "d" / f'{m["date"]}.html').write_text(day_page(m, b, metas[i - 1], metas[(i + 1) % len(metas)]), encoding="utf-8")
 
-    months, rows, cloth = "", "", ""
-    by = {m["date"]: m for m in metas}
+    months, rows = "", ""
     for mm in range(1, 13):
         mine = [m for m in metas if m["date"].startswith(f"{mm:02}")]
-        cloth += "".join(f'<i data-k="{mm:02}-{d:02}"></i>' if f"{mm:02}-{d:02}" in by else '<i class="gap"></i>' for d in range(1, 32))
         if not mine:
             continue
         months += f'<li><a href="#m{mm}">{month_name[mm]}</a></li>'
@@ -119,37 +140,53 @@ def write(root, days, studies):
             f'<span>{m["scripture"]}{", full study" if "full_study" in m else ""}</span></a></li>' for m in mine) + "</ol></section>"
     words = sorted({t for m in metas for k in ("topics", "situations") for t in m[k].split(", ")}, key=str.lower)
     options = "".join(f'<option value="{html.escape(w)}">' for w in words)
-    study = "".join(f'<li><a href="s/{p.stem}.html">{inline(m["title"])}</a> ({m["scripture"]})</li>' for p, (m, _) in studies.items())
-    (docs / "year.html").write_text(shell("The year", f"""<div class="w open year">
-<h1>The year</h1>
+    (docs / "year.html").write_text(shell("Find a day", f"""<div class="w open year">
+<h1>Find a day</h1>
 <label for="find">Find a day by topic, situation, verse or title</label>
 <input id="find" type="search" list="words" autocomplete="off"><datalist id="words">{options}</datalist>
 <p id="found" role="status"></p>
 <ul class="months">{months}</ul>
 {rows}
-<h2 style="margin-top:2.4rem">Separate word studies</h2><ul>{study}</ul>
 </div>""", "year.html"), encoding="utf-8")
 
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
         (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], f'<div class="w open">{render(b)}</div>', up="../"), encoding="utf-8")
+    country = (root / "framework/building-a-country.md").read_text(encoding="utf-8")
+    (docs / "s/building-a-country.html").write_text(shell("Building a country", f'<div class="w open">{render(country)}</div>', up="../"), encoding="utf-8")
+    study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
+    (docs / "studies.html").write_text(shell("Studies", f"""<div class="w open year">
+<h1>Studies</h1>
+<p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
+<section><ol><li><a href="s/building-a-country.html"><b>Building a country</b><span>Strategy, work and leadership, with Scripture beside each</span></a></li>{study}</ol></section>
+</div>""", "studies.html"), encoding="utf-8")
 
-    vision = (root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")
-    (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{render(vision)}</div>', "people.html"), encoding="utf-8")
+    vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
+    (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html"), encoding="utf-8")
 
-    (docs / "index.html").write_text(shell("Following Jesus", f"""<section class="today"><div class="w">
-<div id="today"><p class="date">Hearing the Son, by His Spirit</p><h1>Following Jesus</h1>
-<blockquote>God… hath in these last days spoken unto us by his Son.</blockquote><p><em>Hebrews 1:1-2, KJV</em></p></div>
-<a class="go" id="go" href="year.html">Open today's page</a>
-</div></section>
-<div class="w wide home">
-<h2>A people for His glory</h2>
-<p>Every page takes the same walk. See what Jesus has done. Receive it. Meditate on it. Say it. Do it. Then share it, so that we become a people who live like this together.</p>
-<p>Indigo cloth is dipped many times before the colour holds. A culture is made like that too, a little each day.</p>
-<a class="cloth" href="year.html" aria-label="The year. Choose any day">{cloth}</a>
-<p id="count" role="status"></p>
-<p><a href="people.html">Why we say country</a></p>
-</div>""", "index.html"), encoding="utf-8")
+    # today.html works out the date in the browser and opens that day's page
+    (docs / "today.html").write_text(shell("Today", '<div class="w open"><h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p></div>', attrs=' data-go'), encoding="utf-8")
+
+    (docs / "index.html").write_text(shell("Following Jesus", f"""<section class="sky" id="sky">
+<div class="say"><div id="say"><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p></div>
+<p class="act"><a class="go" id="go" href="today.html">Walk today's page</a></p></div>
+{journey.world()}
+<div class="ride"><button type="button" id="prev" aria-label="Place before">‹</button><button type="button" id="play" aria-pressed="false">Start walking</button><button type="button" id="next" aria-label="Next place">›</button>
+<input id="hour" type="range" min="0" max="1439" value="14" aria-label="Hour of the day"><p class="ticks" aria-hidden="true"><span>6 pm</span><span>midnight</span><span>6 am</span><span>noon</span><span>6 pm</span></p></div>
+</section>
+<section class="w wide places">
+<h2>One day with Him, round the clock</h2>
+<p>In Genesis a day starts with the evening. So does ours, at 6 pm. These twelve moments go once round the day, and one more person joins the road at each. Choose one and the world turns to it.</p>
+<ol id="places">{journey.day_list(html.escape)}</ol>
+<p class="fine">Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see".</p>
+</section>
+<section class="year-road">
+<div class="w wide"><h2>One year, one road</h2>
+<p>366 days run from the shore where He said "Follow me" to the City He lights. Each month passes a place in Scripture. Every stone is a day. Choose one to stop there.</p>
+<p id="count" role="status"></p></div>
+{journey.year_map(metas)}
+<p class="w wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
+</section>""", "index.html"), encoding="utf-8")
     (docs / ".nojekyll").touch()
-    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#14244a" d="M0 0h8v8H0z"/>'
-                                   '<path fill="#86a7d3" d="M1 1h2v2H1zM5 1h2v2H5zM1 5h2v2H1z"/><path fill="#f2b632" d="M5 5h2v2H5z"/></svg>\n', encoding="utf-8")
+    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#3a2a72" d="M0 0h32v32H0z"/><circle cx="16" cy="40" r="20" fill="#2f7d55"/>'
+                                   '<circle cx="16" cy="12" r="8" fill="#ffd257" opacity=".4"/><circle cx="16" cy="12" r="4.5" fill="#fff"/></svg>\n', encoding="utf-8")

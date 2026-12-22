@@ -9,3 +9,5 @@ Nothing here has been applied. Each item waits for your decision. Compared again
 | 3 | Mark the September Compendium in Drive as replaced by Corpus v2.1 | They disagree. The Drive copy renders Revelation 11:15 and Colossians 1:13 with "Country". Version 2.1 says not to teach that *basileia* translates as "country" | |
 | 4 | In the Drive copy, correct the line that calls summons the "more sure word of prophecy" (2 Peter 1:19) | In 2 Peter 1:19-21 that phrase is about the prophetic Scriptures. Version 2.1 does not use the verse this way | |
 | 5 | Use the *Follow Me* order as a discipleship path: come behind Him, let Him make you, then go | It is already your own teaching (2 Minutes, 21 to 23 December 2026), and it keeps His work ahead of ours | |
+| 6 | Open the Summons section with Mark 3:13-14, then Acts 13:2 | The same Greek verb, *proskaleomai*, is used in both. Jesus calls people to Himself first, then sends them. See the [summons study](../studies/summons.md) | |
+| 7 | Use the seven stages in [Building a country](building-a-country.md) as a leaders' plan | It puts the strategies you asked for in one order, each with Scripture and a first step | |

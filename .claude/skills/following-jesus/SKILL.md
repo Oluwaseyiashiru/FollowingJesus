@@ -23,7 +23,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
 
 ## Steps
 
-1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it.
+1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it. For what Pastor Poju has said on a topic, `sources/topics.md` links to the minute. Check who is speaking, because some uploads include guests.
 2. **Read the passage in context.** Read the paragraph around the verse, not only the verse. Ask who is speaking, to whom, and at what point in God's story.
 3. **Look up the words.** Run the script, because memory gets Greek and Hebrew forms wrong:
    ```
@@ -34,6 +34,14 @@ If the user names an output, use that one. Otherwise pick from the table and say
 4. **Read it in this order:** text, Christ, what He has finished, the new creation, how we live it. An Old Testament promise reaches the reader through Christ.
 5. **Write**, following `references/language-framework.md` for studies and the layouts below for the rest.
 6. **Read `references/house-rules.md` before you finish** and fix anything that breaks a rule.
+
+## Three subjects that already have a study
+
+Start from these rather than from memory, and add to them:
+
+- **Ministering to the Lord:** `studies/ministering-to-the-lord.md`. Praise answers an open door. It never opens the door.
+- **Summons** (a specific call, burden or instruction): `studies/summons.md`. He calls us to Himself before He sends us. Weigh every summons with its seven questions.
+- **Work, leadership, business and nation-building:** `framework/building-a-country.md`. Altar, company, culture, structure, work, gates, generations. No wealth promises.
 
 ## Working with a message
 
