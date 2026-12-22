@@ -56,7 +56,7 @@ def kjv(ref):
 
 
 def words(ref):
-    """[(word as written, root or Strong's number, parsing)]. Hebrew uses the Hebrew Bible's own numbering."""
+    """[(word as written, root or Strong's number, parsing)]. English verse numbers are converted to Hebrew ones."""
     book, ch, vs = parse(ref)
     if book in NT:
         n = int(NT[book].split("-")[0]) - 60
@@ -64,8 +64,11 @@ def words(ref):
         rows = [l.split() for l in fetch(f"morphgnt/sblgnt/master/{NT[book]}-morphgnt.txt").splitlines()]
         return [(r[3], r[6], f"{r[1]} {r[2]}") for r in rows if r[0] in keys]
     xml, out = fetch(f"openscriptures/morphhb/master/wlc/{OT[book]}.xml"), []
+    vmap = dict(re.findall(r'wlc="([^"]+)" kjv="([^"]+)"', fetch("openscriptures/morphhb/master/wlc/VerseMap.xml")))
+    vmap = {k.split("!")[0]: h.split("!")[0] for h, k in vmap.items()}
     for v in vs:
-        m = re.search(rf'<verse osisID="{OT[book]}\.{ch}\.{v}">(.*?)</verse>', xml, re.S)
+        here = vmap.get(f"{OT[book]}.{ch}.{v}", f"{OT[book]}.{ch}.{v}")
+        m = re.search(rf'<verse osisID="{re.escape(here)}">(.*?)</verse>', xml, re.S)
         if m:
             body = re.sub(r"<note.*?</note>", "", m[1], flags=re.S)
             for w in re.finditer(r"<w ([^>]*)>(.*?)</w>", body):
@@ -104,7 +107,7 @@ if __name__ == "__main__":
     except ValueError as e:
         sys.exit(str(e))
     if parse(ref)[0] in OT:
-        print("Note: some Hebrew verse numbers differ from English ones (many Psalms). Check that the texts match.\n")
+        print("Note: English verse numbers are used. A Hebrew Bible may number this verse differently.\n")
     if "--brief" not in sys.argv:
         for w, root, morph in ws:
             num, e = lexicon(root) if root != "-" else (None, None)
