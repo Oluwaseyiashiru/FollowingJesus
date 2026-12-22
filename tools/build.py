@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check every devotional and study, then rebuild MENU.md.   python3 tools/build.py
+"""Check every devotional and study, then rebuild MENU.md and the website in docs/.   python3 tools/build.py
 
-Stops without touching MENU.md if a page breaks a rule, and says which page and why.
+Stops without writing anything if a page breaks a rule, and says which page and why.
 """
 import re, sys
 from calendar import month_name
@@ -11,10 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".claude/skills/following-jesus/scripts"))
 from scripture import bare, kjv, parse, words  # noqa: E402
+import site_pages  # noqa: E402
 
 NEED = "date title scripture word topics situations quote_source sure".split()
 SURE = {"Settled", "Likely", "Disputed"}
-PARTS = ["## The word", "## In Christ", "## Quote", "## Do", "## Say", "## Pray"]
+PARTS = ["## The word", "## Quote", *(f"## {w}" for w in site_pages.WALK)]  # in this order
 LAYERS = [f"### {i}." for i in range(1, 6)]
 
 
@@ -37,6 +38,12 @@ def problems(path, meta, body, study=False):
         out.append("the file name and date differ")
     full = study or "full_study" in meta
     out += [f"missing section {p!r}" for p in ([] if study else PARTS) + (LAYERS if full else []) if p not in body]
+    if not study:
+        at = [body.find(f"\n{p}\n") for p in PARTS]
+        if at != sorted(at):
+            out.append("the daily walk is out of order")
+        if "**Already done.**" not in body:
+            out.append("missing the 'Already done' line")
     if "How sure is this?" not in body:
         out.append("missing the 'How sure is this?' line")
     try:
@@ -44,6 +51,10 @@ def problems(path, meta, body, study=False):
         clean = lambda s: re.sub(r"\W+", " ", s).strip().lower()
         if clean(quoted) not in clean(kjv(meta["scripture"])):
             out.append("the first quoted verse does not match the KJV")
+        if not study:
+            held = re.search(r"## Meditate\n\n\*\*\*(.+?)\*\*\*", body)
+            if not held or clean(held[1]) not in clean(kjv(meta["scripture"])):
+                out.append("the words to meditate on are not in the KJV verse")
         found = {bare(w[0]) for w in words(meta["scripture"])}
         out += [f"{w} is not in {meta['scripture']}" for w in meta["word"].split(", ") if bare(w) not in found]
     except (ValueError, KeyError, TypeError) as e:
@@ -87,7 +98,8 @@ def main():
     lines += ["", "## By Scripture", ""] + [f"- {m['scripture']}: {link(p, m)}" for p, (m, _) in sorted(both.items(), key=key)]
     lines += ["", "## Word studies", ""] + [f"- {link(p, m)} ({m['scripture']})" for p, (m, _) in studies.items()]
     (ROOT / "MENU.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"All pages passed. MENU.md rebuilt: {len(days)} days, {len(studies)} studies.")
+    site_pages.write(ROOT, days, studies)
+    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies)} studies.")
 
 
 if __name__ == "__main__":

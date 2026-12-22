@@ -3,10 +3,17 @@
 **Hearing the Son, by His Spirit.**
 *God... hath in these last days spoken unto us by his Son. (Hebrews 1:1-2)*
 
-A daily devotional and a study skill. Each page starts from the text, checks the key word in Hebrew or Greek, reads it in Christ and ends with something to do.
+We want to become a people for His glory and a people for His dealings. That is why this work says "country": by extension, it is what we mean by kingdom, a King with a people who are glad to live under Him. [Read why we say country](framework/a-people-for-his-glory.md).
 
-### [Open the menu](MENU.md)
-Find a page by date, topic, life situation or Scripture.
+### [Open the website](https://oluwaseyiashiru.github.io/FollowingJesus/)
+It opens on today's page. You can also [use the menu here](MENU.md) to find a page by date, topic, life situation or Scripture.
+
+## The daily walk
+Every page takes the same path, every day, until it becomes a culture:
+
+**In Christ** (what He has already done) → **Receive** → **Meditate** → **Say** → **Do** → **Pray** → **For His glory** (what it makes of us together)
+
+Read and receive in the evening. Meditate as you lie down. Say it as you rise. Do it on the way. Share it at the table. (Deuteronomy 6:7)
 
 ## Use the skill
 Open this repo in Claude Code and type:
@@ -35,11 +42,12 @@ A day begins at 6 PM the evening before (West Africa Time). There are 366 pages:
 ## What is where
 - `devotionals/` the daily pages
 - `studies/` word studies and claim checks
-- `framework/` proposals for Believers Country, waiting for a decision
+- `framework/` the vision, and proposals for Believers Country that are waiting for a decision
+- `docs/` the website. It is built from the pages, so edit the pages and not the HTML
 - `sources/` where the texts and quotes come from
 - `.claude/skills/following-jesus/` the skill, your language framework and the house rules
 
-After editing any page, run `python3 tools/build.py`. It checks the verse, the original words and the sections, then rebuilds the menu.
+After editing any page, run `python3 tools/build.py`. It checks the verse, the original words and the sections, then rebuilds the menu and the website.
 
 ## Please note
-This is personal study material. It is independent and is not endorsed by Pastor Poju Oyemade, The Covenant Nation or any writer quoted. Ask The Covenant Nation for permission before publishing or selling pages that quote Pastor Poju.
+This is personal study material. It is independent and is not endorsed by Pastor Poju Oyemade, The Covenant Nation or any writer quoted. It is not for sale.

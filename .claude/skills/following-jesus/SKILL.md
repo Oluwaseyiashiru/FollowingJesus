@@ -44,7 +44,17 @@ If the user names an output, use that one. Otherwise pick from the table and say
 
 ## Layouts
 
-**Devotional** (one page, about 350 to 450 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (3 or 4 short paragraphs), The word, How sure is this?, In Christ, Quote, Do, Say, Pray, Read further.
+**Devotional** (one page, about 350 to 450 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (3 or 4 short paragraphs), The word, How sure is this?, Quote, the daily walk, Read further.
+
+**The daily walk goes on every page.** It is one path and not a set of topics, because a culture is made of the same small things done daily. After the teaching, The word, How sure is this? and the Quote, use these headings in this order:
+
+1. `## In Christ`: how the text leads to Him, then `**Already done.**` with one sentence on what He has finished and its reference. Read that verse before you cite it.
+2. `## Receive`: one or two sentences on taking it as a gift, by the Spirit. This is not a task.
+3. `## Meditate`: two to eight words copied exactly from the day's KJV verse, as `***words***`, then one simple way to hold them.
+4. `## Say`: agree aloud with God.
+5. `## Do`: one small thing for today.
+6. `## Pray`
+7. `## For His glory`: what this makes of us together, a people for His glory and His dealings. Draw it from the passage.
 
 **Message outline**
 1. The point in one sentence, from one main passage
@@ -52,7 +62,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
 3. Two or three supporting passages, one of them a story
 4. The key word, looked up, with how sure we are
 5. Where Christ and His finished work stand in this
-6. One picture from daily life
+6. How to receive it, and the words to meditate on. Then one picture from daily life
 7. A place for the speaker's own true story, marked `[your story]`
 8. Three steps people can do this week
 9. A short prayer
@@ -65,7 +75,7 @@ Show the result first. Save it only when the user approves it.
 
 - Dated devotional: `devotionals/MM-month/MM-DD.md`. Never replace an existing day without asking.
 - Topic devotional without a date, or word study: `studies/short-name.md`, with the five numbered layers.
-- Then run `python3 tools/build.py`. It checks the page and rebuilds the menu. Fix what it reports.
+- Then run `python3 tools/build.py`. It checks the page and rebuilds the menu and the website in `docs/`. Fix what it reports.
 - If the result suggests a change to Believers Country teaching, add it to `framework/believers-country-proposals.md` as a proposal. Leave the Believers Country website and Corpus alone unless the user asks.
 
 If the repo is not in the session, give the finished page in the reply and say it was not added to the menu.

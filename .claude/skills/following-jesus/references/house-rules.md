@@ -5,7 +5,9 @@ Taken from the CMI Master Leadership Corpus v2.1 and the choices made for this p
 ## Teaching
 - Scripture is primary. Christ is its centre. The New Creation shapes how a believer reads earlier promises.
 - Finished work first, response second. Never make obedience, giving, confession or feelings the price of life in Christ.
-- *Basileia* means reign or kingdom. "Country" is house language. Do not claim it is the translation.
+- *Basileia* means reign or kingdom. "Country" is chosen house language: by extension it means the kingdom, a King and the people who gladly live under Him. Do not claim it is the translation. The Bible's own "country" is *patris*, a homeland (Hebrews 11:14-16).
+- The aim is a people for His glory and His dealings (Isaiah 43:21; Titus 2:14; 1 Peter 2:9). Every page ends by looking at us together.
+- Every page takes the daily walk: finished work, receive, meditate, say, do, for His glory. Do not leave a part for another day.
 - *Christianos* is a biblical word. "Believer" is the house preference.
 - Hebrew letters, numbers and the calendar may illustrate. They do not prove doctrine.
 - The Spirit is a Person who makes Jesus known. Weigh any claimed word from God by Christ, Scripture, its fruit and mature believers.

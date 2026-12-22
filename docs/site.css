@@ -1,0 +1,69 @@
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gentium-book-plus-greek-ext-400-normal.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gentium-book-plus-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gentium-book-plus-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gentium-book-plus-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gentium Book Plus';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/gentium-book-plus-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gentium Book Plus';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/gentium-book-plus-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/gentium-book-plus-greek-ext-700-normal.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/gentium-book-plus-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/gentium-book-plus-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gentium Book Plus';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/gentium-book-plus-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+/* The colours are steps of indigo dyeing: each part of the daily walk is one dip deeper. */
+:root{--cloth:#f6f8fc;--ink:#14244a;--soft:#4a5b83;--lamp:#f2b632;--line:#c9d6ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cloth);color:var(--ink);font:1.19rem/1.62 'Gentium Book Plus','Frank Ruhl Libre',Georgia,serif}
+[lang=he]{font-family:'Frank Ruhl Libre','Gentium Book Plus',serif;font-size:1.08em}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:.5rem;background:var(--lamp);color:var(--ink);padding:.4rem .8rem;z-index:2}
+.w{max-width:37rem;margin:0 auto;padding:0 1.35rem}
+.top{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;align-items:baseline;max-width:64rem;margin:0 auto;padding:1.1rem 1.35rem}
+.top a{text-decoration:none;padding:.45rem 0}.top a:hover,.top [aria-current]{text-decoration:underline}
+.top .name{font-weight:700;margin-right:auto}
+h1,h2,h3{line-height:1.12;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.5rem,9vw,4.3rem);letter-spacing:-.018em;margin:.15em 0 .45em}
+h2{font-size:1.62rem;margin:0 0 .6rem}
+h3{font-size:1.2rem;margin:2.2rem 0 .5rem}
+p,ul,ol{margin:0 0 1.05rem}
+li{margin-bottom:.35rem}li ul{margin:.25rem 0 .6rem;padding-left:1.1rem}
+.date{color:var(--soft);margin:0}
+blockquote{margin:0 0 1.1rem;font-size:1.13em}
+.open{padding-block:clamp(1.5rem,6vw,4rem) 2rem}
+.open h1+blockquote{font-size:clamp(1.42rem,4.6vw,1.85rem);line-height:1.36;margin-bottom:.5rem}
+.part{padding:1.4rem 0 1rem}
+.dip{padding:clamp(2.1rem,6vw,3.4rem) 0 clamp(1.3rem,4vw,2.4rem)}
+.dip p{font-size:1.06em}
+.d1{background:#e3ebf7}.d2{background:#c9d9ee}.d3{background:#a7c0e1}.d4{background:#86a7d3}
+.d5{background:#34548f}.d6{background:#243f78}.d7{background:#14244a}
+.d5,.d6,.d7,.foot{color:#f6f8fc}
+.d3 strong em,.d3 em strong{display:block;font-size:clamp(1.95rem,7.4vw,3.1rem);line-height:1.14;font-weight:400;margin:.1em 0 .25em}
+.d7 h2{color:var(--lamp)}
+.more{opacity:.85}
+.foot{background:var(--ink);border-top:1px solid #3b5288}
+.foot .w{padding-top:1.4rem;padding-bottom:2.4rem;display:flex;justify-content:space-between;gap:1.5rem}
+.foot a{padding:.5rem 0;flex:1}.foot a:last-child{text-align:right}
+.today{background:var(--ink);color:#f6f8fc;padding:clamp(1rem,5vw,3rem) 0 clamp(2.5rem,7vw,4rem)}
+.today .date{color:#c9d9ee}.today .w,.wide{max-width:52rem}
+.today blockquote{font-size:clamp(1.35rem,4.2vw,1.8rem);line-height:1.38;margin-bottom:.4rem}
+.go{display:inline-block;background:var(--lamp);color:var(--ink);font-weight:700;text-decoration:none;padding:.75rem 1.5rem;border-radius:3px;margin-top:.8rem}
+.go:hover{background:#ffcb55}
+.home{padding-block:2.6rem}
+.cloth{display:grid;grid-template-columns:repeat(31,1fr);gap:clamp(1px,.35vw,4px);margin:1.4rem 0 1rem;text-decoration:none}
+.cloth i{aspect-ratio:1;background:#d5e0f0}.cloth .gap{background:none}
+.cloth .seen{background:#243f78}.cloth .now{background:var(--lamp)}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+input{font:inherit;color:inherit;width:100%;padding:.7rem .9rem;border:2px solid var(--ink);border-radius:3px;background:#fff}
+.months{columns:4 6rem;list-style:none;padding:0;margin:1.2rem 0 0}.months a{display:block;padding:.3rem 0}
+.year section{padding-top:1.8rem}
+.year ol{list-style:none;padding:0}
+.year section li{margin:0;border-top:1px solid var(--line)}
+.year section li a{display:grid;grid-template-columns:2.2rem 1fr;gap:0 .6rem;padding:.55rem 0;text-decoration:none}
+.year section li a:hover b{text-decoration:underline}.year section li span{grid-column:2;color:var(--soft);font-size:.94em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:26rem){.top{column-gap:1.1rem}.top .name{flex-basis:100%}}
+@media print{.top,.foot,.skip{display:none}body{font-size:11pt}.dip{color:#000;background:none!important;padding:.6rem 0}.d7 h2{color:#000}}
