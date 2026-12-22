@@ -21,7 +21,7 @@ Open this repo in Claude Code and type:
 You see the result first. When you approve it, it is saved and the menu updates.
 
 ## The year
-A day begins at 6 PM the evening before (West Africa Time). There are 366 pages: 365 days, and 29 February for leap years.
+A day begins at 6 PM the evening before (West Africa Time). There are 366 pages: 365 days, and 29 February for leap years. All are written. Each month has four full studies (days 7, 14, 21 and 28).
 
 | Month | Theme | Month | Theme |
 |---|---|---|---|
