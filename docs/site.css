@@ -32,20 +32,21 @@ a:hover{text-decoration-thickness:2px}
 .menu{display:none;font:500 1rem/1 var(--plain);min-height:44px;padding:0 1.1rem;border:1px solid rgba(255,255,255,.7)}
 .top a{text-decoration:none;padding:.5rem 0;border-bottom:1px solid transparent}.top nav a:hover{border-color:#fff}.top [aria-current]{color:var(--lamp);border-color:var(--lamp)}
 .top .name{font:400 clamp(1.75rem,2.3vw,2.2rem)/1.1 var(--display);white-space:nowrap}
-h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;text-wrap:balance}
 h1{font-size:clamp(2.75rem,6.2vw,5.6rem);line-height:1;letter-spacing:-.012em;margin:0 0 1.6rem}
 h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;margin:0 0 .9rem}
 h3{font-size:1.5rem;line-height:1.25;margin:2.6rem 0 .7rem}
+h4{font-size:1.25rem;line-height:1.3;margin:2rem 0 .5rem}
 p,ul,ol{margin:0 0 1.15rem}p,blockquote{text-wrap:pretty}
 li{margin-bottom:.45rem}li ul{margin:.3rem 0 .8rem;padding-left:1.2rem}
-.date,.dusk p em{font:400 1.05rem/1.5 var(--plain)}.date{margin:0 0 .9rem}
+.date,.dusk p:not(.lead) em{font:400 1.05rem/1.5 var(--plain)}.date{margin:0 0 .9rem}
 blockquote{margin:0 0 1.2rem;font-size:1.06em;color:var(--lamp)}
 .go,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .go{display:inline-block;background:#fff;color:var(--night);text-decoration:none;padding:.6rem 1.35rem}
 .go:hover{background:var(--lamp)}
 .table{overflow-x:auto;margin:0 0 1.6rem}
-table{border-collapse:collapse;font-size:.95em;line-height:1.55;min-width:34rem}
-th,td{text-align:left;vertical-align:top;padding:.7rem 1.1rem .7rem 0;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;font:400 1rem/1.5 var(--plain);min-width:34rem}
+th{font-weight:500}th,td{text-align:left;vertical-align:top;padding:.7rem 1.1rem .7rem 0;border-bottom:1px solid var(--line)}
 [hidden]{display:none!important}
 
 /* The picture at the top of a page */
@@ -53,12 +54,7 @@ th,td{text-align:left;vertical-align:top;padding:.7rem 1.1rem .7rem 0;border-bot
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 60%;animation:near 9s cubic-bezier(.15,.6,.3,1) both}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(76deg,rgba(6,11,20,.78),rgba(6,11,20,.5) 38%,rgba(6,11,20,.06) 68%)}
 @keyframes near{from{transform:scale(1.09)}}
-body:not(.day)>.scene{height:29rem;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
-.open{padding-top:13.5rem;padding-bottom:5rem}
-/* the title stands under the name, the words in their own column */
-.open>h1{width:calc(100vw - 2*var(--edge));margin-left:calc(50% - 50vw + var(--edge))}
-.open>h1{margin-bottom:3rem;color:#fff}
-.open>h2{margin-top:3.6rem}
+body:not(.day)>.scene{height:38rem}
 
 /* The flight over the land */
 #hero{position:relative;height:100svh;min-height:38rem;overflow:hidden;color:#fff;background:var(--night) url(places/04.webp) 60% 60%/cover}
@@ -102,7 +98,7 @@ body:not(.day)>.scene{height:29rem;-webkit-mask:linear-gradient(#000 35%,transpa
 #places:not(:has(li:is(:hover,:focus-within))) .now :is(b,small),#places li:hover :is(b,small),#places:not(:has(li:hover)) li:focus-within :is(b,small){opacity:1;transition-delay:.25s}
 #places:not(:has(li:is(:hover,:focus-within))) .now span,#places li:hover span,#places:not(:has(li:hover)) li:focus-within span{opacity:0}}
 summary{width:fit-content;cursor:pointer;font:400 1rem/1.6 var(--plain);color:var(--soft)}summary:hover{color:#fff}
-details p{margin-top:.8rem;font-size:1rem}
+details ul{padding-left:1.2rem;margin-top:1rem}details small{color:var(--soft)}details p{margin-top:.8rem;font-size:1rem}
 cite,.at{color:var(--soft)}cite{font-style:normal;white-space:nowrap}
 q{quotes:none}
 
@@ -124,12 +120,14 @@ q{quotes:none}
 .what .at{font-size:1rem;color:#d9dce3}
 .end{position:relative;margin:0;padding-block:7rem 5rem}
 
-/* A day's page: the sky goes from this evening to the next */
-.dusk{min-height:min(48rem,88svh);padding:clamp(8rem,20svh,12rem) var(--edge) 4rem;color:#fff;text-shadow:0 1px 22px rgba(6,11,20,.6)}
+/* The title and first words on the picture. On a day's page the sky then goes from this evening to the next */
+.day .dusk{min-height:min(48rem,88svh)}
+.dusk{min-height:30rem;padding:clamp(8rem,20svh,12rem) var(--edge) 4rem;color:#fff;text-shadow:0 1px 22px rgba(6,11,20,.6)}
 .dusk>*{max-width:12em}.dusk>.date,.dusk>p{max-width:none;margin-bottom:.9rem}
-.dusk blockquote{max-width:27em;font-size:clamp(1.15rem,1.7vw,1.36rem);line-height:1.6;color:#fff;margin:0 0 .8rem}
-.dusk p em{font-style:normal}
-.told{padding-block:1rem 5rem}.told .part{padding-top:2.6rem}
+.dusk>h1:first-child{margin-top:2.475rem} /* where it would stand under a label */
+.dusk blockquote,.dusk>.lead{max-width:27em;font-size:clamp(1.15rem,1.7vw,1.36rem);line-height:1.6;color:#fff;margin:0 0 .8rem}
+.dusk p:not(.lead) em{font-style:normal}
+.told{padding-block:1rem 5rem}.told .part{padding-top:2.6rem}.told>h2:not(:first-child){margin-top:3.6rem}
 .walk{position:relative}
 .dip{padding:clamp(3.4rem,8vw,6.5rem) 0}
 .dip .w{max-width:62rem;padding-left:3.4rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.4rem 3rem}
@@ -143,7 +141,7 @@ q{quotes:none}
 .d6{background:linear-gradient(#2b4c6b,#335a7c 50%,#3d4a62)}
 .d7{background:linear-gradient(#3d4a62,#54343a 45%,#0b1018)}
 .d3 strong em,.d3 em strong{display:block;font:400 clamp(2.1rem,5vw,3.9rem)/1.08 var(--display);text-wrap:balance;color:var(--lamp)}
-.more{margin-top:1.4rem}
+.more,.foot,.months,label,small{font:400 1rem/1.6 var(--plain)}.more{margin-top:1.4rem}
 .trail{position:absolute;z-index:1;top:0;bottom:0;left:max(1.3rem,calc(50% - 30rem));border-left:1px solid rgba(255,226,176,.4)}
 .trail::after{content:"";position:absolute;left:-7px;top:calc(var(--p,0)*100% - 7px);width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 30px 13px rgba(255,205,120,.75)}
 .foot{background:var(--night)}
@@ -152,9 +150,9 @@ q{quotes:none}
 
 label{display:block;margin-bottom:.5rem}
 input[type=search]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:1px solid rgba(255,255,255,.75);border-radius:0;background:rgba(6,11,20,.6)}
-.months{columns:4 6rem;list-style:none;padding:0;margin:1.6rem 0 0}.months a{display:block;padding:.2rem 0}
+.months{columns:4 6rem;list-style:none;padding:0;margin:1.6rem 0 0}.months a{display:block;padding:.2rem 0}.parts{columns:2 14rem}
 .year section{padding-top:3rem}
-.year ol{list-style:none;padding:0}
+.year section ol{list-style:none;padding:0}
 .year section li{margin:0;border-top:1px solid var(--line)}
 .year section li a{display:grid;grid-template-columns:2.4rem 1fr;gap:0 .6rem;padding:.8rem 0;text-decoration:none;line-height:1.5}
 .year section b{font:400 1.3rem/1.35 var(--display)}
@@ -175,6 +173,7 @@ input[type=search]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:
 .bar{grid-template-columns:1fr auto;gap:.3rem 1rem;padding-bottom:1.1rem}.bar #hour{grid-column:1/-1;grid-row:1}.ctl{gap:.1rem}.ctl button{padding-inline:.5rem}#play{min-width:6rem;margin-right:.2rem}#clock{min-width:0;white-space:nowrap}
 #hero::after{background:linear-gradient(180deg,rgba(6,11,20,.62),rgba(6,11,20,.24) 52%,transparent 62%,rgba(6,11,20,.6))}
 .scene::after{background:linear-gradient(180deg,rgba(6,11,20,.62),rgba(6,11,20,.5) 44%,transparent 66%)}
+body:not(.day)>.scene img{object-position:38% 60%} /* the Light stands beside the words */
 .dip .w{grid-template-columns:minmax(0,1fr);gap:1.1rem}.dip h2 small{margin-top:.2rem}
 .what{width:50%}.what q{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}

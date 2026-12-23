@@ -1,6 +1,8 @@
 # A people for His glory
 
-*This people have I formed for myself; they shall shew forth my praise. (Isaiah 43:21)*
+> This people have I formed for myself; they shall shew forth my praise.
+
+*Isaiah 43:21, KJV*
 
 This is what the daily pages are for. We want to become a people for His glory and a people for His dealings: glad to be His, and willing to be shaped by His hands. The word "formed" in that verse is the potter's word.
 

@@ -1,16 +1,17 @@
 """Write the website in docs/ from the pages. Called by build.py after every page has passed."""
+import csv
 import html
 import re
 from calendar import month_name
 from pathlib import PurePosixPath
 
 import journey
-import study_page
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
 WALK = ["In Christ", "Receive", "Meditate", "Say", "Do", "Pray", "For His glory"]
 PAGES = {"a-people-for-his-glory.md": "people.html", "building-a-country.md": "s/building-a-country.html"}
+STUDIES = '<a href="../studies.html">Studies</a>'
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
 COLLECTIONS = {  # folder in the repo: the folder in docs/, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
@@ -68,7 +69,8 @@ def render(md):
 
 def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
     """scene is the month whose picture stands at the top of the page."""
-    nav = "".join(f'<a href="{up}{f}"{" aria-current=page" if f == here else ""}>{t}</a>'
+    mark = " aria-current=true" if up else " aria-current=page"  # a page inside a section marks the section it belongs to
+    nav = "".join(f'<a href="{up}{f}"{mark if f == here else ""}>{t}</a>'
                   for f, t in (("today.html", "Today"), ("index.html", "Journey"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
     sight = f'<div class="scene"><img src="{up}places/{scene:02}.webp" alt="" width="1600" height="1000"></div>\n' if scene else ""
     return f"""<!DOCTYPE html>
@@ -95,6 +97,31 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 </body>
 </html>
 """
+
+
+def opened(told, label=""):
+    """Any page that is not a day: its title and first words stand on the picture, as they do on a day, and the rest follows."""
+    h1, verse, ref, lead, rest = re.match(r"\s*(<h1>.*?</h1>)\s*(?:(<blockquote>.*?</blockquote>)\s*(<p>.*?</p>)|<p>(.*?)</p>)?(.*)", told, re.S).groups("")
+    label = label and f'<p class="date">{label}</p>\n'
+    lead = lead and f'<p class="lead">{lead}</p>'
+    return f'<div class="dusk">\n{label}{h1}\n{verse}{ref}{lead}</div>\n<div class="w told year">{rest}</div>'
+
+
+def ideology(text, days, videos):
+    """The long study of one teacher: links to its parts, his devotionals under their topics, and every video listed at the end.
+    days maps a topic to its list items."""
+    told, parts = render(text), ""
+    for head in re.findall(r"<h2>(.*?)</h2>", told):
+        at = re.sub(r"\W+", "-", head.lower()).strip("-")
+        parts += f'<li><a href="#{at}">{head}</a></li>'
+        told = told.replace(f"<h2>{head}</h2>", f'<h2 id="{at}">{head}</h2>')
+        if head in days:
+            told = re.sub(rf'(<h2 id="{at}">.*?)(?=\n<h2>|\Z)', lambda m: f'{m[1]}\n<section><h3>Devotionals</h3><ol>{"".join(days[head])}</ol></section>', told, count=1, flags=re.S)
+    told = told.replace("<h2 ", f'<ul class="months parts">{parts}</ul>\n<h2 ', 1)
+    if videos:
+        told += f"<details><summary>All {len(videos):,} videos</summary><ul>" + "".join(
+            f'<li><a href="{v["link"]}">{html.escape(v["title"])}</a> <small>{html.escape(", ".join(filter(None, (v["channel"], v["length"], v["note"]))))}</small></li>' for v in videos) + "</ul></details>"
+    return told
 
 
 def topic(path):
@@ -135,7 +162,7 @@ def day_page(meta, body, prev, nxt, scene=0, label=""):
             f'<a rel="next" href="{nxt["date"]}.html">Next: {inline(nxt["title"])}</a></div></nav>')
     return shell(f'{meta["title"]} ({re.sub("<.*?>", "", label)})',
                  f'<div class="dusk">\n{opening}</div>\n<div class="w told">{plain}</div>\n<div class="walk"><i class="trail"></i>{bands}</div>',
-                 up="../", attrs=attrs, foot=foot, scene=scene)
+                 "studies.html" if "data-day" not in attrs else "year.html", up="../", attrs=attrs, foot=foot, scene=scene)
 
 
 def write(root, days, studies, collections):
@@ -158,57 +185,47 @@ def write(root, days, studies, collections):
             f'<span>{m["scripture"]}{", full study" if "full_study" in m else ""}</span></a></li>' for m in mine) + "</ol></section>"
     words = sorted({t for m in metas for k in ("topics", "situations") for t in m[k].split(", ")}, key=str.lower)
     options = "".join(f'<option value="{html.escape(w)}">' for w in words)
-    (docs / "year.html").write_text(shell("Find a day", f"""<div class="w open year">
-<h1>Find a day</h1>
+    (docs / "year.html").write_text(shell("Find a day", opened(f"""<h1>Find a day</h1>
 <label for="find">Find a day by topic, situation, verse or title</label>
 <input id="find" type="search" list="words" autocomplete="off"><datalist id="words">{options}</datalist>
 <p id="found" role="status"></p>
 <ul class="months">{months}</ul>
-{rows}
-</div>""", "year.html", scene=1), encoding="utf-8")
+{rows}"""), "year.html", scene=1), encoding="utf-8")
 
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
-        (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], f'<div class="w open">{render(b)}</div>', up="../", scene=8), encoding="utf-8")
+        (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
     country = (root / "framework/building-a-country.md").read_text(encoding="utf-8")
-    (docs / "s/building-a-country.html").write_text(shell("Building a country", f'<div class="w open">{render(country)}</div>', up="../", scene=11), encoding="utf-8")
+    (docs / "s/building-a-country.html").write_text(shell("Building a country", opened(render(country), STUDIES), "studies.html", up="../", scene=11), encoding="utf-8")
     study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
     listed = "".join(f'<li><a href="{COLLECTIONS[f]["out"]}/index.html"><b>{COLLECTIONS[f]["name"]}</b><span>His ideology in his own words, and {len(p)} devotionals by topic</span></a></li>' for f, p in collections.items())
-    (docs / "studies.html").write_text(shell("Studies", f"""<div class="w open year">
-<h1>Studies</h1>
+    (docs / "studies.html").write_text(shell("Studies", opened(f"""<h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
 <section><ol><li><a href="s/building-a-country.html"><b>Building a country</b><span>Strategy, work and leadership, with Scripture beside each</span></a></li>{study}</ol></section>
-<section><h2>Collections</h2><ol>{listed}</ol></section>
-</div>""", "studies.html", scene=7), encoding="utf-8")
+<section><h2>Collections</h2><ol>{listed}</ol></section>"""), "studies.html", scene=7), encoding="utf-8")
 
     for folder, pages in collections.items():
         c = COLLECTIONS[folder]
         out, name, scene = docs / c["out"], c["name"], c["scene"]
         out.mkdir(exist_ok=True)
-        ideology = (root / folder / "ideology.md").read_text(encoding="utf-8")
-        if "videos" in c:  # this collection keeps the design of its own study page
-            with open(root / c["videos"], encoding="utf-8", newline="") as videos:
-                told = study_page.page(render, name, ideology, [(topic(p), m, b) for p, (m, b) in pages.items()], videos)
-        else:
-            told = shell(f"{name}: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=scene)
-        (out / "ideology.html").write_text(told, encoding="utf-8")
         pages, groups = list(pages.items()), {}
         for i, (p, (m, b)) in enumerate(pages):
             back = f'<a href="index.html">{name}</a>, {topic(p)}'
             (out / f"{p.stem}.html").write_text(day_page(m, b, pages[i - 1][1][0], pages[(i + 1) % len(pages)][1][0], scene, back), encoding="utf-8")
             groups.setdefault(topic(p), []).append(f'<li><a href="{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>')
-        (out / "index.html").write_text(shell(name, f"""<div class="w open year">
-<h1>{name}</h1>
+        (out / "index.html").write_text(shell(name, opened(f"""<h1>{name}</h1>
 <p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
 <section><ol><li><a href="ideology.html"><b>His ideology</b><span>{c["about"]}</span></a></li></ol></section>
-{"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in groups.items())}
-</div>""", up="../", scene=scene), encoding="utf-8")
+{"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in groups.items())}""", STUDIES), "studies.html", up="../", scene=scene), encoding="utf-8")
+        videos = list(csv.DictReader((root / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
+        told = ideology((root / folder / "ideology.md").read_text(encoding="utf-8"), groups, videos)
+        (out / "ideology.html").write_text(shell(f"{name}: his ideology", opened(told, f'<a href="index.html">{name}</a>'), "studies.html", up="../", scene=scene), encoding="utf-8")
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
-    (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html", scene=12), encoding="utf-8")
+    (docs / "people.html").write_text(shell("A people for His glory", opened(vision), "people.html", scene=12), encoding="utf-8")
 
     # today.html works out the date in the browser and opens that day's page
-    (docs / "today.html").write_text(shell("Today", '<div class="w open"><h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p></div>', attrs=' data-go', scene=1), encoding="utf-8")
+    (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=' data-go', scene=1), encoding="utf-8")
 
     (docs / "index.html").write_text(shell("Following Jesus", f"""<section id="hero">
 <canvas id="gl" role="img" aria-label="A flight over the real hills and lakes of Scripture. A company of small lights follows one Light along the road, as the sky turns from sunset to night, sunrise and day."></canvas><canvas id="ov" aria-hidden="true"></canvas>
