@@ -1,6 +1,6 @@
 ---
 name: following-jesus
-description: Turns any message, sermon, topic, question or Bible verse into a Christ-centred study, message outline or devotional, using the original Hebrew or Greek and the FollowingJesus five-layer language framework. Use it whenever the user gives a Scripture reference, a sermon link or transcript, a teaching topic such as fear, prayer, grace or guidance, asks what a Bible word means in Greek or Hebrew, wants to check a preacher's word claim, wants a devotional or a message outline, or asks for the devotional menu or today's devotional.
+description: Turns any message, sermon, topic, question or Bible verse into a Christ-centred study, message outline or devotional, using the original Hebrew or Greek and the FollowingJesus five-layer language framework. Use it whenever the user gives a Scripture reference, a sermon link or transcript, a teaching topic such as fear, prayer, grace or guidance, asks what a Bible word means in Greek or Hebrew, wants to check a preacher's word claim, wants a devotional or a message outline, asks for a Shabbat service note, or asks for the devotional menu or today's devotional.
 ---
 
 # Following Jesus
@@ -17,6 +17,7 @@ Take what the user gives you and return something they can live and teach. Chris
 | A topic or life situation | **Devotional**, on the one passage that speaks to it best |
 | A message, link, transcript or notes | **Message check**: its main point, its passages in context, each word claim checked, then what to keep, correct or drop |
 | "Outline", "sermon", "I'm teaching on" | **Message outline** |
+| "Shabbat", "service note", or a Shabbat date | **Shabbat service note**, following `references/shabbat-service-note.md` |
 | "Menu", "today", a date | Read `MENU.md` in the repo and open the page. A day begins at 6 PM the evening before (West Africa Time) |
 
 If the user names an output, use that one. Otherwise pick from the table and say which you chose.
@@ -32,7 +33,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
    It gives the KJV, the original text, each word's root, its grammar and the Strong's entry. Strong's lists what a word can mean across the whole Bible. The sentence decides what it means here.
    If the script cannot reach the internet, say the words were not looked up and mark them "not checked".
 4. **Read it in this order:** text, Christ, what He has finished, the new creation, how we live it. An Old Testament promise reaches the reader through Christ.
-5. **Write**, following `references/language-framework.md` for studies and the layouts below for the rest.
+5. **Write**, following `references/language-framework.md` for studies, `references/shabbat-service-note.md` for service notes, and the layouts below for the rest. For anything that will be preached or taught, read `references/message-craft.md` too.
 6. **Read `references/house-rules.md` before you finish** and fix anything that breaks a rule.
 
 ## Three subjects that already have a study
