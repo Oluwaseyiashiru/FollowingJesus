@@ -59,6 +59,13 @@ Open this repo in Claude Code and type:
 
 You see the result first. When you approve it, it is saved and the menu updates.
 
+For a full message to preach, shaped by Joseph Prince, Pastor Chris and Pastor Poju together:
+
+```
+/balanced-message forgiveness
+/balanced-message outline: money, for young adults
+```
+
 ## What is where
 - `devotionals/` the daily pages
 - `studies/` word studies and claim checks
@@ -69,6 +76,7 @@ You see the result first. When you approve it, it is saved and the menu updates.
 - `tools/scenery/` makes the land and the month pictures from open height measurements. The hills are drawn about twice their real height
 - `sources/` where the texts and quotes come from, and [where to listen, by topic](sources/topics.md)
 - `.claude/skills/following-jesus/` the skill, your language framework and the house rules
+- `.claude/skills/balanced-message/` the skill for full messages. Its `references/` folder holds copies of the two ideology studies and the topic links, so copy them again if you edit the originals
 
 After editing any page, run `python3 tools/build.py`. It checks the verse, the original words and the sections, then rebuilds the menu and the website.
 
