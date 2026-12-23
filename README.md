@@ -69,13 +69,14 @@ For a full message to preach:
 ## What is where
 - `devotionals/` the daily pages
 - `studies/` word studies and claim checks
+- `joseph-prince/`, `pastor-chris/`, `poju-oyemade/` one study of each teacher (`ideology.md`) and devotionals by topic. On the website they open only in the Priest Archive
 - `docs/archive.html` the Priest Archive: the studies and frameworks, locked with a code. `tools/archive.py` says how to rebuild it
 - `framework/` the vision and the frameworks
 - `docs/` the website. It is built from the pages, so edit the pages and not the HTML
 - `tools/scenery/` makes the land and the month pictures from open height measurements. The hills are drawn about twice their real height
 - `sources/` where the texts and quotes come from, and [where to listen, by topic](sources/topics.md)
 - `.claude/skills/following-jesus/` the skill, your language framework and the house rules
-- `.claude/skills/balanced-message/` the skill for full messages. Its `references/` folder holds copies of the two ideology studies and the topic links, so copy them again if you edit the originals
+- `.claude/skills/balanced-message/` the skill for full messages. Its `references/` folder holds copies of the three ideology studies and the topic links, so copy them again if you edit the originals
 
 After editing any page, run `python3 tools/build.py`. It checks the verse, the original words and the sections, then rebuilds the menu and the website.
 

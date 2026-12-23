@@ -10,9 +10,10 @@ if (page && !seen().includes(page)) {
 if ("go" in document.body.dataset) location.replace(`d/${dayKey()}.html`);
 
 // A day's page: the light goes down the road as you read.
-const trail = $(".trail");
-if (trail) {
+{
   const move = () => {
+    const trail = $(".trail"); // the archive puts a day on the page later
+    if (!trail) return;
     const b = trail.getBoundingClientRect();
     trail.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight * .45 - b.top) / b.height)));
   };

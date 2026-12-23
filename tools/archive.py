@@ -3,29 +3,29 @@
 The code is never stored in the repo. Put it in the ARCHIVE_CODE environment variable, or in a file named
 .archive-code (git ignores it), then run tools/build.py. Without the code, the locked page is left as it is.
 """
-import base64, html, json, os, re
+import base64, csv, html, json, os, re
 from pathlib import Path
 
-import study_page
+import site_pages as site
 
 ROUNDS = 600_000
 SKILL = ".claude/skills/balanced-message"
-GROUPS = [  # heading, [(file, title or None to use its own)]
-    ("Blueprints", [
+GROUPS = {  # heading: [(file, title or None to use its own)]. A teacher's name puts the files on that teacher's page
+    "Blueprints": [
         (f"{SKILL}/SKILL.md", "How a balanced message is built"),
         (f"{SKILL}/references/three-voices.md", "The three voices, and how they fit together"),
         (f"{SKILL}/references/language-framework.md", "The original-language framework"),
         ("framework/building-a-country.md", None),
         ("framework/believers-country-proposals.md", None),
-        (".claude/skills/following-jesus/references/house-rules.md", None)]),
-    ("Balanced messages", [
+        (".claude/skills/following-jesus/references/house-rules.md", None)],
+    "Balanced messages": [
         ("framework/messages/worry-philippians-4.md", "Hand It Over (worry)"),
-        ("framework/messages/healing-mark-5.md", "He Took Her by the Hand (healing)")]),
-    ("Pastor Poju Oyemade", [
+        ("framework/messages/healing-mark-5.md", "He Took Her by the Hand (healing)")],
+    "Pastor Poju Oyemade": [
         ("studies/ministering-to-the-lord.md", None),
         ("studies/hebrews-4-16-grace.md", None),
-        ("sources/topics.md", "Where to listen, by topic")]),
-]
+        ("sources/topics.md", "Where to listen, by topic")],
+}
 
 
 def normal(code):
@@ -56,35 +56,64 @@ def page_html(text, render):
     return "\n".join(out)
 
 
-def contents(root, collections, names, render):
-    own = {}
-    groups = [(h, [(Path(f).stem if Path(f).stem != "SKILL" else "blueprint", t, (root / f).read_text(encoding="utf-8")) for f, t in fs]) for h, fs in GROUPS]
-    for folder, pages in collections.items():
-        c = names[folder]
-        groups.append((c["name"], [(f"{c['out']}-ideology", "His ideology", (root / folder / "ideology.md").read_text(encoding="utf-8"))]
-                       + [(f"{c['out']}-{p.stem}", m["title"], b) for p, (m, b) in pages.items()]))
-        if "videos" in c:
-            told = [(p.parent.name.replace("-", " ").capitalize(), m, b) for p, (m, b) in pages.items()]
-            with open(root / c["videos"], encoding="utf-8", newline="") as videos:
-                own[c["name"]] = study_page.page(render, c["name"], groups[-1][1][0][2], told, videos)
-    ids = {i for _, items in groups for i, _, _ in items}
-    def fix(m):
-        up, stem, anchor = m[1], m[2], m[3] or ""
-        return f'href="#{stem}"' if stem in ids else f'href="{up}{stem}.html{anchor}"'
-    out = []
-    for h, items in groups:
-        done = []
-        for i, t, text in items:
-            body = page_html(text, render)
-            body = re.sub(r'href="\.\./archive\.html#([^"]+)"', r'href="#\1"', body)
-            body = re.sub(r'href="\.\./((?:\w+/)?)([\w-]+)\.html(#[^"]*)?"', fix, body)
-            body = re.sub(r"\A\s*<h1>(.*?)</h1>", "", body, count=1)
-            title = t or re.search(r"^# (.+)", text, re.M)[1]
-            done.append({"id": i, "title": title, "html": body})
-        if h in own:  # this study keeps its own page design
-            done[0] = {"id": done[0]["id"], "title": done[0]["title"], "page": own[h]}
-        out.append({"name": h, "items": done})
-    return json.dumps(out, ensure_ascii=False)
+def contents(root, collections):
+    """Every page of the archive, made with the same parts as the rest of the site: {id: title, picture, html}. "home" lists them."""
+    pages, home, prefix = {}, "", '<a href="#home">Priest Archive</a>'
+    row = lambda i, title, about="": f'<li><a href="#{i}"><b>{site.inline(title)}</b>{about and f"<span>{about}</span>"}</a></li>'
+
+    def add(i, title, body, scene, day=False, own=""):
+        """own is the short name of the collection a link points inside."""
+        def fix(m):
+            stem = m[2]
+            return next((f'href="#{k}"' for k in (stem, f"{own}-{stem}") if k in ids), f'href="{m[1]}{stem}.html{m[3] or ""}"')
+        body = re.sub(r'href="\.\./archive\.html#', 'href="#', body)
+        body = re.sub(r'href="\.\./((?:\w+/)?)([\w-]+)\.html(#[^"]*)?"', fix, body)
+        pages[i] = dict(title=title, scene=scene, day=day, html=body)
+
+    def files(group, back, scene):
+        rows = ""
+        for f, title in GROUPS[group]:
+            text = (root / f).read_text(encoding="utf-8")
+            title, _, about = (title or re.search(r"^# (.+)", text, re.M)[1]).partition(" · ")
+            body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, site.render), count=1)
+            add(name(f), title, site.opened(body, back), scene)
+            rows += row(name(f), title, about)
+        return rows
+
+    name = lambda f: "blueprint" if Path(f).stem == "SKILL" else Path(f).stem
+    ids = {"home", *(name(f) for fs in GROUPS.values() for f, _ in fs)}
+    for folder, days in collections.items():
+        out = site.COLLECTIONS[folder]["out"]
+        ids |= {out, f"{out}-ideology", *(f"{out}-{p.stem}" for p in days)}
+
+    for group in ("Blueprints", "Balanced messages"):
+        home += f"<section><h2>{group}</h2><ol>{files(group, prefix, 9)}</ol></section>"
+    teachers = ""
+    for folder, days in collections.items():
+        c = site.COLLECTIONS[folder]
+        out, title, scene = c["out"], c["name"], c["scene"]
+        back = f'{prefix}, <a href="#{out}">{title}</a>'
+        metas, topics = [m for m, _ in days.values()], {}
+        for i, (p, (m, b)) in enumerate(days.items()):
+            foot = site.beside(metas[i - 1], metas[(i + 1) % len(metas)], "Other pages", f"#{out}-{{}}")
+            add(f"{out}-{p.stem}", m["title"], site.day(m, b, f"{back}, {site.topic(p)}") + foot, scene, True)
+            topics.setdefault(site.topic(p), []).append(row(f"{out}-{p.stem}", m["title"], m["scripture"]))
+        videos = list(csv.DictReader((root / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
+        told = site.ideology((root / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
+        add(f"{out}-ideology", f"{title}: his ideology", site.opened(told, back), scene, own=out)
+        more = files(title, back, scene) if title in GROUPS else ""
+        add(out, title, site.opened(f"""<h1>{title}</h1>
+<p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
+<section><ol>{row(f"{out}-ideology", "His ideology", c["about"])}{more}</ol></section>
+{"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in topics.items())}""", prefix), scene)
+        teachers += row(out, title, f"His ideology in his own words, and {len(days)} devotionals by topic")
+    add("home", "Priest Archive", site.opened(f"""<h1>Priest Archive</h1>
+<p>The teachers, the blueprints and the finished messages.</p>
+<section><h2>Teachers</h2><ol>{teachers}</ol></section>{home}"""), 9)
+    clash = ids & {i for p in pages.values() for i in re.findall(r' id="([^"]+)"', p["html"])}
+    if clash:
+        raise SystemExit(f"These sections have the same name as an archive page: {clash}")
+    return json.dumps(pages, ensure_ascii=False)
 
 
 def key(c, salt):
@@ -105,21 +134,20 @@ def lock(c, text):
     return {k: base64.b64encode(v).decode() for k, v in (("salt", salt), ("iv", iv), ("data", data))}
 
 
-def write(root, collections, names, render, shell):
+def write(root, collections):
     docs, store = root / "docs", root / "docs/archive.json"
-    body = """<div class="w open year" id="gate">
-<h1>Priest Archive</h1>
-<form id="open"><label for="code">This page is locked. Enter the code to open it.</label>
+    gate = site.opened("""<h1>Priest Archive</h1>
+<p>This page is locked. Enter the code to open it.</p>
+<form id="open"><label for="code">Your code</label>
 <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
 <p><button type="submit" class="go">Open the archive</button></p>
-<p id="told" role="status"></p></form>
-</div>
-<div class="w open year" id="room" tabindex="-1" hidden></div>"""
-    (docs / "archive.html").write_text(shell("Priest Archive", body, scene=9, script='<script src="archive.js" defer></script>'), encoding="utf-8")
+<p id="told" role="status"></p></form>""", '<a href="studies.html">Studies</a>')
+    page = site.shell("Priest Archive", f'<div id="gate">{gate}</div>\n<div id="room" tabindex="-1" hidden></div>', "studies.html", scene=9, script='<script src="archive.js" defer></script>')
+    (docs / "archive.html").write_text(page.replace("aria-current=page", "aria-current=true"), encoding="utf-8")
     c = code(root)
     if not c:
         return "The archive code was not given, so the locked archive was left as it was."
-    text = contents(root, collections, names, render)
+    text = contents(root, collections)
     if store.exists():
         from cryptography.exceptions import InvalidTag
         try:
