@@ -12,6 +12,11 @@ WALK = ["In Christ", "Receive", "Meditate", "Say", "Do", "Pray", "For His glory"
 PAGES = {"a-people-for-his-glory.md": "people.html", "building-a-country.md": "s/building-a-country.html"}
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
+COLLECTIONS = {  # folder in the repo: the folder in docs/, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
+    "joseph-prince": dict(out="jp", name="Joseph Prince", scene=5, about="The one idea behind everything, and thirteen beliefs in his own words"),
+    "pastor-chris": dict(out="pc", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them"),
+}
+
 
 def local(m):
     """A link from one page in the repo to another becomes a link between the pages built from them."""
@@ -132,8 +137,8 @@ def day_page(meta, body, prev, nxt, scene=0, label=""):
                  up="../", attrs=attrs, foot=foot, scene=scene)
 
 
-def write(root, days, studies, prince):
-    """days, studies and prince map a path to (front matter, body)."""
+def write(root, days, studies, collections):
+    """days, studies and each collection map a path to (front matter, body)."""
     docs = root / "docs"
     (docs / "d").mkdir(parents=True, exist_ok=True)
     metas = [m for m, _ in days.values()]
@@ -167,27 +172,31 @@ def write(root, days, studies, prince):
     country = (root / "framework/building-a-country.md").read_text(encoding="utf-8")
     (docs / "s/building-a-country.html").write_text(shell("Building a country", f'<div class="w open">{render(country)}</div>', up="../", scene=11), encoding="utf-8")
     study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
+    listed = "".join(f'<li><a href="{COLLECTIONS[f]["out"]}/index.html"><b>{COLLECTIONS[f]["name"]}</b><span>His ideology in his own words, and {len(p)} devotionals by topic</span></a></li>' for f, p in collections.items())
     (docs / "studies.html").write_text(shell("Studies", f"""<div class="w open year">
 <h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
 <section><ol><li><a href="s/building-a-country.html"><b>Building a country</b><span>Strategy, work and leadership, with Scripture beside each</span></a></li>{study}</ol></section>
-<section><h2>Collections</h2><ol><li><a href="jp/index.html"><b>Joseph Prince</b><span>His ideology in his own words, and {len(prince)} devotionals by topic</span></a></li></ol></section>
+<section><h2>Collections</h2><ol>{listed}</ol></section>
 </div>""", "studies.html", scene=7), encoding="utf-8")
 
-    (docs / "jp").mkdir(exist_ok=True)
-    ideology = (root / "joseph-prince/ideology.md").read_text(encoding="utf-8")
-    (docs / "jp/ideology.html").write_text(shell("Joseph Prince: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=5), encoding="utf-8")
-    pages, groups = list(prince.items()), {}
-    for i, (p, (m, b)) in enumerate(pages):
-        back = f'<a href="index.html">Joseph Prince</a>, {topic(p)}'
-        (docs / "jp" / f"{p.stem}.html").write_text(day_page(m, b, pages[i - 1][1][0], pages[(i + 1) % len(pages)][1][0], 5, back), encoding="utf-8")
-        groups.setdefault(topic(p), []).append(f'<li><a href="{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>')
-    (docs / "jp/index.html").write_text(shell("Joseph Prince", f"""<div class="w open year">
-<h1>Joseph Prince</h1>
+    for folder, pages in collections.items():
+        c = COLLECTIONS[folder]
+        out, name, scene = docs / c["out"], c["name"], c["scene"]
+        out.mkdir(exist_ok=True)
+        ideology = (root / folder / "ideology.md").read_text(encoding="utf-8")
+        (out / "ideology.html").write_text(shell(f"{name}: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=scene), encoding="utf-8")
+        pages, groups = list(pages.items()), {}
+        for i, (p, (m, b)) in enumerate(pages):
+            back = f'<a href="index.html">{name}</a>, {topic(p)}'
+            (out / f"{p.stem}.html").write_text(day_page(m, b, pages[i - 1][1][0], pages[(i + 1) % len(pages)][1][0], scene, back), encoding="utf-8")
+            groups.setdefault(topic(p), []).append(f'<li><a href="{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>')
+        (out / "index.html").write_text(shell(name, f"""<div class="w open year">
+<h1>{name}</h1>
 <p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
-<section><ol><li><a href="ideology.html"><b>His ideology</b><span>The one idea behind everything, and thirteen beliefs in his own words</span></a></li></ol></section>
+<section><ol><li><a href="ideology.html"><b>His ideology</b><span>{c["about"]}</span></a></li></ol></section>
 {"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in groups.items())}
-</div>""", up="../", scene=5), encoding="utf-8")
+</div>""", up="../", scene=scene), encoding="utf-8")
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
     (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html", scene=12), encoding="utf-8")

@@ -4,7 +4,7 @@
 
 **366 of 366 days written · 3 separate word studies**
 
-[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · [By Scripture](#by-scripture) · [Word studies](#word-studies) · [Joseph Prince](#joseph-prince)
+[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · [By Scripture](#by-scripture) · [Word studies](#word-studies) · [Joseph Prince](#joseph-prince) · [Pastor Chris](#pastor-chris)
 
 ## By date
 
@@ -1526,3 +1526,13 @@ A separate collection. Start with [his ideology](joseph-prince/ideology.md).
 - **Leadership:** [Drink before you pour](joseph-prince/leadership/01-drink-before-you-pour.md) (Luke 10:39) · [My father's sheep](joseph-prince/leadership/02-my-father-s-sheep.md) (1 Samuel 17:34) · [Speak to the Rock](joseph-prince/leadership/03-speak-to-the-rock.md) (Numbers 20:8) · [Names over the heart](joseph-prince/leadership/04-names-over-the-heart.md) (Exodus 28:29)
 - **Peace and rest:** [Throw it](joseph-prince/peace-and-rest/01-throw-it.md) (1 Peter 5:7) · [You are not your thoughts](joseph-prince/peace-and-rest/02-you-are-not-your-thoughts.md) (2 Corinthians 10:5) · [He will not snuff you out](joseph-prince/peace-and-rest/03-he-will-not-snuff-you-out.md) (Isaiah 42:3) · [The fear under the fears](joseph-prince/peace-and-rest/04-the-fear-under-the-fears.md) (Hebrews 2:15)
 - **Wealth and provision:** [Blessed to bless](joseph-prince/wealth-and-provision/01-blessed-to-bless.md) (Genesis 12:2) · [Look at the supply](joseph-prince/wealth-and-provision/02-look-at-the-supply.md) (Philippians 4:19) · [A generous eye](joseph-prince/wealth-and-provision/03-a-generous-eye.md) (Luke 11:34) · [Save in the good years](joseph-prince/wealth-and-provision/04-save-in-the-good-years.md) (Genesis 41:34)
+
+## Pastor Chris
+
+A separate collection. Start with [his ideology](pastor-chris/ideology.md).
+
+- **Business:** [Why are you starting?](pastor-chris/business/01-why-are-you-starting.md) (Philippians 2:4) · [Built by wisdom](pastor-chris/business/02-built-by-wisdom.md) (Proverbs 24:3) · [Found faithful](pastor-chris/business/03-found-faithful.md) (1 Corinthians 4:2) · [Do it well](pastor-chris/business/04-do-it-well.md) (Proverbs 22:29) · [A need in front of you](pastor-chris/business/05-a-need-in-front-of-you.md) (Galatians 6:10)
+- **Devotional life:** [Keep it in your mouth](pastor-chris/devotional-life/01-keep-it-in-your-mouth.md) (Joshua 1:8) · [A quiet place](pastor-chris/devotional-life/02-a-quiet-place.md) (Mark 1:35) · [Refuse to worry](pastor-chris/devotional-life/03-refuse-to-worry.md) (Philippians 4:6) · [Called into friendship](pastor-chris/devotional-life/04-called-into-friendship.md) (1 Corinthians 1:9) · [Bread and cup](pastor-chris/devotional-life/05-bread-and-cup.md) (1 Corinthians 11:26)
+- **Faith:** [Have faith in God](pastor-chris/faith/01-have-faith-in-god.md) (Mark 11:22) · [Faith comes by hearing](pastor-chris/faith/02-faith-comes-by-hearing.md) (Romans 10:17) · [Only believe](pastor-chris/faith/03-only-believe.md) (Mark 5:36) · [Lift the shield](pastor-chris/faith/04-lift-the-shield.md) (Ephesians 6:16) · [What is already in you](pastor-chris/faith/05-what-is-already-in-you.md) (Philemon 1:6)
+- **Healing:** [By His stripes](pastor-chris/healing/01-by-his-stripes.md) (1 Peter 2:24) · [He saw her](pastor-chris/healing/02-he-saw-her.md) (Luke 13:12) · [Life for this body](pastor-chris/healing/03-life-for-this-body.md) (Romans 8:11) · [Pray for someone else](pastor-chris/healing/04-pray-for-someone-else.md) (James 5:16) · [The doctor and the Healer](pastor-chris/healing/05-the-doctor-and-the-healer.md) (Matthew 9:12)
+- **Wealth:** [The real blessing of Abraham](pastor-chris/wealth/01-the-real-blessing-of-abraham.md) (Galatians 3:14) · [Why we work](pastor-chris/wealth/02-why-we-work.md) (Ephesians 4:28) · [Oil in the house](pastor-chris/wealth/03-oil-in-the-house.md) (Proverbs 21:20) · [Money is not your mood](pastor-chris/wealth/04-money-is-not-your-mood.md) (Hebrews 13:5) · [She did it for love](pastor-chris/wealth/05-she-did-it-for-love.md) (2 Corinthians 9:7)

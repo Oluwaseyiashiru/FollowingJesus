@@ -63,6 +63,7 @@ You see the result first. When you approve it, it is saved and the menu updates.
 - `devotionals/` the daily pages
 - `studies/` word studies and claim checks
 - `joseph-prince/` a separate collection: [his ideology](joseph-prince/ideology.md) and 40 devotionals by topic
+- `pastor-chris/` a separate collection: [his ideology](pastor-chris/ideology.md) and 25 devotionals by topic
 - `framework/` the vision, [building a country](framework/building-a-country.md), and [proposals for Believers Country](framework/believers-country-proposals.md) with the decision on each
 - `docs/` the website. It is built from the pages, so edit the pages and not the HTML
 - `tools/scenery/` makes the land and the month pictures from open height measurements. The hills are drawn about twice their real height
@@ -72,4 +73,4 @@ You see the result first. When you approve it, it is saved and the menu updates.
 After editing any page, run `python3 tools/build.py`. It checks the verse, the original words and the sections, then rebuilds the menu and the website.
 
 ## Please note
-This is personal study material. It is independent and is not endorsed by Pastor Poju Oyemade, The Covenant Nation, Joseph Prince, New Creation Church or any writer quoted. It is not for sale.
+This is personal study material. It is independent and is not endorsed by Pastor Poju Oyemade, The Covenant Nation, Joseph Prince, New Creation Church, Pastor Chris Oyakhilome, Loveworld, Christ Embassy or any writer quoted. It is not for sale.
