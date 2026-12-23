@@ -63,7 +63,7 @@ def render(md):
 def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
     """scene is the month whose picture stands at the top of the page."""
     nav = "".join(f'<a href="{up}{f}"{" aria-current=page" if f == here else ""}>{t}</a>'
-                  for f, t in (("index.html", "Journey"), ("today.html", "Today"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
+                  for f, t in (("today.html", "Today"), ("index.html", "Journey"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
     sight = f'<div class="scene"><img src="{up}places/{scene:02}.webp" alt="" width="1600" height="1000"></div>\n' if scene else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -81,7 +81,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 </head>
 <body{attrs}>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="name" href="{up}index.html">Following Jesus</a><nav aria-label="Main">{nav}</nav></header>
+<header class="top"><a class="name" href="{up}index.html">Following Jesus</a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>{nav}</nav></header>
 {sight}<main id="main">
 {body}
 </main>
@@ -176,11 +176,12 @@ def write(root, days, studies):
 <div class="bar"><div class="ctl"><button type="button" id="play" aria-pressed="false">Walk on</button><button type="button" id="prev" aria-label="Back to the last place">Back</button><button type="button" id="next" aria-label="Next place">Next</button></div>
 <input id="hour" type="range" min="0" max="1439" value="0" aria-label="Hour of the day"><span id="clock"></span></div>
 </section>
-<section class="wide places">
-<h2>One day with Him, round the clock</h2>
-<p>In Genesis a day starts with the evening. So does ours, at 6 pm. These twelve moments go once round the day. Choose one and the road goes there.</p>
+<section class="places">
+<div class="wide"><h2>One day with Him</h2>
+<p>Our day starts in the evening, as it does in Genesis. Choose an hour to go there.</p></div>
 <ol id="places">{journey.day_list(html.escape)}</ol>
-<p class="fine">Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see". The land is drawn from measured heights, made about twice as tall so that you can see the hills.</p>
+<details class="wide"><summary>How we chose the hours</summary>
+<p>Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see". The land is drawn from measured heights, made about twice as tall so that you can see the hills.</p></details>
 </section>
 <section class="year-road">
 <div class="wide"><h2>One year, one road</h2>

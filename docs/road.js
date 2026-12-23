@@ -15,21 +15,21 @@ const mx = (lon) => (lon + 180) / 360,
   };
 // the twelve places are read from the list lower down the page
 const P = [...document.querySelectorAll("#places li")].map((li) => {
-  const [lat, lon, hd] = li.dataset.at.split(",").map(Number),
-    q = (s) => li.querySelector(s).textContent;
+  const d = li.dataset,
+    [lat, lon, hd] = d.at.split(",").map(Number);
   return {
     li,
-    m: +li.dataset.m,
+    m: +d.m,
     lat,
     hd,
     x: mx(lon),
     y: my(lat),
-    label: li.dataset.label,
-    known: "known" in li.dataset,
-    title: q("b"),
-    when: q("span"),
-    v: q("q"),
-    r: q("cite"),
+    label: d.label,
+    known: "known" in d,
+    title: li.querySelector("b").textContent,
+    when: d.when,
+    v: d.v,
+    r: d.r,
   };
 });
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -114,6 +114,8 @@ function say() {
   const k = near();
   P.forEach((p, i) => p.li.classList.toggle("now", i === k));
   if (opening || k === shown) return;
+  const row = $("#places"), li = P[k].li;
+  row.scrollTo({ left: li.offsetLeft - (row.clientWidth - li.offsetWidth) / 2 }); // on a phone the row of hours moves too
   shown = k;
   const p = P[k],
     b = $("#say");
@@ -513,7 +515,7 @@ function paint(s) {
     if (dd > 75 || (i !== cur && dd < 14)) return;
     const z = hgt(rg, p.x, p.y) - (dd * dd) / 12742,
       q = pr(X, Y, z);
-    if (!q || q[0] < 20 || q[0] > W - 90) return;
+    if (!q || q[0] < (i !== cur && W > 832 ? W * 0.52 : 20) || q[0] > W - 90) return;
     if (done.some((d) => Math.abs(d - q[0]) < 96)) return;
     done.push(q[0]);
     const l = i === cur ? Math.min(H * 0.13, 96) : Math.min(H * 0.08, 56);
