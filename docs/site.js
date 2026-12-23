@@ -46,7 +46,12 @@ if (find) {
 }
 
 // The app: keep the pages on this device, and offer to install where the browser allows it
-navigator.serviceWorker?.register(new URL("sw.js", document.currentScript.src)).catch(() => {});
+const worker = navigator.serviceWorker;
+worker?.register(new URL("sw.js", document.currentScript.src)).then((reg) => {
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+}).catch(() => {});
+// A changed site shows at once, but an open archive is left alone, or it would ask for the code again
+if (worker?.controller) worker.addEventListener("controllerchange", () => { if (!$("#room:not([hidden])")) location.reload(); });
 const app = $("#app");
 if (app) {
   app.hidden = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;

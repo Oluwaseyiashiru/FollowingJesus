@@ -15,7 +15,7 @@ SKILL = ".claude/skills/balanced-message"
 GROUPS = {  # heading: [(file, title or None to use its own)]. A teacher's name puts the files on that teacher's page
     "Blueprints": [
         (f"{SKILL}/SKILL.md", "How a balanced message is built"),
-        (f"{SKILL}/references/three-voices.md", "The three voices, and how they fit together"),
+        (f"{SKILL}/references/four-voices.md", "The four voices, and how they fit together"),
         (f"{SKILL}/references/language-framework.md", "The original-language framework"),
         ("framework/building-a-country.md", None),
         ("framework/believers-country-proposals.md", None),
