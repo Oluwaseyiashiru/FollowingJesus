@@ -171,8 +171,20 @@ def day_page(meta, body, prev, nxt):
                  attrs=f' class="day" data-day="{meta["date"]}"', foot=beside(prev, nxt), scene=int(mm))
 
 
-def write(root, days, studies, collections):
-    """days, studies and each collection map a path to (front matter, body)."""
+def full_study(name, m, body):
+    """A long study with every verse beside its Greek or Hebrew. study.js opens the verses and words."""
+    parts = "".join(f'<li><a href="#{at}">{head}</a></li>' for at, head in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
+    return shell(m["title"], opened(f"""<h1>{m["title"]}</h1>
+<p>{m["about"]}</p>
+<p class="how">Choose a verse to read it here. Choose an underlined word to see the Hebrew, Greek or Aramaic behind it. <button type="button" id="all" aria-pressed="false">Open every layer</button></p>
+<ul class="months parts">{parts}</ul>
+{body}""", f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8,
+                 attrs=f' class="full" data-study="{name}"', script='<script src="../study.js" defer></script>',
+                 foot='<dialog id="sheet" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>')
+
+
+def write(root, days, studies, full, collections):
+    """days, studies, full studies and each collection map a path to (front matter, body)."""
     docs = root / "docs"
     (docs / "d").mkdir(parents=True, exist_ok=True)
     metas = [m for m, _ in days.values()]
@@ -202,6 +214,9 @@ def write(root, days, studies, collections):
     for p, (m, b) in studies.items():
         (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
     study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
+    for p, (m, b) in full.items():
+        (docs / "s" / f"{p.stem}.html").write_text(full_study(p.stem, m, b), encoding="utf-8")
+        study += f'<li><a href="s/{p.stem}.html"><b>{m["title"]}</b><span>{m["about"]}. {m["scripture"]}</span></a></li>'
     (docs / "studies.html").write_text(shell("Studies", opened(f"""<h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
 <section><ol>{study}<li><a href="archive.html"><b>Priest Archive</b><span>Locked. Opens with a code</span></a></li></ol></section>"""), "studies.html", scene=7), encoding="utf-8")

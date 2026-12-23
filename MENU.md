@@ -2,7 +2,7 @@
 
 *Built by `tools/build.py`. Do not edit by hand.*
 
-**366 of 366 days written · 1 separate word studies**
+**366 of 366 days written · 5 separate studies**
 
 [By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · [By Scripture](#by-scripture) · [Word studies](#word-studies)
 
@@ -1501,3 +1501,7 @@
 ## Word studies
 
 - [Summons, When the Lord Calls You to Himself](studies/summons.md) (Mark 3:13)
+- [Follow Me](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/follow-me.html), what following Jesus means (Matthew 4:19)
+- [Meditate](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/meditate.html), what Scripture means, and how a Believer does it (Joshua 1:8)
+- [Mercy](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/mercy.html), what His mercy is, and how it meets us each morning (Lamentations 3:22-23)
+- [Talking to God in His language](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/tongues.html), what speaking in tongues is (Acts 2:4)

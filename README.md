@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/today.html">Today's page</a> &nbsp;&nbsp;
 <a href="MENU.md">Find a page</a> &nbsp;&nbsp;
-<a href="studies/summons.md">Summons</a>
+<a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/studies.html">Studies</a>
 </p>
 
 > God... hath in these last days spoken unto us by his Son. *(Hebrews 1:1-2)*
@@ -59,7 +59,7 @@ You see the result first. When you approve it, it is saved and the menu updates.
 
 ## What is where
 - `devotionals/` the daily pages
-- `studies/` word studies and claim checks
+- `studies/` word studies and claim checks. `studies/full/` holds the long ones (Follow Me, Meditate, Mercy, Tongues), in NASB 1995. Their verses and words are in `docs/s/*.json`
 - `docs/archive.html` the Priest Archive: the studies and frameworks, locked with a code. Their text is in a private repo. `tools/archive.py` says how to rebuild it
 - `framework/` the vision and the frameworks
 - `docs/` the website. It is built from the pages, so edit the pages and not the HTML

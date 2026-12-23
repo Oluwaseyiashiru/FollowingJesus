@@ -176,6 +176,50 @@ input[type=search]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:
 body:not(.day)>.scene img{object-position:38% 60%} /* the Light stands beside the words */
 .dip .w{grid-template-columns:minmax(0,1fr);gap:1.1rem}.dip h2 small{margin-top:.2rem}
 .what{width:50%}.what q{display:none}}
+/* A full study: each verse beside its Greek or Hebrew, and a sheet that opens verses and words */
+.full{--b:#9fc6ee}
+.full :is(.ref,.wd){padding:0;text-align:left;line-height:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.full .ref{color:var(--lamp);text-decoration-color:rgba(243,207,141,.45)}
+.full .wd{text-decoration-style:dotted;text-decoration-color:rgba(236,232,224,.6)}
+.full :is(.ref,.wd):hover{text-decoration:underline solid 2px}
+.how,.how button,.lab,.c-lang,.c-bear,.c-fn,.c-alt,.c-lab2,.sources,.steps,.note,.kjv,.extra,.caution,.whole,.pill,.fn,.lit,.def,.c-x,.xl,.bar2,.il{font:400 1rem/1.6 var(--plain)}
+.how,.lab,.c-lang,.c-bear,.c-fn,.c-alt,.sources,.c-x,.xl,.kjv,.caution,.whole,.fn{color:var(--soft)}
+.how button{display:block;margin-top:1rem;padding:.6rem 1.1rem;min-height:46px;color:#fff;border:1px solid var(--line)}.how button:hover{border-color:#fff}
+.nb{white-space:nowrap}.nb button{white-space:normal}
+.full i{font-style:normal}
+.full .told>h2{padding-top:1.5rem}
+.steps{list-style:none;padding:0;margin:2.6rem 0}.steps li{padding:.8rem 0;margin:0;border-top:1px solid var(--line)}.steps b{display:block;font:400 1.3rem/1.35 var(--display)}
+.card{margin:2.4rem calc((min(41rem,100vw) - min(62rem,100vw))/2) 2.8rem;padding:1.3rem 0 .4rem;border-top:1px solid var(--line)}
+.c-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.2rem;margin-bottom:1rem}
+.full .c-ref{font:400 1.7rem/1.2 var(--display);text-decoration:none}.c-bear{margin-left:auto}
+.c-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 3rem;margin-bottom:1.1rem}
+.c-o{margin:0 0 .5rem;line-height:1.75}.c-o.gr{font:400 1.25rem/1.7 'Gentium Book Plus',serif}.c-o.he,.he-line{font:400 1.5rem/1.75 'Frank Ruhl Libre',serif;text-align:right}
+.c-o .wd{text-decoration-color:transparent}
+.full sup{font:400 .72rem/1 var(--plain);color:var(--soft);margin-right:.3em}
+.k{font-weight:400}.k,.k .wd{color:var(--kc)}.k .wd{text-decoration:underline solid 1px!important}
+.k1{--kc:#f3cf8d}.k2{--kc:var(--b)}.k3{--kc:#a8d8ae}.k4{--kc:#efadc4}
+.fn{list-style:none;padding:0}
+.c-fn{list-style:none;padding:0;margin:0 0 .8rem;font-size:.95rem}.c-fn li,.fn li{margin:0}.c-fn b,.fn b{font-weight:500}
+.card details{border-top:1px solid var(--line)}.card summary{width:auto;padding:.7rem 0;min-height:46px;color:var(--ink)}
+.card details[open]{padding-bottom:1rem}.card details>:not(summary){max-width:46rem}.card details p{font-size:inherit;margin:0 0 .7rem}.card details ul{margin:0 0 1rem}
+.c-sure,.c-follow{margin:1.2rem 0 0;padding-left:1.2rem;border-left:1px solid var(--lamp)}.c-lab2{display:block;color:var(--lamp);margin-bottom:.3rem}
+.table p{margin:0}
+.sources{margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.95rem}
+#sheet{width:min(44rem,100%);max-width:none;max-height:86svh;margin:auto auto 0;padding:0;border:0;border-top:1px solid var(--lamp);background:#141d2c;color:var(--ink)}
+#sheet[open]{display:flex;flex-direction:column}#sheet::backdrop{background:rgba(6,11,20,.72)}
+.bar2{display:flex;padding:.4rem .6rem 0}.bar2 button{min-height:46px;padding:0 1rem}#shut{margin-left:auto}.bar2 button:hover{text-decoration:underline}
+#told{overflow-y:auto;padding:0 1.6rem 2rem;outline:0}
+#told h2{margin:0 0 .3rem}.vt{margin:1rem 0;font-size:1.15rem;line-height:1.7}.ptitle{color:var(--soft)}.gap{display:block}
+.po{border-top:1px solid var(--line);padding-top:.9rem;margin-top:1rem}.po .c-o .wd{text-decoration-color:rgba(236,232,224,.4)}
+.note{margin:1.2rem 0 0;padding-left:1.2rem;border-left:1px solid var(--lamp)}
+.orig{margin:.4rem 0 .2rem;font-size:2.4rem;line-height:1.35}.orig.he{font-family:'Frank Ruhl Libre',serif;text-align:left}.orig.gr{font-family:'Gentium Book Plus',serif}.orig.ar{text-align:left}
+.xl{font-size:1.15rem}.def{font-size:1.1rem}
+.il{list-style:none;padding:0}.il li{display:grid;grid-template-columns:1fr auto;gap:0 1rem;padding:.6rem 0;margin:0;border-top:1px solid var(--line)}
+.il .o{font-size:1.5rem;line-height:1.4}.il .o.he{font-family:'Frank Ruhl Libre',serif;text-align:left}.il .o.gr{font-family:'Gentium Book Plus',serif}.il .n{grid-area:1/2/4/3;align-self:center}.il .t{color:var(--soft)}
+@media(min-width:52.01rem){#sheet{margin:auto}}
+@media(max-width:66rem){.card{margin-inline:0}}
+@media(max-width:52rem){.c-row{grid-template-columns:1fr}.c-bear{margin-left:0}#told{padding-inline:1.25rem}
+.stack table{min-width:0}.stack thead{display:none}.stack :is(tr,td){display:block}.stack tr{border-top:1px solid var(--line);padding:.8rem 0}.stack td{border:0;padding:.2rem 0}.stack td::before{content:attr(data-l);display:block;color:var(--soft)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
 @media print{.top,.foot,.skip,.scene,.trail{display:none}html{background:none}body{font-size:11pt}body *{color:#000!important;background:none!important;text-shadow:none!important}.dip,.dusk{padding:.6rem 0;min-height:0}}
 input[type=text]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:1px solid rgba(255,255,255,.75);border-radius:0;background:rgba(6,11,20,.6);letter-spacing:.08em}

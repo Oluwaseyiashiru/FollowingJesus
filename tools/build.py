@@ -3,6 +3,7 @@
 
 Stops without writing anything if a page breaks a rule, and says which page and why.
 """
+import json
 import re, sys
 from calendar import month_name
 from collections import defaultdict
@@ -17,6 +18,8 @@ NEED = "date title scripture word topics situations quote_source sure".split()
 SURE = {"Settled", "Likely", "Disputed"}
 PARTS = ["## The word", "## Quote", *(f"## {w}" for w in site_pages.WALK)]  # in this order
 LAYERS = [f"### {i}." for i in range(1, 6)]
+
+SITE = "https://oluwaseyiashiru.github.io/FollowingJesus/docs/"
 
 
 def load(path):
@@ -62,15 +65,27 @@ def problems(path, meta, body, study=False):
     return out
 
 
+def loose(path, body):
+    """A full study opens its verses and words from docs/s/<name>.json. Name every button that would open nothing."""
+    text = (ROOT / "docs/s" / f"{path.stem}.json").read_text(encoding="utf-8")
+    data = json.loads(text)
+    told = body + text.replace('\\"', '"')
+    words = set(re.findall(r'data-w="([^"]+)"', told)) - data["W"].keys()
+    refs = {r for r in map(int, re.findall(r'data-r="(\d+)"', told)) if r >= len(data["R"]) or not data["V"].keys() & data["R"][r]["k"]}
+    return [f"{x} opens nothing" for x in sorted(words) + sorted(refs)]
+
+
 def main():
     days = {p: load(p) for p in sorted((ROOT / "devotionals").glob("*/*.md"))}
     studies = {p: load(p) for p in sorted((ROOT / "studies").glob("*.md")) if p.stem != "README"}
+    full = {p: load(p) for p in sorted((ROOT / "studies/full").glob("*.html"))}  # written out in NASB 1995, so only their buttons are checked
     private = ROOT / "private"  # the archive's own repo, when it is cloned here
     locked = {p: load(p) for p in sorted((private / "studies").glob("*.md"))}
     collections = {c: {p: load(p) for p in sorted((private / c).glob("*/*.md"))} for c in site_pages.COLLECTIONS} if private.exists() else {}
     for pages in collections.values():  # undated, so the file name stands in for the date
         pages.update({p: ({**m, "date": p.stem}, b) for p, (m, b) in pages.items()})
     bad = {p: e for d, s in ((days, False), (studies, True), (locked, True), *((c, False) for c in collections.values())) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
+    bad.update({p: e for p, (_, b) in full.items() if (e := loose(p, b))})
     if bad:
         for p, e in bad.items():
             print(f"{p.relative_to(ROOT)}: {'; '.join(e)}")
@@ -78,7 +93,7 @@ def main():
 
     link = lambda p, m: f"[{m['title']}]({p.relative_to(ROOT).as_posix()})"
     lines = ["# Menu", "", "*Built by `tools/build.py`. Do not edit by hand.*", "",
-             f"**{len(days)} of 366 days written · {len(studies)} separate word studies**", "",
+             f"**{len(days)} of 366 days written · {len(studies) + len(full)} separate studies**", "",
              "[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · "
              "[By Scripture](#by-scripture) · [Word studies](#word-studies)", "", "## By date"]
     month = None
@@ -102,9 +117,10 @@ def main():
     key = lambda kv: (order.index(parse(kv[1][0]["scripture"])[0]), parse(kv[1][0]["scripture"])[1:])
     lines += ["", "## By Scripture", ""] + [f"- {m['scripture']}: {link(p, m)}" for p, (m, _) in sorted(both.items(), key=key)]
     lines += ["", "## Word studies", ""] + [f"- {link(p, m)} ({m['scripture']})" for p, (m, _) in studies.items()]
+    lines += [f"- [{m['title']}]({SITE}s/{p.stem}.html), {m['about'][0].lower() + m['about'][1:]} ({m['scripture']})" for p, (m, _) in full.items()]
     (ROOT / "MENU.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    site_pages.write(ROOT, days, studies, collections)
-    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies)} studies, {sum(map(len, collections.values()))} collection pages.")
+    site_pages.write(ROOT, days, studies, full, collections)
+    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies) + len(full)} studies, {sum(map(len, collections.values()))} collection pages.")
 
 
 if __name__ == "__main__":
