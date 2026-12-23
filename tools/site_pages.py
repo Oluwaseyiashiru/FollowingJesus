@@ -5,6 +5,7 @@ from calendar import month_name
 from pathlib import PurePosixPath
 
 import journey
+import study_page
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
@@ -14,7 +15,7 @@ WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "t
 
 COLLECTIONS = {  # folder in the repo: the folder in docs/, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
     "joseph-prince": dict(out="jp", name="Joseph Prince", scene=5, about="The one idea behind everything, and thirteen beliefs in his own words"),
-    "pastor-chris": dict(out="pc", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them"),
+    "pastor-chris": dict(out="pc", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them", videos="sources/pastor-chris-messages.csv"),
 }
 
 
@@ -42,7 +43,7 @@ def render(md):
     out = []
     for block in re.split(r"\n\s*\n", md.strip()):
         lines = block.split("\n")
-        if m := re.match(r"(#{1,3}) (.+)", block):
+        if m := re.match(r"(#{1,4}) (.+)", block):
             out.append(f"<h{len(m[1])}>{inline(m[2])}</h{len(m[1])}>")
             block = "\n".join(lines[1:])
             if block.strip():
@@ -185,7 +186,12 @@ def write(root, days, studies, collections):
         out, name, scene = docs / c["out"], c["name"], c["scene"]
         out.mkdir(exist_ok=True)
         ideology = (root / folder / "ideology.md").read_text(encoding="utf-8")
-        (out / "ideology.html").write_text(shell(f"{name}: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=scene), encoding="utf-8")
+        if "videos" in c:  # this collection keeps the design of its own study page
+            with open(root / c["videos"], encoding="utf-8", newline="") as videos:
+                told = study_page.page(render, name, ideology, [(topic(p), m, b) for p, (m, b) in pages.items()], videos)
+        else:
+            told = shell(f"{name}: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=scene)
+        (out / "ideology.html").write_text(told, encoding="utf-8")
         pages, groups = list(pages.items()), {}
         for i, (p, (m, b)) in enumerate(pages):
             back = f'<a href="index.html">{name}</a>, {topic(p)}'
