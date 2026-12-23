@@ -98,7 +98,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 </head>
 <body{attrs}>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="name" href="{up}index.html">Following Jesus</a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>{nav}</nav></header>
+<header class="top"><a class="name" href="{up}index.html"><img src="{up}icon-192.png" alt="" width="192" height="192">Following Jesus</a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>{nav}</nav></header>
 {sight}<main id="main">
 {body}
 </main>
@@ -256,6 +256,7 @@ def write(root, days, studies, full, collections):
 <p class="wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
 </section>
 <section class="wide app" id="app">
+<img src="icon-192.png" alt="The Following Jesus app icon" width="192" height="192" loading="lazy">
 <h2>Keep it on your phone</h2>
 <p>Install Following Jesus as an app. All 366 days and every study then open without internet.</p>
 <p><button type="button" class="go" id="install" hidden>Install the app</button></p>
