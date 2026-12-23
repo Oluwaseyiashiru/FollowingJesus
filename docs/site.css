@@ -232,3 +232,13 @@ input[type=text]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:1p
 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rgba(255,255,255,.3);font-size:.85em}
 #room:focus{outline:0}
 #open .go{margin-top:1rem}
+
+/* The four teachers, each under his letters */
+.told .four{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.2rem;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.told .four li{margin:0;padding:0;border:0}
+.told .four a{display:block;padding:1.3rem 0 1.4rem;text-decoration:none}
+.told .four b{display:block;font:400 clamp(3rem,7vw,4.2rem)/1 var(--display);color:var(--lamp);margin-bottom:.6rem;text-decoration:none}
+.told .four span{display:block;font:400 1rem/1.35 var(--plain);color:var(--ink)}
+.told .four a:hover span{text-decoration:underline;text-underline-offset:.25em}
+.dusk .go{margin-top:1.2rem;text-shadow:none}
+@media (max-width:34em){.told .four{grid-template-columns:1fr 1fr}.told .four li:nth-child(n+3){border-top:1px solid var(--line)}}

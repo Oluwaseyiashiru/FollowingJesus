@@ -20,6 +20,8 @@ GROUPS = {  # heading: [(file, title or None to use its own)]. A teacher's name 
         ("framework/building-a-country.md", None),
         ("framework/believers-country-proposals.md", None),
         (".claude/skills/following-jesus/references/house-rules.md", None)],
+    "The four together": [
+        ("studies/four-builders.md", "Four Builders, One Foundation · What the four believe, and how they build")],
     "Balanced messages": [
         ("framework/messages/worry-philippians-4.md", "Hand It Over (worry)"),
         ("framework/messages/healing-mark-5.md", "He Took Her by the Hand (healing)")],
@@ -73,12 +75,14 @@ def contents(root, collections):
         body = re.sub(r'href="\.\./((?:\w+/)?)([\w-]+)\.html(#[^"]*)?"', fix, body)
         pages[i] = dict(title=title, scene=scene, day=day, html=body)
 
+    long = lambda t: site.ideology(t, {}, [])  # with links to its parts at the top
+
     def files(group, back, scene):
         rows = ""
         for f, title in GROUPS[group]:
             text = (private / f if (private / f).exists() else root / f).read_text(encoding="utf-8")
             title, _, about = (title or re.search(r"^# (.+)", text, re.M)[1]).partition(" · ")
-            body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, site.render), count=1)
+            body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, long if group == "The four together" else site.render), count=1)
             add(name(f), title, site.opened(body, back), scene)
             rows += row(name(f), title, about)
         return rows
@@ -125,7 +129,6 @@ def contents(root, collections):
 
     for group in ("Blueprints", "Balanced messages"):
         home += f"<section><h2>{group}</h2><ol>{files(group, prefix, 9)}</ol></section>"
-    teachers = ""
     for folder, days in collections.items():
         c = site.COLLECTIONS[folder]
         out, title, scene = c["out"], c["name"], c["scene"]
@@ -143,10 +146,9 @@ def contents(root, collections):
 <p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
 <section><ol>{row(f"{out}-ideology", "His ideology", c["about"])}{more}</ol></section>
 {"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in topics.items())}""", prefix), scene)
-        teachers += row(out, title, f"His ideology in his own words, and {len(days)} devotionals by topic")
     add("home", "Priest Archive", site.opened(f"""<h1>Priest Archive</h1>
 <p>The teachers, the blueprints and the finished messages.</p>
-<section><h2>Teachers</h2><ol>{teachers}</ol></section>{home}"""), 9)
+<section><h2>The four teachers</h2>{site.four("")}<ol>{files("The four together", prefix, 7)}</ol></section>{home}"""), 9)
     clash = ids & {i for p in pages.values() for i in re.findall(r' id="([^"]+)"', p["html"])}
     if clash:
         raise SystemExit(f"These sections have the same name as an archive page: {clash}")
