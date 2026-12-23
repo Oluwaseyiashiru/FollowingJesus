@@ -62,7 +62,7 @@ You see the result first. When you approve it, it is saved and the menu updates.
 ## What is where
 - `devotionals/` the daily pages
 - `studies/` word studies and claim checks
-- `framework/` the vision, [building a country](framework/building-a-country.md), and proposals for Believers Country that are waiting for a decision
+- `framework/` the vision, [building a country](framework/building-a-country.md), and [proposals for Believers Country](framework/believers-country-proposals.md) with the decision on each
 - `docs/` the website. It is built from the pages, so edit the pages and not the HTML
 - `sources/` where the texts and quotes come from, and [where to listen, by topic](sources/topics.md)
 - `.claude/skills/following-jesus/` the skill, your language framework and the house rules
