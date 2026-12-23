@@ -5,6 +5,7 @@ The code is never stored in the repo. Put it in the ARCHIVE_CODE environment var
 .archive-code (git ignores it), then run tools/build.py. Without the code or the private folder, the locked page is left as it is.
 """
 import base64, csv, html, json, os, re
+from datetime import date
 from pathlib import Path
 
 import site_pages as site
@@ -87,6 +88,29 @@ def contents(root, collections):
     for folder, days in collections.items():
         out = site.COLLECTIONS[folder]["out"]
         ids |= {out, f"{out}-ideology", *(f"{out}-{p.stem}" for p in days)}
+
+    notes = {}
+    for p in sorted((private / "shabbat").glob("*.md")):
+        text = p.read_text(encoding="utf-8")
+        notes[f"shabbat-{p.stem}"] = text, dict(l.split(": ", 1) for l in text.split("---\n")[1].splitlines())
+    if notes:
+        ids |= {"shabbat", *notes}
+        order, back, dated, topics = list(notes), f'{prefix}, <a href="#shabbat">From Shabbat To Shabbat</a>', "", {}
+        for n, (i, (text, m)) in enumerate(notes.items()):
+            d = date.fromisoformat(m["date"])
+            when = f"{d.day} {d:%B %Y}, {m['hebrew']}"
+            links = "".join(row(k, notes[k][1]["title"], f"{label}, {notes[k][1]['hebrew']}")
+                            for label, near in (("The Shabbat before", order[max(n - 1, 0):n]), ("The next Shabbat", order[n + 1:n + 2])) for k in near)
+            add(i, m["title"], site.opened(page_html(text, site.render) + f"<section><h2>Other Shabbats</h2><ol>{links}</ol></section>", back), d.month)
+            dated += row(i, m["title"], f"{when}. {m['scripture']}")
+            for t in m["topics"].split(", "):
+                topics.setdefault(t, []).append(row(i, m["title"], when))
+        folded = "".join(f"<details><summary style='padding:.6rem 0'>{t} ({len(v)})</summary><ol>{''.join(v)}</ol></details>" for t, v in sorted(topics.items()))
+        add("shabbat", "From Shabbat To Shabbat", site.opened(f"""<h1>From Shabbat To Shabbat</h1>
+<p>The Shabbat service notes, by date and by topic. Each date is given in the Gregorian and the Hebrew calendar.</p>
+<section><h2>By date</h2><ol>{dated}</ol></section>
+<section><h2>By topic</h2>{folded}</section>""", prefix), 9)
+        home += f"<section><h2>Shabbat services</h2><ol>{row('shabbat', 'From Shabbat To Shabbat', f'{len(notes)} service notes, by date and by topic')}</ol></section>"
 
     for group in ("Blueprints", "Balanced messages"):
         home += f"<section><h2>{group}</h2><ol>{files(group, prefix, 9)}</ol></section>"
