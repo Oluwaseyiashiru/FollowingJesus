@@ -59,6 +59,7 @@ You see the result first. When you approve it, it is saved and the menu updates.
 
 ## What is where
 - `devotionals/` the daily pages
+- `docs/app.webmanifest`, `docs/sw.js` make the site an app that opens without internet. The build writes the list of saved pages, `docs/files.js`
 - `studies/` word studies and claim checks. `studies/full/` holds the long ones (Follow Me, Meditate, Mercy, Tongues), in NASB 1995. Their verses and words are in `docs/s/*.json`
 - `docs/archive.html` the Priest Archive: the studies and frameworks, locked with a code. Their text is in a private repo. `tools/archive.py` says how to rebuild it
 - `framework/` the vision and the frameworks

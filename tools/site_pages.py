@@ -1,5 +1,7 @@
 """Write the website in docs/ from the pages. Called by build.py after every page has passed."""
+import hashlib
 import html
+import json
 import re
 from calendar import month_name
 from pathlib import PurePosixPath
@@ -88,6 +90,8 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 <meta property="og:image" content="https://oluwaseyiashiru.github.io/FollowingJesus/docs/cover.png?v=2">
 <title>{html.escape(title)}</title>
 <link rel="icon" href="{up}icon.svg">
+<link rel="apple-touch-icon" href="{up}icon-180.png">
+<link rel="manifest" href="{up}app.webmanifest">
 <link rel="stylesheet" href="{up}site.css">
 <script src="{up}site.js" defer></script>{script}
 </head>
@@ -201,7 +205,7 @@ def write(root, days, studies, full, collections):
             f'<li data-t="{html.escape(" ".join((m["title"], m["scripture"], m["topics"], m["situations"], month_name[mm])).lower())}">'
             f'<a href="d/{m["date"]}.html">{int(m["date"][3:])} <b>{inline(m["title"])}</b>'
             f'<span>{m["scripture"]}{", full study" if "full_study" in m else ""}</span></a></li>' for m in mine) + "</ol></section>"
-    words = sorted({t for m in metas for k in ("topics", "situations") for t in m[k].split(", ")}, key=str.lower)
+    words = sorted({t for m in metas for k in ("topics", "situations") for t in m[k].split(", ")}, key=lambda w: (w.lower(), w))
     options = "".join(f'<option value="{html.escape(w)}">' for w in words)
     (docs / "year.html").write_text(shell("Find a day", opened(f"""<h1>Find a day</h1>
 <label for="find">Find a day by topic, situation, verse or title</label>
@@ -249,7 +253,23 @@ def write(root, days, studies, full, collections):
 <p id="count" role="status"></p></div>
 {journey.year_road(metas)}
 <p class="wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
+</section>
+<section class="wide app" id="app">
+<h2>Keep it on your phone</h2>
+<p>Install Following Jesus as an app. All 366 days then open without internet, and a study opens again once you have read it.</p>
+<p><button type="button" class="go" id="install" hidden>Install the app</button></p>
+<p>On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu, then tap Add to Home screen or Install app.</p>
 </section>""", "index.html", script='<script src="road.js" type="module"></script>'), encoding="utf-8")
+    (docs / "offline.html").write_text(shell("No internet", opened("""<h1>No internet</h1>
+<p>This page is not saved on your device yet. Open it once with internet and it will be here next time.</p>
+<p><a href="/FollowingJesus/docs/today.html">Open today’s page</a></p>"""), up="/FollowingJesus/docs/", scene=8), encoding="utf-8")  # shown at any address
     (docs / ".nojekyll").touch()
     (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b1018" d="M0 0h32v32H0z"/><path d="M0 25q9-6 16-4t16-3v14H0z" fill="#2c4058"/>'
                                    '<circle cx="16" cy="16" r="10" fill="#f3b75c" opacity=".35"/><circle cx="16" cy="16" r="4.5" fill="#fff6e2"/></svg>\n', encoding="utf-8")
+
+    # what the app saves at once. The long studies and the archive are saved when they are first opened
+    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*.html", "s/summons.html", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
+                   for f in docs.glob(g) if f.name not in ("sw.js", "files.js"))
+    mark = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
+    names = ["./"] + [f.relative_to(docs).as_posix() for f in files]
+    (docs / "files.js").write_text(f"// {mark}\nself.FILES = {json.dumps(names)};\n", encoding="utf-8")

@@ -1,0 +1,21 @@
+{
+  "name": "Following Jesus",
+  "short_name": "Following Jesus",
+  "description": "A page for each day of the year, and a road through the places of Scripture.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1018",
+  "theme_color": "#0b1018",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today’s page", "url": "today.html" },
+    { "name": "Find a day", "url": "year.html" },
+    { "name": "Studies", "url": "studies.html" }
+  ]
+}

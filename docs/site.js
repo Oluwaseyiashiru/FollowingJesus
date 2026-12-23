@@ -44,3 +44,17 @@ if (find) {
   find.addEventListener("input", run);
   run();
 }
+
+// The app: keep the pages on this device, and offer to install where the browser allows it
+navigator.serviceWorker?.register(new URL("sw.js", document.currentScript.src)).catch(() => {});
+const app = $("#app");
+if (app) {
+  app.hidden = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    const b = $("#install");
+    b.hidden = false;
+    b.onclick = () => { b.hidden = true; e.prompt(); };
+  });
+  addEventListener("appinstalled", () => { app.hidden = true; });
+}

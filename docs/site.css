@@ -176,6 +176,8 @@ input[type=search]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:
 body:not(.day)>.scene img{object-position:38% 60%} /* the Light stands beside the words */
 .dip .w{grid-template-columns:minmax(0,1fr);gap:1.1rem}.dip h2 small{margin-top:.2rem}
 .what{width:50%}.what q{display:none}}
+.app{padding-bottom:6rem}.app p{max-width:42rem;font:400 1.1rem/1.6 var(--plain);color:var(--soft)}.app .go{color:var(--night)}
+
 /* A full study: each verse beside its Greek or Hebrew, and a sheet that opens verses and words */
 .full{--b:#9fc6ee}
 .full :is(.ref,.wd){padding:0;text-align:left;line-height:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
