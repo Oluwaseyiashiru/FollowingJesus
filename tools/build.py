@@ -40,9 +40,10 @@ def problems(path, meta, body, study=False):
     if not study and path.stem != meta["date"]:
         out.append("the file name and date differ")
     full = study or "full_study" in meta
-    out += [f"missing section {p!r}" for p in ([] if study else PARTS) + (LAYERS if full else []) if p not in body]
+    parts = ["## Two voices" if p == "## Quote" and "\n## Two voices\n" in body else p for p in PARTS]  # a day may blend two teachers in place of one quote
+    out += [f"missing section {p!r}" for p in ([] if study else parts) + (LAYERS if full else []) if p not in body]
     if not study:
-        at = [body.find(f"\n{p}\n") for p in PARTS]
+        at = [body.find(f"\n{p}\n") for p in parts]
         if at != sorted(at):
             out.append("the daily walk is out of order")
         if "**Already done.**" not in body:
