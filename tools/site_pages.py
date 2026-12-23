@@ -257,7 +257,7 @@ def write(root, days, studies, full, collections):
 </section>
 <section class="wide app" id="app">
 <h2>Keep it on your phone</h2>
-<p>Install Following Jesus as an app. All 366 days then open without internet, and a study opens again once you have read it.</p>
+<p>Install Following Jesus as an app. All 366 days and every study then open without internet.</p>
 <p><button type="button" class="go" id="install" hidden>Install the app</button></p>
 <p>On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu, then tap Add to Home screen or Install app.</p>
 </section>""", "index.html", script='<script src="road.js" type="module"></script>'), encoding="utf-8")
@@ -268,8 +268,8 @@ def write(root, days, studies, full, collections):
     (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b1018" d="M0 0h32v32H0z"/><path d="M0 25q9-6 16-4t16-3v14H0z" fill="#2c4058"/>'
                                    '<circle cx="16" cy="16" r="10" fill="#f3b75c" opacity=".35"/><circle cx="16" cy="16" r="4.5" fill="#fff6e2"/></svg>\n', encoding="utf-8")
 
-    # what the app saves at once. The long studies and the archive are saved when they are first opened
-    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*.html", "s/summons.html", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
+    # what the app saves at once. The archive is saved when it is first opened
+    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*.html", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
                    for f in docs.glob(g) if f.name not in ("sw.js", "files.js"))
     mark = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
     names = ["./"] + [f.relative_to(docs).as_posix() for f in files]
