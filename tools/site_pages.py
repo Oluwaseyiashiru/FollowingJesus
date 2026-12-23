@@ -19,6 +19,7 @@ COLLECTIONS = {  # folder in the private repo: its short name in the archive, an
     "joseph-prince": dict(out="jp", name="Joseph Prince", scene=5, about="The one idea behind everything, and thirteen beliefs in his own words"),
     "pastor-chris": dict(out="pc", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them", videos="sources/pastor-chris-messages.csv"),
     "poju-oyemade": dict(out="po", name="Pastor Poju Oyemade", scene=11, about="The one idea behind everything, twelve beliefs in his own words, and how he builds a message"),
+    "sam-adeyemi": dict(out="sa", name="Pastor Sam Adeyemi", scene=7, about="The one idea behind everything, twelve beliefs in his own words, and the processes he teaches", videos="sources/sam-adeyemi-messages.csv"),
 }
 
 
