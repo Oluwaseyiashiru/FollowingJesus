@@ -90,7 +90,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:image" content="https://oluwaseyiashiru.github.io/FollowingJesus/docs/cover.png?v=2">
 <title>{html.escape(title)}</title>
-<link rel="icon" href="{up}icon.svg">
+<link rel="icon" type="image/png" href="{up}icon-192.png">
 <link rel="apple-touch-icon" href="{up}icon-180.png">
 <link rel="manifest" href="{up}app.webmanifest">
 <link rel="stylesheet" href="{up}site.css">
@@ -265,8 +265,6 @@ def write(root, days, studies, full, collections):
 <p>This page is not saved on your device yet. Open it once with internet and it will be here next time.</p>
 <p><a href="/FollowingJesus/docs/today.html">Open today’s page</a></p>"""), up="/FollowingJesus/docs/", scene=8), encoding="utf-8")  # shown at any address
     (docs / ".nojekyll").touch()
-    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#14244a" d="M0 0h8v8H0z"/><path fill="#86a7d3" d="M1 1h2v2H1zM5 1h2v2H5zM1 5h2v2H1z"/>'
-                                 '<path fill="#f2b632" d="M5 5h2v2H5z"/></svg>\n', encoding="utf-8")
 
     # what the app saves at once. The archive is saved when it is first opened
     files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*.html", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
