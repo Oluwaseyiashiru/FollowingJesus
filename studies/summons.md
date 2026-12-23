@@ -85,7 +85,7 @@ Look at the last column. A summons ends in obedience. Look at Paul's last line t
 
 ## How to live it
 
-1. **Come to Him first.** Keep time to [minister to the Lord](ministering-to-the-lord.md).
+1. **Come to Him first.** Keep time to [minister to the Lord](https://oluwaseyiashiru.github.io/FollowingJesus/docs/archive.html#ministering-to-the-lord).
 2. **Write it down.** The date, the Scripture you were reading, and the words. Keep what you heard apart from what you think it means.
 3. **Weigh it** with the seven questions and one or two people who can tell you no.
 4. **Obey the clear part.** Peter was told only to go with the men. The rest became clear in the house.

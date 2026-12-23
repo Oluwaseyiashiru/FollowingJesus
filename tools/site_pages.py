@@ -15,7 +15,7 @@ ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace
 STUDIES = '<a href="../studies.html">Studies</a>'
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
-COLLECTIONS = {  # folder in the repo: its short name in the archive, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
+COLLECTIONS = {  # folder in the private repo: its short name in the archive, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
     "joseph-prince": dict(out="jp", name="Joseph Prince", scene=5, about="The one idea behind everything, and thirteen beliefs in his own words"),
     "pastor-chris": dict(out="pc", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them", videos="sources/pastor-chris-messages.csv"),
     "poju-oyemade": dict(out="po", name="Pastor Poju Oyemade", scene=11, about="The one idea behind everything, twelve beliefs in his own words, and how he builds a message"),
@@ -199,7 +199,6 @@ def write(root, days, studies, collections):
 {rows}"""), "year.html", scene=1), encoding="utf-8")
 
     (docs / "s").mkdir(exist_ok=True)
-    studies = {p: s for p, s in studies.items() if p.stem not in ARCHIVED}
     for p, (m, b) in studies.items():
         (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
     study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())

@@ -65,10 +65,12 @@ def problems(path, meta, body, study=False):
 def main():
     days = {p: load(p) for p in sorted((ROOT / "devotionals").glob("*/*.md"))}
     studies = {p: load(p) for p in sorted((ROOT / "studies").glob("*.md")) if p.stem != "README"}
-    collections = {c: {p: load(p) for p in sorted((ROOT / c).glob("*/*.md"))} for c in site_pages.COLLECTIONS}
+    private = ROOT / "private"  # the archive's own repo, when it is cloned here
+    locked = {p: load(p) for p in sorted((private / "studies").glob("*.md"))}
+    collections = {c: {p: load(p) for p in sorted((private / c).glob("*/*.md"))} for c in site_pages.COLLECTIONS} if private.exists() else {}
     for pages in collections.values():  # undated, so the file name stands in for the date
         pages.update({p: ({**m, "date": p.stem}, b) for p, (m, b) in pages.items()})
-    bad = {p: e for d, s in ((days, False), (studies, True), *((c, False) for c in collections.values())) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
+    bad = {p: e for d, s in ((days, False), (studies, True), (locked, True), *((c, False) for c in collections.values())) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
     if bad:
         for p, e in bad.items():
             print(f"{p.relative_to(ROOT)}: {'; '.join(e)}")

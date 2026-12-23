@@ -1,7 +1,8 @@
 """The Priest Archive: the studies and frameworks in one page, encrypted so that only the code opens it.
 
+The studies live in a private repo. Clone it into a folder named private (git ignores it).
 The code is never stored in the repo. Put it in the ARCHIVE_CODE environment variable, or in a file named
-.archive-code (git ignores it), then run tools/build.py. Without the code, the locked page is left as it is.
+.archive-code (git ignores it), then run tools/build.py. Without the code or the private folder, the locked page is left as it is.
 """
 import base64, csv, html, json, os, re
 from pathlib import Path
@@ -58,6 +59,7 @@ def page_html(text, render):
 
 def contents(root, collections):
     """Every page of the archive, made with the same parts as the rest of the site: {id: title, picture, html}. "home" lists them."""
+    private = root / "private"
     pages, home, prefix = {}, "", '<a href="#home">Priest Archive</a>'
     row = lambda i, title, about="": f'<li><a href="#{i}"><b>{site.inline(title)}</b>{about and f"<span>{about}</span>"}</a></li>'
 
@@ -73,7 +75,7 @@ def contents(root, collections):
     def files(group, back, scene):
         rows = ""
         for f, title in GROUPS[group]:
-            text = (root / f).read_text(encoding="utf-8")
+            text = (private / f if (private / f).exists() else root / f).read_text(encoding="utf-8")
             title, _, about = (title or re.search(r"^# (.+)", text, re.M)[1]).partition(" · ")
             body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, site.render), count=1)
             add(name(f), title, site.opened(body, back), scene)
@@ -98,8 +100,8 @@ def contents(root, collections):
             foot = site.beside(metas[i - 1], metas[(i + 1) % len(metas)], "Other pages", f"#{out}-{{}}")
             add(f"{out}-{p.stem}", m["title"], site.day(m, b, f"{back}, {site.topic(p)}") + foot, scene, True)
             topics.setdefault(site.topic(p), []).append(row(f"{out}-{p.stem}", m["title"], m["scripture"]))
-        videos = list(csv.DictReader((root / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
-        told = site.ideology((root / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
+        videos = list(csv.DictReader((private / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
+        told = site.ideology((private / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
         add(f"{out}-ideology", f"{title}: his ideology", site.opened(told, back), scene, own=out)
         more = files(title, back, scene) if title in GROUPS else ""
         add(out, title, site.opened(f"""<h1>{title}</h1>
@@ -144,6 +146,8 @@ def write(root, collections):
 <p id="told" role="status"></p></form>""", '<a href="studies.html">Studies</a>')
     page = site.shell("Priest Archive", f'<div id="gate">{gate}</div>\n<div id="room" tabindex="-1" hidden></div>', "studies.html", scene=9, script='<script src="archive.js" defer></script>')
     (docs / "archive.html").write_text(page.replace("aria-current=page", "aria-current=true"), encoding="utf-8")
+    if not collections:
+        return "The private folder is not here, so the locked archive was left as it was."
     c = code(root)
     if not c:
         return "The archive code was not given, so the locked archive was left as it was."
