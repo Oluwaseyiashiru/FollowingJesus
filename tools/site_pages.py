@@ -265,8 +265,8 @@ def write(root, days, studies, full, collections):
 <p>This page is not saved on your device yet. Open it once with internet and it will be here next time.</p>
 <p><a href="/FollowingJesus/docs/today.html">Open today’s page</a></p>"""), up="/FollowingJesus/docs/", scene=8), encoding="utf-8")  # shown at any address
     (docs / ".nojekyll").touch()
-    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b1018" d="M0 0h32v32H0z"/><path d="M0 25q9-6 16-4t16-3v14H0z" fill="#2c4058"/>'
-                                   '<circle cx="16" cy="16" r="10" fill="#f3b75c" opacity=".35"/><circle cx="16" cy="16" r="4.5" fill="#fff6e2"/></svg>\n', encoding="utf-8")
+    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#14244a" d="M0 0h8v8H0z"/><path fill="#86a7d3" d="M1 1h2v2H1zM5 1h2v2H5zM1 5h2v2H1z"/>'
+                                 '<path fill="#f2b632" d="M5 5h2v2H5z"/></svg>\n', encoding="utf-8")
 
     # what the app saves at once. The archive is saved when it is first opened
     files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*.html", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
