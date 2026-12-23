@@ -1,5 +1,6 @@
 // The home page: a flight over the real land, sunset to sunset. t is minutes after 6 PM.
 // The land comes from tools/scenery/terrain.py. Loaded as a module, so its names stay its own.
+import { build } from "./marks.js";
 const DAY = 1440,
   $ = (s) => document.querySelector(s);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
@@ -25,6 +26,7 @@ const P = [...document.querySelectorAll("#places li")].map((li) => {
     x: mx(lon),
     y: my(lat),
     label: d.label,
+    mark: d.mark,
     known: "known" in d,
     title: li.querySelector("b").textContent,
     when: d.when,
@@ -292,6 +294,8 @@ const cv = $("#gl"),
 let gl,
   G,
   K,
+  Q,
+  land,
   sharp = 1,
   cols = 360,
   rows = 260;
@@ -312,6 +316,20 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 float fb(vec2 p){return vn(p)*.5+vn(p*2.1+7.)*.27+vn(p*4.3+3.)*.15+vn(p*8.7)*.08;}
 vec3 air(vec3 d){float u=max(d.z,0.);vec3 c=mix(hor,zen,pow(clamp(u*2.1,0.,1.),.55));float g=max(dot(d,normalize(sun)),0.);float low=1.-smoothstep(.0,.5,abs(sun.z));
  c+=sunc*(pow(g,6.)*.28*low+pow(g,60.)*.6+pow(g,900.)*.7)*smoothstep(-.16,.02,sun.z)*clamp(L*2.4,.0,1.);return c;}`;
+// the landmarks
+const MV = `layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec4 a;uniform vec3 at,eye;uniform vec2 turn;uniform float big;uniform vec3 fw,rt,up;uniform vec2 fov;out vec3 w,N,l;out vec4 col;
+vec3 tn(vec3 v){return vec3(v.x*turn.x+v.y*turn.y,v.x*turn.y-v.y*turn.x,v.z);}
+void main(){l=p;w=at+tn(p*big);vec3 v=w-eye;w.z-=dot(v.xy,v.xy)/12742.;v=w-eye;N=tn(n);col=a;float z=dot(v,fw);gl_Position=vec4(dot(v,rt)/fov.x,dot(v,up)/fov.y,z*1.002-.4,z);}`;
+const MF =
+  COMMON +
+  `uniform vec3 eye,lp;uniform float fade;in vec3 w,N,l;in vec4 col;out vec4 o;
+void main(){vec3 v=w-eye;float D=length(v);vec3 d=v/D,n=normalize(N);if(dot(n,d)>0.)n=-n;vec3 S=normalize(sun),M=normalize(moon);
+ vec3 al=col.rgb*(.72+.56*fb(l.xz*26.+l.y*19.))*mix(.55,1.,smoothstep(-.02,.16,l.z));float ni=clamp(1.-L*4.,0.,1.);
+ vec3 c=al*(mix(hor,zen,.5)*(.42+.26*n.z)*1.15+sunc*max(dot(n,S),0.)*smoothstep(-.03,.06,S.z)*1.5*min(L*1.6,1.2)+vec3(.36,.48,.68)*(max(dot(n,M),0.)*1.5+.3)*ni);
+ vec3 q=lp-w;float r=length(q);c+=vec3(1.,.66,.30)*(al*1.1+.03)*(.35+.65*max(dot(n,q/r),0.))*exp(-r*.62)*2.4*mix(1.,.2,min(L,1.));
+ c+=hor*pow(1.-abs(dot(n,d)),3.)*.22;
+ c=mix(c,col.rgb*mix(1.15,.62,min(L,1.)),clamp(col.a,0.,1.));
+ float fo=1.-exp(-pow(D/62.,1.35));c=mix(c,air(normalize(vec3(d.xy,.006))),fo);c/=max(1.,max(c.r,max(c.g,c.b)));o=vec4(c,fade);}`;
 const SV = "out vec2 q;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);q=p;gl_Position=vec4(p,.99999,1);}";
 const SF =
   COMMON +
@@ -331,7 +349,7 @@ void main(){int c=gl_VertexID%360,r=gl_VertexID/360;float a=(float(c)/359.-.5)*2
  float h=hgt(uv)/1000.*1.9;h-=d*d/12742.*1.0;w=vec3(p,h);vec3 v=vec3(p-cam,h-ez);float z=dot(v,fw);gl_Position=vec4(dot(v,rt)/fov.x,dot(v,up)/fov.y,z*1.002-.4,z);}`;
 const TF =
   COMMON +
-  `uniform sampler2D NT;uniform vec2 cam;uniform float ez,fade;uniform vec3 lp;in vec3 w;in vec2 uv;out vec4 o;
+  `uniform sampler2D NT;uniform vec2 cam;uniform float ez,fade;uniform vec3 lp,mk;in vec3 w;in vec2 uv;out vec4 o;
 void main(){vec3 v=vec3(w.xy-cam,w.z-ez);float D=length(v);vec3 d=v/D;vec4 a=texture(NT,uv);float land=smoothstep(.09,.15,a.b),e=clamp((a.b*255.-60.)/195.,0.,1.);
  vec3 n=vec3(a.rg*2.-1.,0.);n.z=sqrt(max(.04,1.-dot(n.xy,n.xy)));
  float nf=exp(-D/16.);vec2 q=w.xy*5.;float n0=fb(q),nx=fb(q+vec2(.13,0))-n0,ny=fb(q+vec2(0,.13))-n0;n.xy-=vec2(nx,ny)*1.5*nf;n=normalize(n);
@@ -341,6 +359,7 @@ void main(){vec3 v=vec3(w.xy-cam,w.z-ez);float D=length(v);vec3 d=v/D;vec4 a=tex
  float di=max(dot(n,S),0.)*smoothstep(-.03,.06,S.z);float mo=max(dot(n,M),0.);float N=clamp(1.-L*4.,0.,1.);
  vec3 amb=mix(hor,zen,.6)*(.34+.22*n.z);
  vec3 c=al*(amb*1.15+sunc*di*1.35*min(L*1.6,1.2)+vec3(.36,.48,.68)*(mo*1.25+.10)*N);
+ vec2 sh=w.xy-mk.xy,sd=-normalize(S.xy+.0001);float al2=dot(sh,sd),ac=dot(sh,vec2(-sd.y,sd.x));c*=1.-mk.z*(.5*exp(-dot(sh,sh)*1.8)+.38*min(L*2.,1.)*smoothstep(-.03,.06,S.z)*exp(-ac*ac*2.6)*smoothstep(-.3,.2,al2)*exp(-max(al2,0.)*.8));
  vec3 wn=normalize(vec3((vn(w.xy*14.+time*.6)-.5)*.10,(vn(w.xy*14.-time*.5+9.)-.5)*.10,1.));vec3 rf=reflect(d,wn);rf.z=abs(rf.z);vec3 wa=mix(zen*.32,air(rf),.28+.72*pow(1.-max(-d.z,0.),4.));
  wa+=vec3(.75,.85,1.)*pow(max(dot(rf,M),0.),70.)*.9*N+sunc*pow(max(dot(rf,S),0.),160.)*.9*min(L*2.,1.);
  c=mix(wa,c,land);
@@ -419,7 +438,7 @@ function paint(s) {
     fov = [fv * asp, fv];
   const at = [px, py, ph + (asp > 1 ? 1.55 : 2.6)];
   let fw = norm([at[0] - cx, at[1] - cy, at[2] - cz]);
-  const sh = asp > 1 ? 0.13 : 0;
+  const sh = asp > 1 ? 0.13 : -0.07; // room for the words on a wide screen, and for the landmark on a phone
   {
     const r = norm([Math.cos(hd), Math.sin(hd), 0]);
     fw = norm(fw.map((v, i) => v - r[i] * sh));
@@ -459,6 +478,10 @@ function paint(s) {
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.enable(gl.DEPTH_TEST);
   both(G);
+  // the landmark we are leaving and the one we are coming to
+  const one = g.a.x === g.b.x && g.a.mark === g.b.mark,
+    marks = (one ? [[g.a, 1]] : [[g.a, 1 - ss(0.16, 0.42, g.f)], [g.b, ss(0.36, 0.66, g.f)]]).filter(([p, k]) => k > 0.01 && p.rg === rg && p.n),
+    top = [...marks].sort((a, b) => b[1] - a[1])[0];
   // positions are sent relative to the region corner, or single precision would shake
   const ox = b[0] * KM,
     oy = b[1] * KM,
@@ -472,7 +495,30 @@ function paint(s) {
   gl.uniform1f(u("kx"), 1 / KM);
   gl.uniform1f(u("fade"), fade);
   gl.uniform3f(u("lp"), px - ox, py - oy, lead[2]);
+  gl.uniform3f(u("mk"), top ? top[0].X - ox : 0, top ? top[0].Y - oy : 0, top ? top[1] : 0);
+  gl.bindVertexArray(land);
   gl.drawElements(gl.TRIANGLES, (cols - 1) * (rows - 1) * 6, gl.UNSIGNED_INT, 0);
+  both(Q);
+  gl.uniform3f(Q.u("eye"), cx - ox, cy - oy, cz);
+  gl.uniform3f(Q.u("lp"), px - ox, py - oy, lead[2] + 0.15);
+  gl.uniform1f(Q.u("big"), BIG);
+  for (const [p, k] of marks) {
+    const a = (p.hd * Math.PI) / 180;
+    gl.bindVertexArray(p.vao);
+    gl.uniform3f(Q.u("at"), p.X - ox, p.Y - oy, p.Z);
+    gl.uniform2f(Q.u("turn"), Math.cos(a), Math.sin(a));
+    gl.uniform1f(Q.u("fade"), k * fade);
+    // the depth goes first, so that a landmark fades as one solid thing
+    gl.colorMask(false, false, false, false);
+    gl.drawArrays(gl.TRIANGLES, 0, p.n);
+    gl.colorMask(true, true, true, true);
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND);
+    gl.drawArrays(gl.TRIANGLES, 0, p.n);
+    gl.disable(gl.BLEND);
+    gl.depthFunc(gl.LESS);
+  }
+  gl.bindVertexArray(null);
   const pr = (X, Y, Z) => {
     const v = [X - cx, Y - cy, Z - cz],
       z = dot(v, fw);
@@ -516,8 +562,24 @@ function paint(s) {
     const z = hgt(rg, p.x, p.y) - (dd * dd) / 12742,
       q = pr(X, Y, z);
     if (!q || q[0] < (i !== cur && W > 832 ? W * 0.52 : 20) || q[0] > W - 90) return;
-    if (done.some((d) => Math.abs(d - q[0]) < 96)) return;
-    done.push(q[0]);
+    if (done.some((d) => Math.abs(d - q[0]) < (top ? 190 : 96))) return;
+    const m = i === cur && marks.find((m) => m[0] === p),
+      T = m && pr(p.X, p.Y, p.Z + (p.tall + 0.1) * BIG - ((p.X - cx) ** 2 + (p.Y - cy) ** 2) / 12742);
+    done.push((T || q)[0]);
+    c.shadowColor = "rgba(4,9,16,.95)";
+    c.shadowBlur = 9;
+    c.fillStyle = "#fff";
+    if (T) {
+      // the name stands over the landmark
+      c.globalAlpha = fade * m[1];
+      c.textAlign = "center";
+      for (let z = 0; z < 3; z++) c.fillText(p.label, T[0], T[1] - 6);
+      c.textAlign = "left";
+      c.globalAlpha = fade;
+      c.shadowBlur = 0;
+      return;
+    }
+    c.shadowBlur = 0;
     const l = i === cur ? Math.min(H * 0.13, 96) : Math.min(H * 0.08, 56);
     c.strokeStyle = "rgba(255,255,255,.95)";
     c.lineWidth = 1.2;
@@ -533,11 +595,35 @@ function paint(s) {
   });
   c.globalAlpha = 1;
 }
+// set a landmark on the land: a little past the place and to the right, so that the road leads up to it
+const BIG = 1.35;
+function stand(p) {
+  if (!p.mark) return;
+  const KM = CIRC * Math.cos((REG[p.rg].lat * Math.PI) / 180),
+    a = (p.hd * Math.PI) / 180,
+    go = (r, f) => [p.x * KM + Math.cos(a) * r + Math.sin(a) * f, p.y * KM + Math.sin(a) * r - Math.cos(a) * f],
+    h = ([x, y]) => hgt(p.rg, x / KM, y / KM);
+  [p.X, p.Y] = go(1.5, 0.9);
+  p.Z = h([p.X, p.Y]);
+  const v = build(p.mark, (x, y) => (h(go(1.5 + x * BIG, 0.9 + y * BIG)) - p.Z) / BIG);
+  p.n = v.length / 10;
+  p.tall = v.reduce((m, z, i) => (i % 10 === 2 && z > m ? z : m), 0);
+  p.vao = gl.createVertexArray();
+  gl.bindVertexArray(p.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+  [3, 3, 4].forEach((n, i) => {
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, i * 12);
+  });
+}
 async function open() {
   gl = cv.getContext("webgl2", { antialias: true });
   if (!gl) return;
   G = prog(gl, TV, TF);
   K = prog(gl, SV, SF);
+  Q = prog(gl, MV, MF);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE);
   const I = await Promise.all(["land.webp", "land_h.png", "phil.webp", "phil_h.png"].map(img));
   I.forEach((m, i) => tex(gl, i, m, i % 2));
   [I[1], I[3]].forEach((m, i) => {
@@ -559,8 +645,12 @@ async function open() {
       ix.set([a, a + 1, a + cols, a + 1, a + cols + 1, a + cols], n);
       n += 6;
     }
+  land = gl.createVertexArray();
+  gl.bindVertexArray(land);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
+  P.forEach(stand);
+  gl.bindVertexArray(null);
   await document.fonts.load("400 14px 'Libre Caslon Display'");
   size();
   addEventListener("resize", size);

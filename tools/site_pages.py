@@ -215,7 +215,7 @@ def write(root, days, studies, collections):
     (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=' data-go', scene=1), encoding="utf-8")
 
     (docs / "index.html").write_text(shell("Following Jesus", f"""<section id="hero">
-<canvas id="gl" role="img" aria-label="A flight over the real hills and lakes of Scripture. A company of small lights follows one Light along the road, as the sky turns from sunset to night, sunrise and day."></canvas><canvas id="ov" aria-hidden="true"></canvas>
+<canvas id="gl" role="img" aria-label="A flight over the real hills and lakes of Scripture. A company of small lights follows one Light along the road, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day."></canvas><canvas id="ov" aria-hidden="true"></canvas>
 <div class="say"><div id="say"><p class="w"></p><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p></div>
 <p><a class="go" id="go" href="today.html">Read today’s page</a></p></div>
 <div class="bar"><div class="ctl"><button type="button" id="play" aria-pressed="false">Walk on</button><button type="button" id="prev" aria-label="Back to the last place">Back</button><button type="button" id="next" aria-label="Next place">Next</button></div>
@@ -226,7 +226,7 @@ def write(root, days, studies, collections):
 <p>Our day starts in the evening, as it does in Genesis. Choose an hour to go there.</p></div>
 <ol id="places">{journey.day_list(html.escape)}</ol>
 <details class="wide"><summary>How we chose the hours</summary>
-<p>Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see". The land is drawn from measured heights, made about twice as tall so that you can see the hills.</p></details>
+<p>Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see". The land is drawn from measured heights, made about twice as tall so that you can see the hills. The landmarks, such as the cross and the garden, are signs and not copies of the real places. They are drawn far larger than life.</p></details>
 </section>
 <section class="year-road">
 <div class="wide"><h2>One year, one road</h2>
