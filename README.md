@@ -59,7 +59,7 @@ Open this repo in Claude Code and type:
 
 You see the result first. When you approve it, it is saved and the menu updates.
 
-For a full message to preach, shaped by Joseph Prince, Pastor Chris and Pastor Poju together:
+For a full message to preach:
 
 ```
 /balanced-message forgiveness
@@ -69,9 +69,8 @@ For a full message to preach, shaped by Joseph Prince, Pastor Chris and Pastor P
 ## What is where
 - `devotionals/` the daily pages
 - `studies/` word studies and claim checks
-- `joseph-prince/` a separate collection: [his ideology](joseph-prince/ideology.md) and 40 devotionals by topic
-- `pastor-chris/` a separate collection: [his ideology](pastor-chris/ideology.md) and 25 devotionals by topic
-- `framework/` the vision, [building a country](framework/building-a-country.md), and [proposals for Believers Country](framework/believers-country-proposals.md) with the decision on each
+- `docs/archive.html` the Priest Archive: the studies and frameworks, locked with a code. `tools/archive.py` says how to rebuild it
+- `framework/` the vision and the frameworks
 - `docs/` the website. It is built from the pages, so edit the pages and not the HTML
 - `tools/scenery/` makes the land and the month pictures from open height measurements. The hills are drawn about twice their real height
 - `sources/` where the texts and quotes come from, and [where to listen, by topic](sources/topics.md)

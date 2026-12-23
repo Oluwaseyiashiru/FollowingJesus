@@ -4,7 +4,7 @@
 
 **366 of 366 days written · 3 separate word studies**
 
-[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · [By Scripture](#by-scripture) · [Word studies](#word-studies) · [Joseph Prince](#joseph-prince) · [Pastor Chris](#pastor-chris)
+[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · [By Scripture](#by-scripture) · [Word studies](#word-studies)
 
 ## By date
 
@@ -1511,28 +1511,3 @@
 - [Does "Grace" Mean Gratitude?](studies/hebrews-4-16-grace.md) (Hebrews 4:16)
 - [Ministering to the Lord](studies/ministering-to-the-lord.md) (Acts 13:2)
 - [Summons, When the Lord Calls You to Himself](studies/summons.md) (Mark 3:13)
-
-## Joseph Prince
-
-A separate collection. Start with [his ideology](joseph-prince/ideology.md).
-
-- **Business and work:** [Work for their good](joseph-prince/business-and-work/01-work-for-their-good.md) (Colossians 3:23) · [There is a God in heaven](joseph-prince/business-and-work/02-there-is-a-god-in-heaven.md) (Daniel 2:28) · [Rest is a gift](joseph-prince/business-and-work/03-rest-is-a-gift.md) (Matthew 11:28) · [Prosperous in a hard place](joseph-prince/business-and-work/04-prosperous-in-a-hard-place.md) (Genesis 39:2)
-- **Faith:** [The open window](joseph-prince/faith/01-the-open-window.md) (Hebrews 11:1) · [Look at Him](joseph-prince/faith/02-look-at-him.md) (Hebrews 12:2) · [Believing without feeling](joseph-prince/faith/03-believing-without-feeling.md) (Mark 11:24) · [What are you eating?](joseph-prince/faith/04-what-are-you-eating.md) (John 6:35)
-- **Family:** [Put them in His hand](joseph-prince/family/01-put-them-in-his-hand.md) (Genesis 39:4) · [When the wine runs out](joseph-prince/family/02-when-the-wine-runs-out.md) (John 2:3) · [To the other side](joseph-prince/family/03-to-the-other-side.md) (Mark 4:39) · [Light in the house](joseph-prince/family/04-light-in-the-house.md) (Exodus 10:23)
-- **Fellowship:** [The one Jesus loves](joseph-prince/fellowship/01-the-one-jesus-loves.md) (John 13:23) · [The hiding place](joseph-prince/fellowship/02-the-hiding-place.md) (Psalm 91:1) · [Come as you are, come boldly](joseph-prince/fellowship/03-come-as-you-are-come-boldly.md) (Hebrews 10:19) · [Your gift is for someone](joseph-prince/fellowship/04-your-gift-is-for-someone.md) (1 Peter 4:10)
-- **Grace and righteousness:** [Stand in the circle](joseph-prince/grace-and-righteousness/01-stand-in-the-circle.md) (Romans 5:2) · [A gift you did not earn](joseph-prince/grace-and-righteousness/02-a-gift-you-did-not-earn.md) (Romans 5:17) · [Goodness came first](joseph-prince/grace-and-righteousness/03-goodness-came-first.md) (Romans 2:4) · [Paid](joseph-prince/grace-and-righteousness/04-paid.md) (Colossians 2:14)
-- **Healing:** [Still getting better](joseph-prince/healing/01-still-getting-better.md) (Mark 8:25) · [Do not ask who sinned](joseph-prince/healing/02-do-not-ask-who-sinned.md) (John 9:3) · [He carried it Himself](joseph-prince/healing/03-he-carried-it-himself.md) (Matthew 8:17) · [A glad heart](joseph-prince/healing/04-a-glad-heart.md) (Proverbs 17:22)
-- **Holy Spirit and wisdom:** [You already hear Him](joseph-prince/holy-spirit-and-wisdom/01-you-already-hear-him.md) (John 10:27) · [When peace says wait](joseph-prince/holy-spirit-and-wisdom/02-when-peace-says-wait.md) (Colossians 3:15) · [Close enough to whisper](joseph-prince/holy-spirit-and-wisdom/03-close-enough-to-whisper.md) (1 Kings 19:12) · [Ask again](joseph-prince/holy-spirit-and-wisdom/04-ask-again.md) (1 Chronicles 14:10)
-- **Leadership:** [Drink before you pour](joseph-prince/leadership/01-drink-before-you-pour.md) (Luke 10:39) · [My father's sheep](joseph-prince/leadership/02-my-father-s-sheep.md) (1 Samuel 17:34) · [Speak to the Rock](joseph-prince/leadership/03-speak-to-the-rock.md) (Numbers 20:8) · [Names over the heart](joseph-prince/leadership/04-names-over-the-heart.md) (Exodus 28:29)
-- **Peace and rest:** [Throw it](joseph-prince/peace-and-rest/01-throw-it.md) (1 Peter 5:7) · [You are not your thoughts](joseph-prince/peace-and-rest/02-you-are-not-your-thoughts.md) (2 Corinthians 10:5) · [He will not snuff you out](joseph-prince/peace-and-rest/03-he-will-not-snuff-you-out.md) (Isaiah 42:3) · [The fear under the fears](joseph-prince/peace-and-rest/04-the-fear-under-the-fears.md) (Hebrews 2:15)
-- **Wealth and provision:** [Blessed to bless](joseph-prince/wealth-and-provision/01-blessed-to-bless.md) (Genesis 12:2) · [Look at the supply](joseph-prince/wealth-and-provision/02-look-at-the-supply.md) (Philippians 4:19) · [A generous eye](joseph-prince/wealth-and-provision/03-a-generous-eye.md) (Luke 11:34) · [Save in the good years](joseph-prince/wealth-and-provision/04-save-in-the-good-years.md) (Genesis 41:34)
-
-## Pastor Chris
-
-A separate collection. Start with [his ideology](pastor-chris/ideology.md).
-
-- **Business:** [Why are you starting?](pastor-chris/business/01-why-are-you-starting.md) (Philippians 2:4) · [Built by wisdom](pastor-chris/business/02-built-by-wisdom.md) (Proverbs 24:3) · [Found faithful](pastor-chris/business/03-found-faithful.md) (1 Corinthians 4:2) · [Do it well](pastor-chris/business/04-do-it-well.md) (Proverbs 22:29) · [A need in front of you](pastor-chris/business/05-a-need-in-front-of-you.md) (Galatians 6:10)
-- **Devotional life:** [Keep it in your mouth](pastor-chris/devotional-life/01-keep-it-in-your-mouth.md) (Joshua 1:8) · [A quiet place](pastor-chris/devotional-life/02-a-quiet-place.md) (Mark 1:35) · [Refuse to worry](pastor-chris/devotional-life/03-refuse-to-worry.md) (Philippians 4:6) · [Called into friendship](pastor-chris/devotional-life/04-called-into-friendship.md) (1 Corinthians 1:9) · [Bread and cup](pastor-chris/devotional-life/05-bread-and-cup.md) (1 Corinthians 11:26)
-- **Faith:** [Have faith in God](pastor-chris/faith/01-have-faith-in-god.md) (Mark 11:22) · [Faith comes by hearing](pastor-chris/faith/02-faith-comes-by-hearing.md) (Romans 10:17) · [Only believe](pastor-chris/faith/03-only-believe.md) (Mark 5:36) · [Lift the shield](pastor-chris/faith/04-lift-the-shield.md) (Ephesians 6:16) · [What is already in you](pastor-chris/faith/05-what-is-already-in-you.md) (Philemon 1:6)
-- **Healing:** [By His stripes](pastor-chris/healing/01-by-his-stripes.md) (1 Peter 2:24) · [He saw her](pastor-chris/healing/02-he-saw-her.md) (Luke 13:12) · [Life for this body](pastor-chris/healing/03-life-for-this-body.md) (Romans 8:11) · [Pray for someone else](pastor-chris/healing/04-pray-for-someone-else.md) (James 5:16) · [The doctor and the Healer](pastor-chris/healing/05-the-doctor-and-the-healer.md) (Matthew 9:12)
-- **Wealth:** [The real blessing of Abraham](pastor-chris/wealth/01-the-real-blessing-of-abraham.md) (Galatians 3:14) · [Why we work](pastor-chris/wealth/02-why-we-work.md) (Ephesians 4:28) · [Oil in the house](pastor-chris/wealth/03-oil-in-the-house.md) (Proverbs 21:20) · [Money is not your mood](pastor-chris/wealth/04-money-is-not-your-mood.md) (Hebrews 13:5) · [She did it for love](pastor-chris/wealth/05-she-did-it-for-love.md) (2 Corinthians 9:7)

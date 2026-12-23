@@ -4,17 +4,19 @@ import re
 from calendar import month_name
 from pathlib import PurePosixPath
 
+import archive
 import journey
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
 WALK = ["In Christ", "Receive", "Meditate", "Say", "Do", "Pray", "For His glory"]
-PAGES = {"a-people-for-his-glory.md": "people.html", "building-a-country.md": "s/building-a-country.html"}
+PAGES = {"a-people-for-his-glory.md": "people.html"}
+ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace"}  # these open only inside the Priest Archive
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
-COLLECTIONS = {  # folder in the repo: the folder in docs/, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
-    "joseph-prince": dict(out="jp", name="Joseph Prince", scene=5, about="The one idea behind everything, and thirteen beliefs in his own words"),
-    "pastor-chris": dict(out="pc", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them"),
+COLLECTIONS = {  # folder in the repo: its short name in the archive, and its heading there. Each folder has an ideology.md and topic/NN-name.md
+    "joseph-prince": dict(out="jp", name="Joseph Prince"),
+    "pastor-chris": dict(out="pc", name="Pastor Chris"),
 }
 
 
@@ -23,6 +25,8 @@ def local(m):
     p = PurePosixPath(m[2])
     if p.name in PAGES:
         return f'<a href="../{PAGES[p.name]}">{m[1]}</a>'
+    if p.stem in ARCHIVED:
+        return f'<a href="../archive.html#{p.stem}">{m[1]}</a>'
     return f'<a href="../s/{p.stem}.html">{m[1]}</a>'
 
 
@@ -42,7 +46,7 @@ def render(md):
     out = []
     for block in re.split(r"\n\s*\n", md.strip()):
         lines = block.split("\n")
-        if m := re.match(r"(#{1,3}) (.+)", block):
+        if m := re.match(r"(#{1,4}) (.+)", block):
             out.append(f"<h{len(m[1])}>{inline(m[2])}</h{len(m[1])}>")
             block = "\n".join(lines[1:])
             if block.strip():
@@ -50,7 +54,7 @@ def render(md):
         elif block.startswith("> "):
             out.append(f"<blockquote>{inline(' '.join(l.lstrip('> ') for l in lines))}</blockquote>")
         elif block.startswith("|"):
-            head, _, *body = [[inline(c.strip()) for c in l.strip("| ").split(" | ")] for l in lines]
+            head, _, *body = [[inline(c.strip()) for c in l.strip().strip("|").split("|")] for l in lines]
             cells = lambda row, t: "".join(f"<{t}>{c}</{t}>" for c in row)
             out.append(f'<div class="table" tabindex="0"><table><thead><tr>{cells(head, "th")}</tr></thead><tbody>'
                        + "".join(f"<tr>{cells(r, 'td')}</tr>" for r in body) + "</tbody></table></div>")
@@ -96,18 +100,10 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 """
 
 
-def topic(path):
-    return path.parent.name.replace("-", " ").capitalize().replace("spirit", "Spirit")
-
-
-def day_page(meta, body, prev, nxt, scene=0, label=""):
-    """A dated page, or a page of a collection when it is given a scene and a label."""
-    if not label:
-        mm, dd = meta["date"].split("-")
-        scene, label = int(mm), f"{int(dd)} {month_name[int(mm)]}"
-        attrs, others = f' class="day" data-day="{meta["date"]}"', "Other days"
-    else:
-        attrs, others = ' class="day"', "Other pages"
+def day_page(meta, body, prev, nxt):
+    mm, dd = meta["date"].split("-")
+    scene, label = int(mm), f"{int(dd)} {month_name[int(mm)]}"
+    attrs, others = f' class="day" data-day="{meta["date"]}"', "Other days"
     body, more = re.search(r"^(.*?)\n\*(Read further:.*)\*\s*$", body.strip(), re.S).groups()
     head, *parts = re.split(r"\n(?=## )", body)
     head = head.split("\n", 1)[1].strip()  # the "# date · title" line is rebuilt below
@@ -132,7 +128,7 @@ def day_page(meta, body, prev, nxt, scene=0, label=""):
             plain += f'\n<div class="part">{render(p)}</div>'
     foot = (f'<nav class="foot" aria-label="{others}"><div class="w"><a rel="prev" href="{prev["date"]}.html">Before: {inline(prev["title"])}</a>'
             f'<a rel="next" href="{nxt["date"]}.html">Next: {inline(nxt["title"])}</a></div></nav>')
-    return shell(f'{meta["title"]} ({re.sub("<.*?>", "", label)})',
+    return shell(f'{meta["title"]} ({label})',
                  f'<div class="dusk">\n{opening}</div>\n<div class="w told">{plain}</div>\n<div class="walk"><i class="trail"></i>{bands}</div>',
                  up="../", attrs=attrs, foot=foot, scene=scene)
 
@@ -167,36 +163,18 @@ def write(root, days, studies, collections):
 </div>""", "year.html", scene=1), encoding="utf-8")
 
     (docs / "s").mkdir(exist_ok=True)
+    studies = {p: s for p, s in studies.items() if p.stem not in ARCHIVED}
     for p, (m, b) in studies.items():
         (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], f'<div class="w open">{render(b)}</div>', up="../", scene=8), encoding="utf-8")
-    country = (root / "framework/building-a-country.md").read_text(encoding="utf-8")
-    (docs / "s/building-a-country.html").write_text(shell("Building a country", f'<div class="w open">{render(country)}</div>', up="../", scene=11), encoding="utf-8")
     study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
-    listed = "".join(f'<li><a href="{COLLECTIONS[f]["out"]}/index.html"><b>{COLLECTIONS[f]["name"]}</b><span>His ideology in his own words, and {len(p)} devotionals by topic</span></a></li>' for f, p in collections.items())
     (docs / "studies.html").write_text(shell("Studies", f"""<div class="w open year">
 <h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
-<section><ol><li><a href="s/building-a-country.html"><b>Building a country</b><span>Strategy, work and leadership, with Scripture beside each</span></a></li>{study}</ol></section>
-<section><h2>Collections</h2><ol>{listed}</ol></section>
+<section><ol>{study}</ol></section>
+<p><a href="archive.html">Priest Archive</a> (locked)</p>
 </div>""", "studies.html", scene=7), encoding="utf-8")
 
-    for folder, pages in collections.items():
-        c = COLLECTIONS[folder]
-        out, name, scene = docs / c["out"], c["name"], c["scene"]
-        out.mkdir(exist_ok=True)
-        ideology = (root / folder / "ideology.md").read_text(encoding="utf-8")
-        (out / "ideology.html").write_text(shell(f"{name}: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=scene), encoding="utf-8")
-        pages, groups = list(pages.items()), {}
-        for i, (p, (m, b)) in enumerate(pages):
-            back = f'<a href="index.html">{name}</a>, {topic(p)}'
-            (out / f"{p.stem}.html").write_text(day_page(m, b, pages[i - 1][1][0], pages[(i + 1) % len(pages)][1][0], scene, back), encoding="utf-8")
-            groups.setdefault(topic(p), []).append(f'<li><a href="{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>')
-        (out / "index.html").write_text(shell(name, f"""<div class="w open year">
-<h1>{name}</h1>
-<p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
-<section><ol><li><a href="ideology.html"><b>His ideology</b><span>{c["about"]}</span></a></li></ol></section>
-{"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in groups.items())}
-</div>""", up="../", scene=scene), encoding="utf-8")
+    print(archive.write(root, collections, COLLECTIONS, render, shell))
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
     (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html", scene=12), encoding="utf-8")

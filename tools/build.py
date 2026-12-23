@@ -78,8 +78,7 @@ def main():
     lines = ["# Menu", "", "*Built by `tools/build.py`. Do not edit by hand.*", "",
              f"**{len(days)} of 366 days written · {len(studies)} separate word studies**", "",
              "[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · "
-             "[By Scripture](#by-scripture) · [Word studies](#word-studies) · "
-             + " · ".join(f"[{c['name']}](#{f})" for f, c in site_pages.COLLECTIONS.items()), "", "## By date"]
+             "[By Scripture](#by-scripture) · [Word studies](#word-studies)", "", "## By date"]
     month = None
     for p, (m, _) in days.items():
         mm, dd = m["date"].split("-")
@@ -101,12 +100,6 @@ def main():
     key = lambda kv: (order.index(parse(kv[1][0]["scripture"])[0]), parse(kv[1][0]["scripture"])[1:])
     lines += ["", "## By Scripture", ""] + [f"- {m['scripture']}: {link(p, m)}" for p, (m, _) in sorted(both.items(), key=key)]
     lines += ["", "## Word studies", ""] + [f"- {link(p, m)} ({m['scripture']})" for p, (m, _) in studies.items()]
-    for folder, pages in collections.items():
-        lines += ["", f"## {site_pages.COLLECTIONS[folder]['name']}", "", f"A separate collection. Start with [his ideology]({folder}/ideology.md).", ""]
-        by_topic = defaultdict(list)
-        for p, (m, _) in pages.items():
-            by_topic[site_pages.topic(p)].append(f"{link(p, m)} ({m['scripture']})")
-        lines += [f"- **{t}:** {' · '.join(v)}" for t, v in by_topic.items()]
     (ROOT / "MENU.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     site_pages.write(ROOT, days, studies, collections)
     print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies)} studies, {sum(map(len, collections.values()))} collection pages.")

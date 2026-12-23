@@ -26,7 +26,7 @@ Every page follows the same path, every day of the year. It starts with what Jes
 
 Then we pray, and we look up and ask what it makes of us together. That part is called **For His glory**.
 
-The order came from studying how Pastor Poju Oyemade teaches. Christ has provided, the Spirit shows it, meditation and speech plant it, obedience carries it out, and it serves a purpose bigger than you. The language checks and the house rules keep it close to the text.
+The order came from listening closely to how the Word is taught. Christ has provided, the Spirit shows it, meditation and speech plant it, obedience carries it out, and it serves a purpose bigger than you. The language checks and the house rules keep it close to the text.
 
 ## Until it becomes a culture
 

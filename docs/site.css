@@ -179,3 +179,7 @@ input[type=search]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:
 .what{width:50%}.what q{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
 @media print{.top,.foot,.skip,.scene,.trail{display:none}html{background:none}body{font-size:11pt}body *{color:#000!important;background:none!important;text-shadow:none!important}.dip,.dusk{padding:.6rem 0;min-height:0}}
+input[type=text]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:1px solid rgba(255,255,255,.75);border-radius:0;background:rgba(6,11,20,.6);letter-spacing:.08em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rgba(255,255,255,.3);font-size:.85em}
+#room:focus{outline:0}
+#open .go{margin-top:1rem}
