@@ -14,7 +14,18 @@ function show() {
   if (item) {
     const back = el("a", "Back to the archive"); back.href = "#";
     el("p", "", room).append(back);
-    room.insertAdjacentHTML("beforeend", item.html);
+    if (item.page) {
+      const f = el("iframe", "", room);
+      f.title = item.title;
+      f.srcdoc = item.page;
+      // Inside a srcdoc frame, "#wealth" would load this page again, so scroll to the section instead.
+      f.addEventListener("load", () => f.contentDocument.addEventListener("click", (e) => {
+        const to = e.target.closest('a[href^="#"]');
+        if (!to) return;
+        e.preventDefault();
+        f.contentDocument.getElementById(to.getAttribute("href").slice(1))?.scrollIntoView();
+      }));
+    } else room.insertAdjacentHTML("beforeend", item.html);
   } else {
     for (const g of groups) {
       const s = el("section", "", room); el("h2", g.name, s);

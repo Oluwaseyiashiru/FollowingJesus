@@ -16,7 +16,7 @@ WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "t
 
 COLLECTIONS = {  # folder in the repo: its short name in the archive, and its heading there. Each folder has an ideology.md and topic/NN-name.md
     "joseph-prince": dict(out="jp", name="Joseph Prince"),
-    "pastor-chris": dict(out="pc", name="Pastor Chris"),
+    "pastor-chris": dict(out="pc", name="Pastor Chris", videos="sources/pastor-chris-messages.csv"),
 }
 
 

@@ -6,6 +6,8 @@ The code is never stored in the repo. Put it in the ARCHIVE_CODE environment var
 import base64, html, json, os, re
 from pathlib import Path
 
+import study_page
+
 ROUNDS = 600_000
 SKILL = ".claude/skills/balanced-message"
 GROUPS = [  # heading, [(file, title or None to use its own)]
@@ -55,11 +57,16 @@ def page_html(text, render):
 
 
 def contents(root, collections, names, render):
+    own = {}
     groups = [(h, [(Path(f).stem if Path(f).stem != "SKILL" else "blueprint", t, (root / f).read_text(encoding="utf-8")) for f, t in fs]) for h, fs in GROUPS]
     for folder, pages in collections.items():
         c = names[folder]
         groups.append((c["name"], [(f"{c['out']}-ideology", "His ideology", (root / folder / "ideology.md").read_text(encoding="utf-8"))]
                        + [(f"{c['out']}-{p.stem}", m["title"], b) for p, (m, b) in pages.items()]))
+        if "videos" in c:
+            told = [(p.parent.name.replace("-", " ").capitalize(), m, b) for p, (m, b) in pages.items()]
+            with open(root / c["videos"], encoding="utf-8", newline="") as videos:
+                own[c["name"]] = study_page.page(render, c["name"], groups[-1][1][0][2], told, videos)
     ids = {i for _, items in groups for i, _, _ in items}
     def fix(m):
         up, stem, anchor = m[1], m[2], m[3] or ""
@@ -74,6 +81,8 @@ def contents(root, collections, names, render):
             body = re.sub(r"\A\s*<h1>(.*?)</h1>", "", body, count=1)
             title = t or re.search(r"^# (.+)", text, re.M)[1]
             done.append({"id": i, "title": title, "html": body})
+        if h in own:  # this study keeps its own page design
+            done[0] = {"id": done[0]["id"], "title": done[0]["title"], "page": own[h]}
         out.append({"name": h, "items": done})
     return json.dumps(out, ensure_ascii=False)
 
