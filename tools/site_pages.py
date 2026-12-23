@@ -60,27 +60,29 @@ def render(md):
     return "\n".join(out)
 
 
-def shell(title, body, here="", up="", attrs="", foot=""):
+def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
+    """scene is the month whose picture stands at the top of the page."""
     nav = "".join(f'<a href="{up}{f}"{" aria-current=page" if f == here else ""}>{t}</a>'
                   for f, t in (("index.html", "Journey"), ("today.html", "Today"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
+    sight = f'<div class="scene"><img src="{up}places/{scene:02}.webp" alt="" width="1600" height="1000"></div>\n' if scene else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#3a2a72">
+<meta name="theme-color" content="#0b1018">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:image" content="https://oluwaseyiashiru.github.io/FollowingJesus/docs/cover.png">
 <title>{html.escape(title)}</title>
 <link rel="icon" href="{up}icon.svg">
 <link rel="stylesheet" href="{up}site.css">
-<script src="{up}site.js" defer></script>
+<script src="{up}site.js" defer></script>{script}
 </head>
 <body{attrs}>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="name" href="{up}index.html">Following Jesus</a>{nav}</header>
-<main id="main">
+<header class="top"><a class="name" href="{up}index.html">Following Jesus</a><nav aria-label="Main">{nav}</nav></header>
+{sight}<main id="main">
 {body}
 </main>
 {foot}
@@ -109,15 +111,15 @@ def day_page(meta, body, prev, nxt):
         if name in WALK:
             n = WALK.index(name) + 1
             extra = f'<p class="more">{inline(more)}</p>' if n == len(WALK) else ""
-            told = render(p).replace("</h2>", f" <small>{WHEN[n - 1]}</small></h2>", 1)
-            bands += f'<section class="dip d{n}"><div class="w">{told}{extra}</div></section>\n'
+            told = render(p).replace("</h2>", f" <small>{WHEN[n - 1]}</small></h2><div>", 1)
+            bands += f'<section class="dip d{n}"><div class="w">{told}{extra}</div></div></section>\n'
         else:
             plain += f'\n<div class="part">{render(p)}</div>'
     foot = (f'<nav class="foot" aria-label="Other days"><div class="w"><a rel="prev" href="{prev["date"]}.html">Before: {inline(prev["title"])}</a>'
             f'<a rel="next" href="{nxt["date"]}.html">Next: {inline(nxt["title"])}</a></div></nav>')
     return shell(f'{meta["title"]} ({int(dd)} {month_name[int(mm)]})',
-                 f'<div class="dusk"><div class="w open">\n{opening}</div>\n{journey.strip(int(mm))}</div>\n<div class="w told">{plain}</div>\n<div class="walk"><i class="trail"></i>{bands}</div>',
-                 up="../", attrs=f' class="day" data-day="{meta["date"]}"', foot=foot)
+                 f'<div class="dusk">\n{opening}</div>\n<div class="w told">{plain}</div>\n<div class="walk"><i class="trail"></i>{bands}</div>',
+                 up="../", attrs=f' class="day" data-day="{meta["date"]}"', foot=foot, scene=int(mm))
 
 
 def write(root, days, studies):
@@ -147,46 +149,46 @@ def write(root, days, studies):
 <p id="found" role="status"></p>
 <ul class="months">{months}</ul>
 {rows}
-</div>""", "year.html"), encoding="utf-8")
+</div>""", "year.html", scene=1), encoding="utf-8")
 
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
-        (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], f'<div class="w open">{render(b)}</div>', up="../"), encoding="utf-8")
+        (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], f'<div class="w open">{render(b)}</div>', up="../", scene=8), encoding="utf-8")
     country = (root / "framework/building-a-country.md").read_text(encoding="utf-8")
-    (docs / "s/building-a-country.html").write_text(shell("Building a country", f'<div class="w open">{render(country)}</div>', up="../"), encoding="utf-8")
+    (docs / "s/building-a-country.html").write_text(shell("Building a country", f'<div class="w open">{render(country)}</div>', up="../", scene=11), encoding="utf-8")
     study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
     (docs / "studies.html").write_text(shell("Studies", f"""<div class="w open year">
 <h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
 <section><ol><li><a href="s/building-a-country.html"><b>Building a country</b><span>Strategy, work and leadership, with Scripture beside each</span></a></li>{study}</ol></section>
-</div>""", "studies.html"), encoding="utf-8")
+</div>""", "studies.html", scene=7), encoding="utf-8")
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
-    (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html"), encoding="utf-8")
+    (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html", scene=12), encoding="utf-8")
 
     # today.html works out the date in the browser and opens that day's page
-    (docs / "today.html").write_text(shell("Today", '<div class="w open"><h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p></div>', attrs=' data-go'), encoding="utf-8")
+    (docs / "today.html").write_text(shell("Today", '<div class="w open"><h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p></div>', attrs=' data-go', scene=1), encoding="utf-8")
 
-    (docs / "index.html").write_text(shell("Following Jesus", f"""<section class="sky" id="sky">
-<div class="say"><div id="say"><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p></div>
-<p class="act"><a class="go" id="go" href="today.html">Walk today's page</a></p></div>
-{journey.world()}
-<div class="ride"><button type="button" id="prev" aria-label="Place before">‹</button><button type="button" id="play" aria-pressed="false">Start walking</button><button type="button" id="next" aria-label="Next place">›</button>
-<input id="hour" type="range" min="0" max="1439" value="14" aria-label="Hour of the day"><p class="ticks" aria-hidden="true"><span>6 pm</span><span>midnight</span><span>6 am</span><span>noon</span><span>6 pm</span></p></div>
+    (docs / "index.html").write_text(shell("Following Jesus", f"""<section id="hero">
+<canvas id="gl" role="img" aria-label="A flight over the real hills and lakes of Scripture. A company of small lights follows one Light along the road, as the sky turns from sunset to night, sunrise and day."></canvas><canvas id="ov" aria-hidden="true"></canvas>
+<div class="say"><div id="say"><p class="w"></p><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p></div>
+<p><a class="go" id="go" href="today.html">Read today’s page</a></p></div>
+<div class="bar"><div class="ctl"><button type="button" id="play" aria-pressed="false">Walk on</button><button type="button" id="prev" aria-label="Back to the last place">Back</button><button type="button" id="next" aria-label="Next place">Next</button></div>
+<input id="hour" type="range" min="0" max="1439" value="0" aria-label="Hour of the day"><span id="clock"></span></div>
 </section>
-<section class="w wide places">
+<section class="wide places">
 <h2>One day with Him, round the clock</h2>
-<p>In Genesis a day starts with the evening. So does ours, at 6 pm. These twelve moments go once round the day, and one more person joins the road at each. Choose one and the world turns to it.</p>
+<p>In Genesis a day starts with the evening. So does ours, at 6 pm. These twelve moments go once round the day. Choose one and the road goes there.</p>
 <ol id="places">{journey.day_list(html.escape)}</ol>
-<p class="fine">Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see".</p>
+<p class="fine">Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see". The land is drawn from measured heights, made about twice as tall so that you can see the hills.</p>
 </section>
 <section class="year-road">
-<div class="w wide"><h2>One year, one road</h2>
-<p>366 days run from the shore where He said "Follow me" to the City He lights. Each month passes a place in Scripture. Every stone is a day. Choose one to stop there.</p>
+<div class="wide"><h2>One year, one road</h2>
+<p>366 days run from the shore where He said "Follow me" to the City He lights. Each month passes a place in Scripture. Every light is a day. Choose one to stop there.</p>
 <p id="count" role="status"></p></div>
-{journey.year_map(metas)}
-<p class="w wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
-</section>""", "index.html"), encoding="utf-8")
+{journey.year_road(metas)}
+<p class="wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
+</section>""", "index.html", script='<script src="road.js" type="module"></script>'), encoding="utf-8")
     (docs / ".nojekyll").touch()
-    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#3a2a72" d="M0 0h32v32H0z"/><circle cx="16" cy="40" r="20" fill="#2f7d55"/>'
-                                   '<circle cx="16" cy="12" r="8" fill="#ffd257" opacity=".4"/><circle cx="16" cy="12" r="4.5" fill="#fff"/></svg>\n', encoding="utf-8")
+    (docs / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#0b1018" d="M0 0h32v32H0z"/><path d="M0 25q9-6 16-4t16-3v14H0z" fill="#2c4058"/>'
+                                   '<circle cx="16" cy="16" r="10" fill="#f3b75c" opacity=".35"/><circle cx="16" cy="16" r="4.5" fill="#fff6e2"/></svg>\n', encoding="utf-8")

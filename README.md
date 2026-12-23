@@ -1,4 +1,4 @@
-<a href="https://oluwaseyiashiru.github.io/FollowingJesus/"><img src="docs/cover.webp" alt="Following Jesus. People walk behind a light on a road round a small world, as the sky turns from evening to night, morning and day." width="100%"></a>
+<a href="https://oluwaseyiashiru.github.io/FollowingJesus/"><img src="docs/cover.webp" alt="Following Jesus. A company of small lights follows one Light over the real hills and lakes of Scripture, as the sky turns from sunset to night, sunrise and day." width="100%"></a>
 
 <h3 align="center"><a href="https://oluwaseyiashiru.github.io/FollowingJesus/">Start the journey</a></h3>
 
@@ -64,6 +64,7 @@ You see the result first. When you approve it, it is saved and the menu updates.
 - `studies/` word studies and claim checks
 - `framework/` the vision, [building a country](framework/building-a-country.md), and [proposals for Believers Country](framework/believers-country-proposals.md) with the decision on each
 - `docs/` the website. It is built from the pages, so edit the pages and not the HTML
+- `tools/scenery/` makes the land and the month pictures from open height measurements. The hills are drawn about twice their real height
 - `sources/` where the texts and quotes come from, and [where to listen, by topic](sources/topics.md)
 - `.claude/skills/following-jesus/` the skill, your language framework and the house rules
 

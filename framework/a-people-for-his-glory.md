@@ -48,4 +48,4 @@ Each page starts from the Bible text and looks up its Hebrew or Greek words. The
 
 This is personal study. It is not for sale. It is independent, and no one who is quoted has endorsed it. Every quotation names its source, and quotations from recorded messages link to the minute where they were spoken. The older writers are in the public domain.
 
-**Texts used:** SBL Greek New Testament (MorphGNT edition), Open Scriptures Hebrew Bible (CC BY 4.0), and Strong's word entries from Open Scriptures (CC BY-SA). The typefaces are Gentium Book Plus and Frank Ruhl Libre, under the SIL Open Font License.
+**Texts used:** SBL Greek New Testament (MorphGNT edition), Open Scriptures Hebrew Bible (CC BY 4.0), and Strong's word entries from Open Scriptures (CC BY-SA). The typefaces are Libre Caslon, Gentium Book Plus for Greek and Frank Ruhl Libre for Hebrew, under the SIL Open Font License. The land in the pictures is drawn from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), an open set of measured heights. The road home and the City have no place on a map, so their pictures borrow hills in Israel.
