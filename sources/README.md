@@ -11,6 +11,7 @@ The KJV follows a slightly different Greek text from the SBL edition. Where that
 **Messages**
 - `messages.json` lists the 1,281 catalogued videos: title, channel, length and link. `transcribed: true` marks the 272 whose words were collected. Transcripts are not stored here.
 - `topics.md` shows where to listen, topic by topic, with a link to the minute.
+- `joseph-prince-messages.csv` lists the 540 Joseph Prince videos found. `yes` in the `transcribed` column marks the 72 whose words were collected.
 - Quotes come from automatic captions. **Listen at the link before you publish one.** The other videos were left out because they repeat the same message, have no captions, or are guests, concerts, talk shows and events of several hours.
 
 **Older writers (public domain)**

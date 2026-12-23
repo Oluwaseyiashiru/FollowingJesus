@@ -65,7 +65,9 @@ def problems(path, meta, body, study=False):
 def main():
     days = {p: load(p) for p in sorted((ROOT / "devotionals").glob("*/*.md"))}
     studies = {p: load(p) for p in sorted((ROOT / "studies").glob("*.md")) if p.stem != "README"}
-    bad = {p: e for d, s in ((days, False), (studies, True)) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
+    prince = {p: load(p) for p in sorted((ROOT / "joseph-prince").glob("*/*.md"))}  # undated, so the file name stands in for the date
+    prince = {p: ({**m, "date": p.stem}, b) for p, (m, b) in prince.items()}
+    bad = {p: e for d, s in ((days, False), (studies, True), (prince, False)) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
     if bad:
         for p, e in bad.items():
             print(f"{p.relative_to(ROOT)}: {'; '.join(e)}")
@@ -75,7 +77,7 @@ def main():
     lines = ["# Menu", "", "*Built by `tools/build.py`. Do not edit by hand.*", "",
              f"**{len(days)} of 366 days written · {len(studies)} separate word studies**", "",
              "[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · "
-             "[By Scripture](#by-scripture) · [Word studies](#word-studies)", "", "## By date"]
+             "[By Scripture](#by-scripture) · [Word studies](#word-studies) · [Joseph Prince](#joseph-prince)", "", "## By date"]
     month = None
     for p, (m, _) in days.items():
         mm, dd = m["date"].split("-")
@@ -97,9 +99,14 @@ def main():
     key = lambda kv: (order.index(parse(kv[1][0]["scripture"])[0]), parse(kv[1][0]["scripture"])[1:])
     lines += ["", "## By Scripture", ""] + [f"- {m['scripture']}: {link(p, m)}" for p, (m, _) in sorted(both.items(), key=key)]
     lines += ["", "## Word studies", ""] + [f"- {link(p, m)} ({m['scripture']})" for p, (m, _) in studies.items()]
+    lines += ["", "## Joseph Prince", "", "A separate collection. Start with [his ideology](joseph-prince/ideology.md).", ""]
+    by_topic = defaultdict(list)
+    for p, (m, _) in prince.items():
+        by_topic[site_pages.topic(p)].append(f"{link(p, m)} ({m['scripture']})")
+    lines += [f"- **{t}:** {' · '.join(v)}" for t, v in by_topic.items()]
     (ROOT / "MENU.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    site_pages.write(ROOT, days, studies)
-    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies)} studies.")
+    site_pages.write(ROOT, days, studies, prince)
+    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies)} studies, {len(prince)} Joseph Prince pages.")
 
 
 if __name__ == "__main__":

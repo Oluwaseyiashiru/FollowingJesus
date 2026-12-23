@@ -23,7 +23,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
 
 ## Steps
 
-1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it. For what Pastor Poju has said on a topic, `sources/topics.md` links to the minute. Check who is speaking, because some uploads include guests.
+1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it. For what Pastor Poju has said on a topic, `sources/topics.md` links to the minute. For Joseph Prince, start from `joseph-prince/ideology.md`. Check who is speaking, because some uploads include guests.
 2. **Read the passage in context.** Read the paragraph around the verse, not only the verse. Ask who is speaking, to whom, and at what point in God's story.
 3. **Look up the words.** Run the script, because memory gets Greek and Hebrew forms wrong:
    ```
@@ -82,6 +82,7 @@ Start from these rather than from memory, and add to them:
 Show the result first. Save it only when the user approves it.
 
 - Dated devotional: `devotionals/MM-month/MM-DD.md`. Never replace an existing day without asking.
+- Joseph Prince devotional: `joseph-prince/topic/NN-short-name.md`, with the front matter and sections of a dated one but no date.
 - Topic devotional without a date, or word study: `studies/short-name.md`, with the five numbered layers.
 - Then run `python3 tools/build.py`. It checks the page and rebuilds the menu and the website in `docs/`. Fix what it reports.
 - If the result suggests a change to Believers Country teaching, add it to `framework/believers-country-proposals.md` as a proposal. Leave the Believers Country website and Corpus alone unless the user asks.

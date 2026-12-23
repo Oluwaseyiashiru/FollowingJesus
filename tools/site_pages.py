@@ -91,13 +91,23 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 """
 
 
-def day_page(meta, body, prev, nxt):
-    mm, dd = meta["date"].split("-")
+def topic(path):
+    return path.parent.name.replace("-", " ").capitalize().replace("spirit", "Spirit")
+
+
+def day_page(meta, body, prev, nxt, scene=0, label=""):
+    """A dated page, or a page of a collection when it is given a scene and a label."""
+    if not label:
+        mm, dd = meta["date"].split("-")
+        scene, label = int(mm), f"{int(dd)} {month_name[int(mm)]}"
+        attrs, others = f' class="day" data-day="{meta["date"]}"', "Other days"
+    else:
+        attrs, others = ' class="day"', "Other pages"
     body, more = re.search(r"^(.*?)\n\*(Read further:.*)\*\s*$", body.strip(), re.S).groups()
     head, *parts = re.split(r"\n(?=## )", body)
     head = head.split("\n", 1)[1].strip()  # the "# date · title" line is rebuilt below
     full = "full_study" in meta
-    opening = f'<p class="date" data-open>{int(dd)} {month_name[int(mm)]}</p>\n<h1 data-open>{inline(meta["title"])}</h1>\n'
+    opening = f'<p class="date" data-open>{label}</p>\n<h1 data-open>{inline(meta["title"])}</h1>\n'
     if not full:
         verse, ref, head = (head.split("\n\n", 2) + [""])[:3]
         opening += (render(verse) + render(ref)).replace("<blockquote>", "<blockquote data-open>").replace("<p>", "<p data-open>")
@@ -115,15 +125,15 @@ def day_page(meta, body, prev, nxt):
             bands += f'<section class="dip d{n}"><div class="w">{told}{extra}</div></div></section>\n'
         else:
             plain += f'\n<div class="part">{render(p)}</div>'
-    foot = (f'<nav class="foot" aria-label="Other days"><div class="w"><a rel="prev" href="{prev["date"]}.html">Before: {inline(prev["title"])}</a>'
+    foot = (f'<nav class="foot" aria-label="{others}"><div class="w"><a rel="prev" href="{prev["date"]}.html">Before: {inline(prev["title"])}</a>'
             f'<a rel="next" href="{nxt["date"]}.html">Next: {inline(nxt["title"])}</a></div></nav>')
-    return shell(f'{meta["title"]} ({int(dd)} {month_name[int(mm)]})',
+    return shell(f'{meta["title"]} ({re.sub("<.*?>", "", label)})',
                  f'<div class="dusk">\n{opening}</div>\n<div class="w told">{plain}</div>\n<div class="walk"><i class="trail"></i>{bands}</div>',
-                 up="../", attrs=f' class="day" data-day="{meta["date"]}"', foot=foot, scene=int(mm))
+                 up="../", attrs=attrs, foot=foot, scene=scene)
 
 
-def write(root, days, studies):
-    """days and studies map a path to (front matter, body)."""
+def write(root, days, studies, prince):
+    """days, studies and prince map a path to (front matter, body)."""
     docs = root / "docs"
     (docs / "d").mkdir(parents=True, exist_ok=True)
     metas = [m for m, _ in days.values()]
@@ -161,7 +171,23 @@ def write(root, days, studies):
 <h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
 <section><ol><li><a href="s/building-a-country.html"><b>Building a country</b><span>Strategy, work and leadership, with Scripture beside each</span></a></li>{study}</ol></section>
+<section><h2>Collections</h2><ol><li><a href="jp/index.html"><b>Joseph Prince</b><span>His ideology in his own words, and {len(prince)} devotionals by topic</span></a></li></ol></section>
 </div>""", "studies.html", scene=7), encoding="utf-8")
+
+    (docs / "jp").mkdir(exist_ok=True)
+    ideology = (root / "joseph-prince/ideology.md").read_text(encoding="utf-8")
+    (docs / "jp/ideology.html").write_text(shell("Joseph Prince: his ideology", f'<div class="w open">{render(ideology)}</div>', up="../", scene=5), encoding="utf-8")
+    pages, groups = list(prince.items()), {}
+    for i, (p, (m, b)) in enumerate(pages):
+        back = f'<a href="index.html">Joseph Prince</a>, {topic(p)}'
+        (docs / "jp" / f"{p.stem}.html").write_text(day_page(m, b, pages[i - 1][1][0], pages[(i + 1) % len(pages)][1][0], 5, back), encoding="utf-8")
+        groups.setdefault(topic(p), []).append(f'<li><a href="{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>')
+    (docs / "jp/index.html").write_text(shell("Joseph Prince", f"""<div class="w open year">
+<h1>Joseph Prince</h1>
+<p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
+<section><ol><li><a href="ideology.html"><b>His ideology</b><span>The one idea behind everything, and thirteen beliefs in his own words</span></a></li></ol></section>
+{"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in groups.items())}
+</div>""", up="../", scene=5), encoding="utf-8")
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
     (docs / "people.html").write_text(shell("A people for His glory", f'<div class="w open">{vision}</div>', "people.html", scene=12), encoding="utf-8")
