@@ -71,4 +71,4 @@ You see the result first. When you approve it, it is saved and the menu updates.
 After editing any page, run `python3 tools/build.py`. It checks the verse, the original words and the sections, then rebuilds the menu and the website.
 
 ## Please note
-This is personal study material. It is independent and is not endorsed by Pastor Poju Oyemade, The Covenant Nation, Joseph Prince, New Creation Church, Pastor Chris Oyakhilome, Loveworld, Christ Embassy or any writer quoted. It is not for sale.
+This is personal study material. It is independent and is not endorsed by Pastor Poju Oyemade, The Covenant Nation, Joseph Prince, New Creation Church, Pastor Chris Oyakhilome, Loveworld, Christ Embassy, Pastor Sam Adeyemi, Daystar Christian Centre or any writer quoted. It is not for sale.
