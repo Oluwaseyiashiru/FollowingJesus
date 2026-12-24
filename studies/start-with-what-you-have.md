@@ -22,6 +22,8 @@ sure: Likely
 
 > וַיֹּאמֶר אֵלֶיהָ אֱלִישָׁע מָה אֶעֱשֶׂה לָּךְ הַגִּידִי לִי מַה **יֶּשׁ** לכי בַּבָּיִת וַתֹּאמֶר אֵין לְשִׁפְחָתְךָ כֹל בַּבַּיִת כִּי אִם **אָסוּךְ** **שָׁמֶן**
 
+*vayyomer eleha elisha mah e'eseh lakh haggidi li mah **yesh** babbayit vattomer en leshifchatkha khol babbayit ki im **asukh** **shamen***
+
 ### 3. Word for word
 
 > And-he-said to-her Elisha, What shall-I-do for-you? Tell me, what there-is to-you in-the-house. And-she-said, There-is-not to-your-maidservant anything in-the-house except a-flask-of oil.
@@ -54,15 +56,15 @@ sure: Likely
 
 ## How Scripture builds it
 
-| Who | What was there | What God did with it |
-|---|---|---|
-| Moses (Exodus 4:2) | A rod. "What is that in thine hand?" | He used it before Pharaoh and at the sea |
-| Gideon (Judges 6:14) | "Go in this thy might", and he felt that he had none | He saved Israel, with a small band |
-| David (1 Samuel 17:40) | A staff, a sling and five stones | The giant fell, and it was the LORD's battle |
-| A widow at Zarephath (1 Kings 17:12) | A handful of meal and a little oil | It lasted through the famine |
-| A boy (John 6:9) | Five loaves and two fishes. "What are they among so many?" | Thousands ate |
-| Peter (Acts 3:6) | "Silver and gold have I none; but such as I have give I thee" | A man walked, in the name of Jesus |
-| The church (2 Corinthians 8:12) | A willing mind | It is accepted "according to that a man hath, and not according to that he hath not" |
+| Who | What was there | What God did with it | In the original |
+|---|---|---|---|
+| Moses (Exodus 4:2) | A rod. "What is that in thine hand?" | He used it before Pharaoh and at the sea | **מַטֶּה** (*matteh*), a staff |
+| Gideon (Judges 6:14) | "Go in this thy might", and he felt that he had none | He saved Israel, with a small band | **בְּכֹחֲךָ** (*bekhochakha*), in your strength |
+| David (1 Samuel 17:40) | A staff, a sling and five stones | The giant fell, and it was the LORD's battle | **וְקַלְּעוֹ** (*veqal'o*), his sling |
+| A widow at Zarephath (1 Kings 17:12) | A handful of meal and a little oil | It lasted through the famine | **וּמְעַט** (*um'at*), a little |
+| A boy (John 6:9) | Five loaves and two fishes. "What are they among so many?" | Thousands ate | **πέντε** (*pente*), five |
+| Peter (Acts 3:6) | "Silver and gold have I none; but such as I have give I thee" | A man walked, in the name of Jesus | **ἔχω** (*echō*), I have |
+| The church (2 Corinthians 8:12) | A willing mind | It is accepted "according to that a man hath, and not according to that he hath not" | **προθυμία** (*prothymia*), a willing mind |
 
 That last line is the clearest teaching of all. God does not measure you by what you do not have.
 

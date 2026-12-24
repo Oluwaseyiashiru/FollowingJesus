@@ -7,6 +7,7 @@
 Texts are downloaded once and kept in ~/.cache/following-jesus.
 """
 import json, re, sys, unicodedata, urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 CACHE = Path.home() / ".cache/following-jesus"
@@ -27,6 +28,7 @@ OT = dict(p.split("=") for p in "Genesis=Gen Exodus=Exod Leviticus=Lev Numbers=N
 OT = {k.replace("_", " "): v for k, v in OT.items()}
 
 
+@lru_cache(maxsize=None)
 def fetch(path):
     f = CACHE / path.replace("/", "_")
     if not f.exists():

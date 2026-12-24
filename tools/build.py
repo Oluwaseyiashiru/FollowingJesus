@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / ".claude/skills/following-jesus/scripts"))
 from scripture import bare, kjv, parse, words  # noqa: E402
+import original  # noqa: E402
 import site_pages  # noqa: E402
 
 NEED = "date title scripture word topics situations quote_source sure".split()
@@ -61,7 +62,9 @@ def problems(path, meta, body, study=False):
                 out.append("the words to meditate on are not in the KJV verse")
         found = {bare(w[0]) for w in words(meta["scripture"])}
         out += [f"{w} is not in {meta['scripture']}" for w in meta["word"].split(", ") if bare(w) not in found]
-    except (ValueError, KeyError, TypeError) as e:
+        if study:
+            out += original.problems(meta, body)
+    except (ValueError, KeyError, TypeError, StopIteration) as e:
         out.append(f"scripture check failed: {e}")
     return out
 

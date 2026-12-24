@@ -254,3 +254,5 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 @media(max-width:34em){.lettered{grid-template-columns:1fr}.lettered h2{padding-bottom:.8rem}}
 /* A three-column table stacks on a phone, so nothing is cut off at the side */
 @media(max-width:34em){.told table{min-width:0}table:has(th:nth-child(3)) tr:has(th){display:none}table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;border:0;padding:0}table:has(th:nth-child(3)) tr{padding:.8rem 0;border-bottom:1px solid var(--line)}table:has(th:nth-child(3)) td:first-child{color:var(--lamp)}}
+/* The verses of a study, each opening to its Greek or Hebrew */
+.own details{border-top:1px solid var(--line)}.own summary{width:auto;padding:.7rem 0;min-height:46px;color:var(--ink)}.own details p{font-size:inherit;margin:0 0 .7rem}.own details p:first-of-type{color:var(--lamp);font-size:1.25rem;line-height:1.7}.own details[open]{padding-bottom:.8rem}

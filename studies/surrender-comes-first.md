@@ -22,6 +22,8 @@ sure: Likely
 
 > καὶ ἔλεγεν· **Αββα** ὁ πατήρ, πάντα δυνατά σοι· παρένεγκε τὸ **ποτήριον** τοῦτο ἀπ' ἐμοῦ· ἀλλ' οὐ τί ἐγὼ **θέλω** ἀλλὰ τί σύ.
 
+*kai elegen **Abba** ho patēr panta dynata soi parenenke to **potērion** touto ap emou all ou ti egō **thelō** alla ti sy*
+
 ### 3. Word for word
 
 > And he-was-saying, Abba, the Father, all-things possible to-you; take-away the cup this from me; but not what I want, but what you.
@@ -56,15 +58,15 @@ sure: Likely
 
 ## How Scripture builds it
 
-| Who | What they wanted or feared | What they did |
-|---|---|---|
-| Abraham (Hebrews 11:8) | He did not know where he was going | "By faith... obeyed; and he went out" |
-| Abraham again (Genesis 22:5) | God had asked him for his son | He said, "I and the lad will... come again to you" |
-| Jonah (Jonah 1:3) | He wanted another answer | He ran, and the storm came. He learned it in the fish |
-| Mary (Luke 1:38) | She had asked, "How shall this be?" | "Be it unto me according to thy word" |
-| Jesus (John 5:30) | "I seek not mine own will" | He heard the Father first, and then He judged |
-| The disciples (Matthew 6:10) | He was teaching them to pray | "Thy will be done" comes before "give us our daily bread" |
-| All of us (Romans 12:1-2) | We want to know God's will | We present ourselves first, and then we "prove" what His will is |
+| Who | What they wanted or feared | What they did | In the original |
+|---|---|---|---|
+| Abraham (Hebrews 11:8) | He did not know where he was going | "By faith... obeyed; and he went out" | **ὑπήκουσεν** (*hypēkousen*), he listened and obeyed |
+| Abraham again (Genesis 22:5) | God had asked him for his son | He said, "I and the lad will... come again to you" | **וְנָשׁוּבָה** (*venashuvah*), we will come back |
+| Jonah (Jonah 1:3) | He wanted another answer | He ran, and the storm came. He learned it in the fish | **לִבְרֹחַ** (*livroach*), to run away |
+| Mary (Luke 1:38) | She had asked, "How shall this be?" | "Be it unto me according to thy word" | **γένοιτό** (*genoito*), let it be |
+| Jesus (John 5:30) | "I seek not mine own will" | He heard the Father first, and then He judged | **ἀκούω** (*akouō*), I hear |
+| The disciples (Matthew 6:10) | He was teaching them to pray | "Thy will be done" comes before "give us our daily bread" | **θέλημά** (*thelēma*), will |
+| All of us (Romans 12:1-2) | We want to know God's will | We present ourselves first, and then we "prove" what His will is | **παραστῆσαι** (*parastēsai*), to present |
 
 Romans 12 is the closest the Bible comes to setting out the order. First, "present your bodies". Then, "that ye may prove what is that good, and acceptable, and perfect, will of God."
 

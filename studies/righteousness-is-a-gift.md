@@ -22,6 +22,8 @@ sure: Settled
 
 > εἰ γὰρ τῷ τοῦ ἑνὸς παραπτώματι ὁ θάνατος ἐβασίλευσεν διὰ τοῦ ἑνός, πολλῷ μᾶλλον οἱ τὴν περισσείαν τῆς χάριτος καὶ τῆς **δωρεᾶς** τῆς **δικαιοσύνης** **λαμβάνοντες** ἐν ζωῇ **βασιλεύσουσιν** διὰ τοῦ ἑνὸς Ἰησοῦ Χριστοῦ.
 
+*ei gar tō tou henos paraptōmati ho thanatos ebasileusen dia tou henos pollō mallon hoi tēn perisseian tēs charitos kai tēs **dōreas** tēs **dikaiosynēs** **lambanontes** en zōē **basileusousin** dia tou henos Iēsou Christou*
+
 ### 3. Word for word
 
 > For if by the of-the one trespass the death reigned through the one, much more the-ones the abundance of-the grace and of-the gift of-the righteousness receiving, in life will-reign through the one, Jesus Christ.
@@ -58,15 +60,15 @@ sure: Settled
 
 ## How Scripture builds it
 
-| Where | What it adds |
-|---|---|
-| Genesis 15:6 | Abraham believed the LORD, and it was "counted" to him for righteousness. This was before the law was given |
-| Isaiah 61:10 | Righteousness is a robe that God puts on a person. "He hath covered me" |
-| Jeremiah 23:6 | It is a Person. The coming King is Himself our righteousness |
-| Romans 3:24 | "Justified freely by his grace", through the redemption in Christ |
-| Romans 4:5 | It is for the one who "worketh not, but believeth on him that justifieth the ungodly" |
-| 2 Corinthians 5:21 | The exchange. He was made sin for us, and we are made righteousness in Him |
-| Philippians 3:9 | Paul, who had plenty of his own, let it go to be "found in him" |
+| Where | What it adds | In the original |
+|---|---|---|
+| Genesis 15:6 | Abraham believed the LORD, and it was "counted" to him for righteousness. This was before the law was given | **וַיַּחְשְׁבֶהָ** (*vayyachsheveha*), He counted it |
+| Isaiah 61:10 | Righteousness is a robe that God puts on a person. "He hath covered me" | **מְעִיל** (*me'il*), a robe |
+| Jeremiah 23:6 | It is a Person. The coming King is Himself our righteousness | **צִדְקֵנוּ** (*tsidqenu*), our righteousness |
+| Romans 3:24 | "Justified freely by his grace", through the redemption in Christ | **δωρεὰν** (*dōrean*), as a gift, for nothing |
+| Romans 4:5 | It is for the one who "worketh not, but believeth on him that justifieth the ungodly" | **λογίζεται** (*logizetai*), is counted |
+| 2 Corinthians 5:21 | The exchange. He was made sin for us, and we are made righteousness in Him | **γενώμεθα** (*genōmetha*), we might become |
+| Philippians 3:9 | Paul, who had plenty of his own, let it go to be "found in him" | **εὑρεθῶ** (*heurethō*), be found |
 
 Read down the table. The Law, the Prophets and the Apostle say one thing. It is counted, it is put on, and it is received.
 

@@ -22,6 +22,8 @@ sure: Settled
 
 > ὥστε οὐκέτι εἶ **δοῦλος** ἀλλὰ **υἱός**· εἰ δὲ υἱός, καὶ **κληρονόμος** διὰ θεοῦ.
 
+*hōste ouketi ei **doulos** alla **huios** ei de **huios** kai **klēronomos** dia theou*
+
 *The KJV follows Greek copies that end "heir of God through Christ". The oldest copies end "heir through God". The point is the same: God made you one.*
 
 ### 3. Word for word
@@ -58,15 +60,15 @@ sure: Settled
 
 ## How Scripture builds it
 
-| Where | What came first | What followed |
-|---|---|---|
-| Exodus 4:22 | "Israel is my son, even my firstborn" | They were brought out, and later they were given the law |
-| Matthew 3:17 | "This is my beloved Son, in whom I am well pleased" | His public work began after this |
-| John 13:3-4 | "Jesus knowing... that he was come from God, and went to God" | He took a towel and washed their feet |
-| John 1:12 | We received Him, and He gave us the right to become children of God | A new life began |
-| Ephesians 2:10 | "We are his workmanship, created in Christ Jesus" | "Unto good works" |
-| Ephesians 4:1 | Three chapters on what God has done for us | "Walk worthy" |
-| 1 John 3:1-2 | "Now are we the sons of God" | One day we shall be like Him |
+| Where | What came first | What followed | In the original |
+|---|---|---|---|
+| Exodus 4:22 | "Israel is my son, even my firstborn" | They were brought out, and later they were given the law | **בְּנִי** (*beni*), My son |
+| Matthew 3:17 | "This is my beloved Son, in whom I am well pleased" | His public work began after this | **ἀγαπητός** (*agapētos*), beloved |
+| John 13:3-4 | "Jesus knowing... that he was come from God, and went to God" | He took a towel and washed their feet | **εἰδὼς** (*eidōs*), knowing |
+| John 1:12 | We received Him, and He gave us the right to become children of God | A new life began | **ἐξουσίαν** (*exousian*), the right |
+| Ephesians 2:10 | "We are his workmanship, created in Christ Jesus" | "Unto good works" | **ποίημα** (*poiēma*), a thing made |
+| Ephesians 4:1 | Three chapters on what God has done for us | "Walk worthy" | **ἀξίως** (*axiōs*), worthily |
+| 1 John 3:1-2 | "Now are we the sons of God" | One day we shall be like Him | **νῦν** (*nyn*), now |
 
 Look at Matthew 3 and Matthew 4 together. The Father said, "This is my beloved Son." The next voice said, "**If** thou be the Son of God" (Matthew 4:3). The test came at the very place where the Father had spoken. It often does for us as well.
 

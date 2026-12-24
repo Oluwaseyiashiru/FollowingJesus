@@ -45,6 +45,11 @@ This framework provides a repeatable, transparent structure for presenting Scrip
 
 ---
 
+## Every scripture, not only the main one *(added December 2026)*
+No scripture stands in English alone. The main verse goes through all five layers. Every supporting scripture shows its key Greek or Hebrew word beside it, with how it sounds and what it means. In the repo, write the draft with the marks explained in `tools/original.py`, which fills in the words from the text itself. The build then opens every verse named in the study in its original language, and it stops if a word is not in the verse beside it.
+
+---
+
 ## Reusable Template (Copy & Paste)
 
 ```markdown

@@ -7,6 +7,7 @@ from calendar import month_name
 from pathlib import Path, PurePosixPath
 
 import archive
+import original
 import journey
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
@@ -40,6 +41,10 @@ def inline(s):
     s = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*(?!\*)(.+?)\*", r"<em>\1</em>", s)
+    return inline_scripts(s)
+
+
+def inline_scripts(s):
     s = HEBREW.sub(lambda m: f'<bdi lang="he">{m[0]}</bdi>', s)
     return GREEK.sub(lambda m: f'<span lang="el">{m[0]}</span>', s)
 
@@ -220,7 +225,7 @@ def write(root, days, studies, full, collections):
 
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
-        (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
+        (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b) + inline_scripts(original.section(m, b)), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
     groups = {k: "" for k in GROUPS}
     for p, (m, _) in studies.items():
         about = f'{m["about"]}. ' if "about" in m else ""
