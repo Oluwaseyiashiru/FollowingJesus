@@ -367,36 +367,36 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [Four Things They Kept Doing](devotionals/11-november/11-01.md) | Acts 2:42 | προσκαρτεροῦντες, διδαχῇ, κοινωνίᾳ, τοῦ, ἄρτου, προσευχαῖς |
-| 2 | [A House Without Shame](devotionals/11-november/11-02.md) | Genesis 2:25 | שְׁנֵיהֶם, עֲרוּמִּים, יִתְבֹּשָׁשׁוּ |
-| 3 | [Whole, with a Gate](devotionals/11-november/11-03.md) | Proverbs 25:28 | עִיר, פְּרוּצָה, חוֹמָה, מַעְצָר, לְרוּחוֹ |
-| 4 | [As for Me and My House](devotionals/11-november/11-04.md) | Joshua 24:15 | בַּחֲרוּ, הַיּוֹם, תַעֲבֹדוּן, וְאָנֹכִי, וּבֵיתִי, נַעֲבֹד, יְהוָה |
-| 5 | [As God Forgave You](devotionals/11-november/11-05.md) | Ephesians 4:32 | γίνεσθε, χρηστοί, εὔσπλαγχνοι, χαριζόμενοι, ἐχαρίσατο |
-| 6 | [Putting Up with Each Other](devotionals/11-november/11-06.md) | Colossians 3:13 | ἀνεχόμενοι, ἀλλήλων, χαριζόμενοι, μομφήν, ἐχαρίσατο |
+| 1 | [Four Things They Kept Doing](devotionals/11-november/11-01.md) | Acts 2:42 | προσκαρτεροῦντες, κοινωνίᾳ, κλάσει |
+| 2 | [A House Without Shame](devotionals/11-november/11-02.md) | Genesis 2:25 | עֲרוּמִּים, שְׁנֵיהֶם, יִתְבֹּשָׁשׁוּ |
+| 3 | [Whole, with a Gate](devotionals/11-november/11-03.md) | Proverbs 25:28 | פְּרוּצָה, חוֹמָה, מַעְצָר |
+| 4 | [As for Me and My House](devotionals/11-november/11-04.md) | Joshua 24:15 | בַּחֲרוּ, תַעֲבֹדוּן, הַיּוֹם |
+| 5 | [As God Forgave You](devotionals/11-november/11-05.md) | Ephesians 4:32 | χρηστοί, εὔσπλαγχνοι, ἐχαρίσατο |
+| 6 | [Putting Up with Each Other](devotionals/11-november/11-06.md) | Colossians 3:13 | ἔχῃ, μομφήν, ἐχαρίσατο |
 | 7 | [The New Commandment](devotionals/11-november/11-07.md) ★ | John 13:34 | ἐντολὴν, καινὴν, ἀγαπᾶτε, ἠγάπησα, καθὼς |
-| 8 | [Family Affection](devotionals/11-november/11-08.md) | Romans 12:10 | φιλαδελφίᾳ, φιλόστοργοι, τιμῇ, ἀλλήλους, προηγούμενοι |
-| 9 | [Under the Load Together](devotionals/11-november/11-09.md) | Galatians 6:2 | ἀλλήλων, βάρη, βαστάζετε, ἀναπληρώσετε, νόμον |
-| 10 | [Remember the Poor](devotionals/11-november/11-10.md) | Galatians 2:10 | μόνον, πτωχῶν, μνημονεύωμεν, ἐσπούδασα, ποιῆσαι |
-| 11 | [Do Not Sit on the Offence](devotionals/11-november/11-11.md) | 1 John 2:10 | ἀγαπῶν, ἀδελφὸν, φωτὶ, μένει, σκάνδαλον |
-| 12 | [Mercy Has the Last Word](devotionals/11-november/11-12.md) | James 2:13 | κρίσις, τῷ, ἔλεος, κατακαυχᾶται, ἔλεος |
-| 13 | [Quick to Listen](devotionals/11-november/11-13.md) | James 1:19 | ταχὺς, ἀκοῦσαι, βραδὺς, λαλῆσαι, ὀργήν |
+| 8 | [Family Affection](devotionals/11-november/11-08.md) | Romans 12:10 | φιλαδελφίᾳ, φιλόστοργοι, προηγούμενοι |
+| 9 | [Under the Load Together](devotionals/11-november/11-09.md) | Galatians 6:2 | βαστάζετε, βάρη, ἀναπληρώσετε |
+| 10 | [Remember the Poor](devotionals/11-november/11-10.md) | Galatians 2:10 | μνημονεύωμεν, πτωχῶν, ἐσπούδασα |
+| 11 | [Do Not Sit on the Offence](devotionals/11-november/11-11.md) | 1 John 2:10 | μένει, φωτὶ, σκάνδαλον |
+| 12 | [Mercy Has the Last Word](devotionals/11-november/11-12.md) | James 2:13 | ἔλεος, κρίσις, κατακαυχᾶται |
+| 13 | [Quick to Listen](devotionals/11-november/11-13.md) | James 1:19 | ταχὺς, βραδὺς, ὀργήν |
 | 14 | [Losing Count](devotionals/11-november/11-14.md) ★ | Matthew 18:21-22 | ποσάκις, ἀφήσω, ἑπτάκις, ἑβδομηκοντάκις |
-| 15 | [Love That Gives Itself](devotionals/11-november/11-15.md) | Ephesians 5:25 | ἄνδρες, ἀγαπᾶτε, Χριστὸς, ἠγάπησεν, ἐκκλησίαν, παρέδωκεν |
-| 16 | [Do Not Make Them Angry](devotionals/11-november/11-16.md) | Ephesians 6:4 | πατέρες, παροργίζετε, τέκνα, ἐκτρέφετε, παιδείᾳ, νουθεσίᾳ |
-| 17 | [Unless the Lord Builds](devotionals/11-november/11-17.md) | Psalms 127:1 | יְהוָה, יִבְנֶה, בַיִת, שָׁוְא, עִיר, שׁוֹמֵר |
-| 18 | [How Good It Is](devotionals/11-november/11-18.md) | Psalms 133:1 | מַה, טּוֹב, נָּעִים, שֶׁבֶת, אַחִים, יָחַד |
-| 19 | [Do Not Stop Meeting](devotionals/11-november/11-19.md) | Hebrews 10:25 | ἐγκαταλείποντες, ἐπισυναγωγὴν, ἔθος, παρακαλοῦντες, ἡμέραν |
-| 20 | [If One Suffers](devotionals/11-november/11-20.md) | 1 Corinthians 12:26 | πάσχει, μέλος, συμπάσχει, δοξάζεται, συγχαίρει |
+| 15 | [Love That Gives Itself](devotionals/11-november/11-15.md) | Ephesians 5:25 | ἠγάπησεν, παρέδωκεν, ἄνδρες |
+| 16 | [Do Not Make Them Angry](devotionals/11-november/11-16.md) | Ephesians 6:4 | παροργίζετε, ἐκτρέφετε, νουθεσίᾳ |
+| 17 | [Unless the Lord Builds](devotionals/11-november/11-17.md) | Psalms 127:1 | שָׁוְא, יִבְנֶה, שׁוֹמֵר |
+| 18 | [How Good It Is](devotionals/11-november/11-18.md) | Psalms 133:1 | נָּעִים, שֶׁבֶת, יָחַד |
+| 19 | [Do Not Stop Meeting](devotionals/11-november/11-19.md) | Hebrews 10:25 | ἐγκαταλείποντες, ἐπισυναγωγὴν, ἔθος |
+| 20 | [If One Suffers](devotionals/11-november/11-20.md) | 1 Corinthians 12:26 | συμπάσχει, συγχαίρει, μέλος |
 | 21 | [What Love Does](devotionals/11-november/11-21.md) ★ | 1 Corinthians 13:4-5 | μακροθυμεῖ, χρηστεύεται, ζηλοῖ, ζητεῖ, παροξύνεται, λογίζεται |
-| 22 | [Seek the Peace of the City](devotionals/11-november/11-22.md) | Jeremiah 29:7 | וְדִרְשׁוּ, שְׁלוֹם, הָעִיר, וְהִתְפַּלְלוּ, בִשְׁלוֹמָהּ |
-| 23 | [Peacemakers](devotionals/11-november/11-23.md) | Matthew 5:9 | μακάριοι, εἰρηνοποιοί, υἱοὶ, θεοῦ, κληθήσονται |
-| 24 | [You Are the Salt](devotionals/11-november/11-24.md) | Matthew 5:13 | Ὑμεῖς, ἐστε, ἅλας, γῆς, μωρανθῇ |
-| 25 | [The Fast That He Chose](devotionals/11-november/11-25.md) | Isaiah 58:6 | צוֹם, אֶבְחָרֵהוּ, פַּתֵּחַ, רֶשַׁע, רְצוּצִים, חָפְשִׁים |
-| 26 | [Open Your Mouth](devotionals/11-november/11-26.md) | Proverbs 31:8 | פְּתַח, פִּיךָ, לְאִלֵּם, דִּין, חֲלוֹף |
-| 27 | [Ambassadors](devotionals/11-november/11-27.md) | 2 Corinthians 5:20 | Χριστοῦ, πρεσβεύομεν, παρακαλοῦντος, δεόμεθα, καταλλάγητε, θεῷ |
+| 22 | [Seek the Peace of the City](devotionals/11-november/11-22.md) | Jeremiah 29:7 | וְדִרְשׁוּ, שָׁלוֹם, וְהִתְפַּלְלוּ |
+| 23 | [Peacemakers](devotionals/11-november/11-23.md) | Matthew 5:9 | εἰρηνοποιοί, μακάριοι, υἱοὶ |
+| 24 | [You Are the Salt](devotionals/11-november/11-24.md) | Matthew 5:13 | ἅλας, μωρανθῇ, γῆς |
+| 25 | [The Fast That He Chose](devotionals/11-november/11-25.md) | Isaiah 58:6 | צוֹם, פַּתֵּחַ, חָפְשִׁים |
+| 26 | [Open Your Mouth](devotionals/11-november/11-26.md) | Proverbs 31:8 | פְּתַח, לְאִלֵּם, דִּין |
+| 27 | [Ambassadors](devotionals/11-november/11-27.md) | 2 Corinthians 5:20 | πρεσβεύομεν, δεόμεθα, καταλλάγητε |
 | 28 | [Go and Make Disciples](devotionals/11-november/11-28.md) ★ | Matthew 28:19-20 | πορευθέντες, μαθητεύσατε, ἔθνη, βαπτίζοντες, διδάσκοντες, τηρεῖν, ἡμέρας |
-| 29 | [Be Ready to Answer](devotionals/11-november/11-29.md) | 1 Peter 3:15 | Χριστὸν, ἁγιάσατε, ἕτοιμοι, ἀπολογίαν, λόγον, ἐλπίδος |
-| 30 | [A Crowd Nobody Could Count](devotionals/11-november/11-30.md) | Revelation 7:9 | ὄχλος, πολύς, ἀριθμῆσαι, ἔθνους, φυλῶν, λαῶν, γλωσσῶν, λευκάς |
+| 29 | [Be Ready to Answer](devotionals/11-november/11-29.md) | 1 Peter 3:15 | ἀπολογίαν, ἐλπίδος, ἕτοιμοι |
+| 30 | [A Crowd Nobody Could Count](devotionals/11-november/11-30.md) | Revelation 7:9 | ἀριθμῆσαι, φυλῶν, φοίνικες |
 
 ### December
 
