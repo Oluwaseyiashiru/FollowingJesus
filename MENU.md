@@ -402,37 +402,37 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [Run Your Own Race](devotionals/12-december/12-01.md) | Hebrews 12:1 | νέφος, μαρτύρων, ὄγκον, ὑπομονῆς, τρέχωμεν, ἀγῶνα |
-| 2 | [Look at Jesus](devotionals/12-december/12-02.md) | Hebrews 12:2 | ἀφορῶντες, ἀρχηγὸν, τελειωτὴν, Ἰησοῦν, χαρᾶς, ὑπέμεινεν, σταυρὸν |
-| 3 | [Planted](devotionals/12-december/12-03.md) | John 12:24 | λέγω, κόκκος, σίτου, ἀποθάνῃ, μένει, καρπὸν, φέρει |
-| 4 | [But Not](devotionals/12-december/12-04.md) | 2 Corinthians 4:8-9 | θλιβόμενοι, στενοχωρούμενοι, ἀπορούμενοι, ἐξαπορούμενοι, ἐγκαταλειπόμενοι, καταβαλλόμενοι, ἀπολλύμενοι |
-| 5 | [A Weight of Glory](devotionals/12-december/12-05.md) | 2 Corinthians 4:17 | παραυτίκα, ἐλαφρὸν, θλίψεως, αἰώνιον, βάρος, δόξης, κατεργάζεται |
-| 6 | [Not Worth Comparing](devotionals/12-december/12-06.md) | Romans 8:18 | Λογίζομαι, ἄξια, παθήματα, καιροῦ, δόξαν, ἀποκαλυφθῆναι |
+| 1 | [Run Your Own Race](devotionals/12-december/12-01.md) | Hebrews 12:1 | ὄγκον, ὑπομονῆς, ἀγῶνα |
+| 2 | [Look at Jesus](devotionals/12-december/12-02.md) | Hebrews 12:2 | ἀφορῶντες, ἀρχηγὸν, καταφρονήσας |
+| 3 | [Planted](devotionals/12-december/12-03.md) | John 12:24 | κόκκος, μόνος, καρπὸν |
+| 4 | [But Not](devotionals/12-december/12-04.md) | 2 Corinthians 4:8-9 | στενοχωρούμενοι, ἐξαπορούμενοι, καταβαλλόμενοι |
+| 5 | [A Weight of Glory](devotionals/12-december/12-05.md) | 2 Corinthians 4:17 | βάρος, ἐλαφρὸν, κατεργάζεται |
+| 6 | [Not Worth Comparing](devotionals/12-december/12-06.md) | Romans 8:18 | Λογίζομαι, ἄξια, ἀποκαλυφθῆναι |
 | 7 | [What Trouble Makes](devotionals/12-december/12-07.md) ★ | Romans 5:3-4 | καυχώμεθα, θλίψεσιν, ὑπομονὴν, κατεργάζεται, δοκιμήν, ἐλπίδα |
-| 8 | [Count It Joy](devotionals/12-december/12-08.md) | James 1:2 | χαρὰν, ἡγήσασθε, πειρασμοῖς, περιπέσητε, ποικίλοις |
-| 9 | [Joy Goes First](devotionals/12-december/12-09.md) | Habakkuk 3:18 | וַאֲנִי, בַּיהוָה, אֶעְלוֹזָה, אָגִילָה, יִשְׁעִי |
-| 10 | [The God of Hope](devotionals/12-december/12-10.md) | Romans 15:13 | θεὸς, ἐλπίδος, πληρώσαι, χαρᾶς, εἰρήνης, περισσεύειν, δυνάμει |
-| 11 | [He Cares About You](devotionals/12-december/12-11.md) | 1 Peter 5:7 | πᾶσαν, μέριμναν, ἐπιρίψαντες, μέλει, ὑμῶν |
-| 12 | [He Will Do It Himself](devotionals/12-december/12-12.md) | 1 Peter 5:10 | πάσης, χάριτος, καλέσας, ὀλίγον, αὐτὸς, καταρτίσει, στηρίξει, σθενώσει, θεμελιώσει |
-| 13 | [I Have Overcome](devotionals/12-december/12-13.md) | John 16:33 | ἐμοὶ, εἰρήνην, κόσμῳ, θλῖψιν, θαρσεῖτε, νενίκηκα |
+| 8 | [Count It Joy](devotionals/12-december/12-08.md) | James 1:2 | ἡγήσασθε, περιπέσητε, ποικίλοις |
+| 9 | [Joy Goes First](devotionals/12-december/12-09.md) | Habakkuk 3:18 | אֶעְלוֹזָה, אָגִילָה, יִשְׁעִי |
+| 10 | [The God of Hope](devotionals/12-december/12-10.md) | Romans 15:13 | ἐλπίδος, πληρώσαι, περισσεύειν |
+| 11 | [He Cares About You](devotionals/12-december/12-11.md) | 1 Peter 5:7 | ἐπιρίψαντες, μέριμναν, μέλει |
+| 12 | [He Will Do It Himself](devotionals/12-december/12-12.md) | 1 Peter 5:10 | καταρτίσει, στηρίξει, σθενώσει |
+| 13 | [I Have Overcome](devotionals/12-december/12-13.md) | John 16:33 | θλῖψιν, θαρσεῖτε, νενίκηκα |
 | 14 | [All Things Together](devotionals/12-december/12-14.md) ★ | Romans 8:28 | Οἴδαμεν, ἀγαπῶσι, πάντα, συνεργεῖ, ἀγαθόν, πρόθεσιν |
-| 15 | [Through the Waters](devotionals/12-december/12-15.md) | Isaiah 43:2 | תַעֲבֹר, בַּמַּיִם, אִתְּךָ, אָנִי, וּבַנְּהָרוֹת, יִשְׁטְפוּךָ, אֵשׁ |
-| 16 | [Morning Is Coming](devotionals/12-december/12-16.md) | Psalms 30:5 | רֶגַע, בְּאַפּוֹ, חַיִּים, בִּרְצוֹנוֹ, בָּעֶרֶב, בֶּכִי, וְלַבֹּקֶר, רִנָּה |
-| 17 | [The Joy of the Lord](devotionals/12-december/12-17.md) | Nehemiah 8:10 | אִכְלוּ, וְשִׁלְחוּ, קָדוֹשׁ, תֵּעָצֵבוּ, חֶדְוַת, יְהוָה, מָעֻזְּכֶם |
-| 18 | [Finished the Course](devotionals/12-december/12-18.md) | 2 Timothy 4:7 | καλὸν, ἀγῶνα, ἠγώνισμαι, δρόμον, τετέλεκα, πίστιν, τετήρηκα |
-| 19 | [Someone at the Door](devotionals/12-december/12-19.md) | Revelation 3:20 | ἕστηκα, θύραν, κρούω, φωνῆς, ἀνοίξῃ, εἰσελεύσομαι, δειπνήσω |
-| 20 | [Little Bethlehem](devotionals/12-december/12-20.md) | Micah 5:2 | בֵּית, לֶחֶם, אֶפְרָתָה, צָעִיר, מִמְּךָ, מוֹשֵׁל, וּמוֹצָאֹתָיו, מִקֶּדֶם, עוֹלָם |
+| 15 | [Through the Waters](devotionals/12-december/12-15.md) | Isaiah 43:2 | תַעֲבֹר, יִשְׁטְפוּךָ, אִתְּךָ |
+| 16 | [Morning Is Coming](devotionals/12-december/12-16.md) | Psalms 30:5 | יָלִין, רֶגַע, רִנָּה |
+| 17 | [The Joy of the Lord](devotionals/12-december/12-17.md) | Nehemiah 8:10 | חֶדְוַת, מָעֻזְּכֶם, תֵּעָצֵבוּ |
+| 18 | [Finished the Course](devotionals/12-december/12-18.md) | 2 Timothy 4:7 | καλὸν, τετέλεκα, τετήρηκα |
+| 19 | [Someone at the Door](devotionals/12-december/12-19.md) | Revelation 3:20 | ἕστηκα, κρούω, δειπνήσω |
+| 20 | [Little Bethlehem](devotionals/12-december/12-20.md) | Micah 5:2 | צָעִיר, מוֹשֵׁל, עוֹלָם |
 | 21 | [God with Us](devotionals/12-december/12-21.md) ★ | Matthew 1:23 | παρθένος, ἕξει, ὄνομα, Ἐμμανουήλ, ἡμῶν, θεός |
-| 22 | [Let It Be](devotionals/12-december/12-22.md) | Luke 1:38 | δούλη, γένοιτό, κατὰ, ῥῆμά |
-| 23 | [Blessed Is She Who Believed](devotionals/12-december/12-23.md) | Luke 1:45 | μακαρία, πιστεύσασα, τελείωσις, λελαλημένοις, κυρίου |
-| 24 | [Unto You](devotionals/12-december/12-24.md) | Luke 2:11 | ἐτέχθη, ὑμῖν, σήμερον, σωτὴρ, χριστὸς, κύριος |
-| 25 | [The Gift Beyond Words](devotionals/12-december/12-25.md) | 2 Corinthians 9:15 | χάρις, τῷ, θεῷ, ἀνεκδιηγήτῳ, δωρεᾷ |
-| 26 | [Grace Has Appeared](devotionals/12-december/12-26.md) | Titus 2:11 | Ἐπεφάνη, χάρις, σωτήριος, πᾶσιν, ἀνθρώποις |
-| 27 | [For Ever with the Lord](devotionals/12-december/12-27.md) | 1 Thessalonians 4:17 | ἡμεῖς, σὺν, ἁρπαγησόμεθα, ἀπάντησιν, πάντοτε, κυρίῳ, ἐσόμεθα |
+| 22 | [Let It Be](devotionals/12-december/12-22.md) | Luke 1:38 | δούλη, γένοιτό, ῥῆμά |
+| 23 | [Blessed Is She Who Believed](devotionals/12-december/12-23.md) | Luke 1:45 | μακαρία, πιστεύσασα, τελείωσις |
+| 24 | [Unto You](devotionals/12-december/12-24.md) | Luke 2:11 | ἐτέχθη, σωτὴρ, σήμερον |
+| 25 | [The Gift Beyond Words](devotionals/12-december/12-25.md) | 2 Corinthians 9:15 | χάρις, δωρεᾷ, ἀνεκδιηγήτῳ |
+| 26 | [Grace Has Appeared](devotionals/12-december/12-26.md) | Titus 2:11 | Ἐπεφάνη, χάρις, σωτήριος |
+| 27 | [For Ever with the Lord](devotionals/12-december/12-27.md) | 1 Thessalonians 4:17 | ἀπάντησιν, ἅμα, πάντοτε |
 | 28 | [Everything New](devotionals/12-december/12-28.md) ★ | Revelation 21:5 | καθήμενος, θρόνῳ, καινὰ, ποιῶ, πάντα, Γράψον |
-| 29 | [Press On](devotionals/12-december/12-29.md) | Philippians 3:14 | σκοπὸν, διώκω, βραβεῖον, ἄνω, κλήσεως, Χριστῷ |
-| 30 | [Come](devotionals/12-december/12-30.md) | Revelation 22:17 | πνεῦμα, νύμφη, Ἔρχου, διψῶν, θέλων, λαβέτω, ὕδωρ, δωρεάν |
-| 31 | [Teach Us to Count](devotionals/12-december/12-31.md) | Psalms 90:12 | לִמְנוֹת, יָמֵינוּ, הוֹדַע, וְנָבִא, לְבַב, חָכְמָה |
+| 29 | [Press On](devotionals/12-december/12-29.md) | Philippians 3:14 | διώκω, σκοπὸν, βραβεῖον |
+| 30 | [Come](devotionals/12-december/12-30.md) | Revelation 22:17 | Ἔρχου, διψῶν, δωρεάν |
+| 31 | [Teach Us to Count](devotionals/12-december/12-31.md) | Psalms 90:12 | לִמְנוֹת, הוֹדַע, וְנָבִא |
 
 ★ = full five-layer study
 
