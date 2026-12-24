@@ -224,37 +224,37 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [Two Ways of Thinking](devotionals/07-july/07-01.md) | Romans 8:6 | φρόνημα, θάνατος, φρόνημα, ζωὴ, εἰρήνη |
-| 2 | [What to Think About](devotionals/07-july/07-02.md) | Philippians 4:8 | ἀληθῆ, σεμνά, ἁγνά, προσφιλῆ, λογίζεσθε |
-| 3 | [Keep the Water Out](devotionals/07-july/07-03.md) | Proverbs 4:23 | מִשְׁמָר, נְצֹר, לִבֶּךָ, תּוֹצְאוֹת |
-| 4 | [A Fresh Mind](devotionals/07-july/07-04.md) | Ephesians 4:23 | ἀνανεοῦσθαι, πνεύματι, νοὸς |
-| 5 | [New Thoughts, New Days](devotionals/07-july/07-05.md) | 1 Timothy 4:15 | μελέτα, ἴσθι, προκοπὴ, φανερὰ |
-| 6 | [Murmuring in the Morning](devotionals/07-july/07-06.md) | Psalms 1:2 | בְּתוֹרַת, חֶפְצוֹ, יֶהְגֶּה, יוֹמָם |
+| 1 | [Two Ways of Thinking](devotionals/07-july/07-01.md) | Romans 8:6 | φρόνημα, εἰρήνη, ζωὴ |
+| 2 | [What to Think About](devotionals/07-july/07-02.md) | Philippians 4:8 | ἀληθῆ, προσφιλῆ, λογίζεσθε |
+| 3 | [Keep the Water Out](devotionals/07-july/07-03.md) | Proverbs 4:23 | מִשְׁמָר, לִבֶּךָ, תּוֹצְאוֹת |
+| 4 | [A Fresh Mind](devotionals/07-july/07-04.md) | Ephesians 4:23 | ἀνανεοῦσθαι, νοὸς, πνεύματι |
+| 5 | [New Thoughts, New Days](devotionals/07-july/07-05.md) | 1 Timothy 4:15 | μελέτα, προκοπὴ, φανερὰ |
+| 6 | [Murmuring in the Morning](devotionals/07-july/07-06.md) | Psalms 1:2 | חֶפְצוֹ, וּבְתוֹרָתוֹ, יֶהְגֶּה |
 | 7 | [Transformed](devotionals/07-july/07-07.md) ★ | Romans 12:2 | συσχηματίζεσθε, αἰῶνι, μεταμορφοῦσθε, ἀνακαινώσει, νοός, δοκιμάζειν |
-| 8 | [Every Thought](devotionals/07-july/07-08.md) | 2 Corinthians 10:5 | ὕψωμα, αἰχμαλωτίζοντες, νόημα, ὑπακοὴν, Χριστοῦ |
+| 8 | [Every Thought](devotionals/07-july/07-08.md) | 2 Corinthians 10:5 | αἰχμαλωτίζοντες, νόημα, ὑπακοὴν |
 | 9 | [One Thing](devotionals/07-july/07-09.md) | James 1:8 | δίψυχος, ἀκατάστατος, ὁδοῖς |
-| 10 | [What Enters Your Walk](devotionals/07-july/07-10.md) | Romans 10:8 | Ἐγγύς, ῥῆμά, στόματί, καρδίᾳ |
-| 11 | [Write It, Say It, Notice the Argument](devotionals/07-july/07-11.md) | Hebrews 10:23 | κατέχωμεν, ὁμολογίαν, ἀκλινῆ, πιστὸς |
+| 10 | [What Enters Your Walk](devotionals/07-july/07-10.md) | Romans 10:8 | Ἐγγύς, ῥῆμα, στόματί |
+| 11 | [Write It, Say It, Notice the Argument](devotionals/07-july/07-11.md) | Hebrews 10:23 | ὁμολογίαν, ἀκλινῆ, ἐπαγγειλάμενος |
 | 12 | [Look Up](devotionals/07-july/07-12.md) | Colossians 3:2 | ἄνω, φρονεῖτε, γῆς |
-| 13 | [At Home in You](devotionals/07-july/07-13.md) | Colossians 3:16 | λόγος, ἐνοικείτω, πλουσίως, ψαλμοῖς |
+| 13 | [At Home in You](devotionals/07-july/07-13.md) | Colossians 3:16 | ἐνοικείτω, πλουσίως, λόγος |
 | 14 | [The Guard at the Door](devotionals/07-july/07-14.md) ★ | Philippians 4:6-7 | μεριμνᾶτε, προσευχῇ, εὐχαριστίας, εἰρήνη, φρουρήσει |
-| 15 | [Shalom, Shalom](devotionals/07-july/07-15.md) | Isaiah 26:3 | סָמוּךְ, תִּצֹּר, שָׁלוֹם, שָׁלוֹם, בָּטוּחַ |
-| 16 | [Talking to Yourself](devotionals/07-july/07-16.md) | Psalms 42:5 | תִּשְׁתּוֹחֲחִי, נַפְשִׁי, הוֹחִילִי, אוֹדֶנּוּ |
-| 17 | [What Your Tongue Is Holding](devotionals/07-july/07-17.md) | Proverbs 18:21 | מָוֶת, וְחַיִּים, בְּיַד, פִּרְיָהּ |
-| 18 | [What Is He Really Thinking?](devotionals/07-july/07-18.md) | Proverbs 23:7 | שָׁעַר, בְּנַפְשׁוֹ, וְלִבּוֹ, עִמָּךְ |
-| 19 | [Acceptable Words](devotionals/07-july/07-19.md) | Psalms 19:14 | לְרָצוֹן, אִמְרֵי, וְהֶגְיוֹן, צוּרִי, וְגֹאֲלִי |
-| 20 | [A Straight Furrow](devotionals/07-july/07-20.md) | 2 Timothy 2:15 | σπούδασον, δόκιμον, ἐργάτην, ὀρθοτομοῦντα |
+| 15 | [Shalom, Shalom](devotionals/07-july/07-15.md) | Isaiah 26:3 | סָמוּךְ, תִּצֹּר, שָׁלוֹם |
+| 16 | [Talking to Yourself](devotionals/07-july/07-16.md) | Psalms 42:5 | תִּשְׁתּוֹחֲחִי, הוֹחִילִי, אוֹדֶנּוּ |
+| 17 | [What Your Tongue Is Holding](devotionals/07-july/07-17.md) | Proverbs 18:21 | בְּיַד, לָשׁוֹן, פִּרְיָהּ |
+| 18 | [What Is He Really Thinking?](devotionals/07-july/07-18.md) | Proverbs 23:7 | שָׁעַר, בְּנַפְשׁוֹ, עִמָּךְ |
+| 19 | [Acceptable Words](devotionals/07-july/07-19.md) | Psalms 19:14 | וְהֶגְיוֹן, לְרָצוֹן, וְגֹאֲלִי |
+| 20 | [A Straight Furrow](devotionals/07-july/07-20.md) | 2 Timothy 2:15 | σπούδασον, ἐργάτην, ὀρθοτομοῦντα |
 | 21 | [More Than Conquerors](devotionals/07-july/07-21.md) ★ | Romans 8:37 | τούτοις, ὑπερνικῶμεν, ἀγαπήσαντος |
-| 22 | [I Ate Them](devotionals/07-july/07-22.md) | Jeremiah 15:16 | נִמְצְאוּ, וָאֹכְלֵם, לְשָׂשׂוֹן, שִׁמְךָ |
-| 23 | [Hidden Treasure](devotionals/07-july/07-23.md) | Psalms 119:11 | בְּלִבִּי, צָפַנְתִּי, אִמְרָתֶךָ, אֶחֱטָא |
-| 24 | [The Same Mind](devotionals/07-july/07-24.md) | Philippians 2:5 | φρονεῖτε, ὑμῖν, Χριστῷ |
-| 25 | [One Thing I Do](devotionals/07-july/07-25.md) | Philippians 3:13 | ἓν, ὀπίσω, ἐπιλανθανόμενος, ἐπεκτεινόμενος |
-| 26 | [Grasshoppers](devotionals/07-july/07-26.md) | Numbers 13:33 | בְעֵינֵינוּ, כַּחֲגָבִים, בְּעֵינֵיהֶם |
-| 27 | [Call It to Mind](devotionals/07-july/07-27.md) | Lamentations 3:21-22 | אָשִׁיב, לִבִּי, אוֹחִיל, חַסְדֵי, רַחֲמָיו |
+| 22 | [I Ate Them](devotionals/07-july/07-22.md) | Jeremiah 15:16 | וָאֹכְלֵם, לְשָׂשׂוֹן, שִׁמְךָ |
+| 23 | [Hidden Treasure](devotionals/07-july/07-23.md) | Psalms 119:11 | צָפַנְתִּי, בְּלִבִּי, אֶחֱטָא |
+| 24 | [The Same Mind](devotionals/07-july/07-24.md) | Philippians 2:5 | φρονεῖτε, ἐν, Χριστῷ |
+| 25 | [One Thing I Do](devotionals/07-july/07-25.md) | Philippians 3:13 | ἐπιλανθανόμενος, ἐπεκτεινόμενος, ἓν |
+| 26 | [Grasshoppers](devotionals/07-july/07-26.md) | Numbers 13:33 | כַּחֲגָבִים, בְעֵינֵינוּ, רָאִינוּ |
+| 27 | [Call It to Mind](devotionals/07-july/07-27.md) | Lamentations 3:21-22 | אָשִׁיב, חַסְדֵי, רַחֲמָיו |
 | 28 | [Let Go and Know](devotionals/07-july/07-28.md) ★ | Psalms 46:10 | הַרְפּוּ, וּדְעוּ, אָנֹכִי, אָרוּם |
-| 29 | [Roll Up Your Sleeves](devotionals/07-july/07-29.md) | 1 Peter 1:13 | ἀναζωσάμενοι, διανοίας, νήφοντες, ἐλπίσατε |
-| 30 | [The Mind of Christ](devotionals/07-july/07-30.md) | 1 Corinthians 2:16 | νοῦν, νοῦν, Χριστοῦ, ἔχομεν |
-| 31 | [The Eyes of Your Heart](devotionals/07-july/07-31.md) | Ephesians 1:18 | πεφωτισμένους, ὀφθαλμοὺς, καρδίας, ἐλπὶς, πλοῦτος |
+| 29 | [Roll Up Your Sleeves](devotionals/07-july/07-29.md) | 1 Peter 1:13 | ἀναζωσάμενοι, νήφοντες, ἐλπίσατε |
+| 30 | [The Mind of Christ](devotionals/07-july/07-30.md) | 1 Corinthians 2:16 | νοῦν, συμβιβάσει, ἔχομεν |
+| 31 | [The Eyes of Your Heart](devotionals/07-july/07-31.md) | Ephesians 1:18 | πεφωτισμένους, ὀφθαλμοὺς, κληρονομίας |
 
 ### August
 
