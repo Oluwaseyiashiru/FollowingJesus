@@ -83,36 +83,36 @@
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
 | 1 | [Not What I Will](devotionals/03-march/03-01.md) | Mark 14:36 | Αββα, ποτήριον, θέλω |
-| 2 | [Given for You](devotionals/03-march/03-02.md) | Luke 22:19 | εὐχαριστήσας, ἔκλασεν, διδόμενον, ἀνάμνησιν |
-| 3 | [Laid on Him](devotionals/03-march/03-03.md) | Isaiah 53:6 | תָּעִינוּ, פָּנִינוּ, הִפְגִּיעַ, עֲוֺן |
-| 4 | [While We Were Still](devotionals/03-march/03-04.md) | Romans 5:8 | συνίστησιν, ἔτι, ἁμαρτωλῶν, ἀπέθανεν |
-| 5 | [The Great Exchange](devotionals/03-march/03-05.md) | 2 Corinthians 5:21 | γνόντα, ἁμαρτίαν, δικαιοσύνη, αὐτῷ |
-| 6 | [He Took the Curse](devotionals/03-march/03-06.md) | Galatians 3:13 | ἐξηγόρασεν, κατάρας, κατάρα, ξύλου |
+| 2 | [Given for You](devotionals/03-march/03-02.md) | Luke 22:19 | εὐχαριστήσας, ἔδωκεν, ἀνάμνησιν |
+| 3 | [Laid on Him](devotionals/03-march/03-03.md) | Isaiah 53:6 | תָּעִינוּ, הִפְגִּיעַ, עֲוֺן |
+| 4 | [While We Were Still](devotionals/03-march/03-04.md) | Romans 5:8 | συνίστησιν, ἔτι, ὑπὲρ |
+| 5 | [The Great Exchange](devotionals/03-march/03-05.md) | 2 Corinthians 5:21 | γνόντα, ἁμαρτίαν, δικαιοσύνη |
+| 6 | [He Took the Curse](devotionals/03-march/03-06.md) | Galatians 3:13 | ἐξηγόρασεν, κατάρας, ξύλου |
 | 7 | [By His Wounds](devotionals/03-march/03-07.md) ★ | 1 Peter 2:24 | ἁμαρτίας, ἀνήνεγκεν, ἀπογενόμενοι, μώλωπι, ἰάθητε |
-| 8 | [Freely](devotionals/03-march/03-08.md) | Romans 3:24 | δικαιούμενοι, δωρεὰν, χάριτι, ἀπολυτρώσεως |
-| 9 | [Sent Away](devotionals/03-march/03-09.md) | Ephesians 1:7 | ἔχομεν, ἀπολύτρωσιν, ἄφεσιν, πλοῦτος |
-| 10 | [The Paper Is Gone](devotionals/03-march/03-10.md) | Colossians 2:14 | ἐξαλείψας, χειρόγραφον, ἦρκεν, προσηλώσας |
-| 11 | [The Losing Side](devotionals/03-march/03-11.md) | Colossians 2:15 | ἀπεκδυσάμενος, ἀρχὰς, ἐδειγμάτισεν, θριαμβεύσας |
-| 12 | [Once for All](devotionals/03-march/03-12.md) | Hebrews 9:12 | αἵματος, ἐφάπαξ, αἰωνίαν, εὑράμενος |
-| 13 | [Finished and Growing](devotionals/03-march/03-13.md) | Hebrews 10:14 | μιᾷ, τετελείωκεν, διηνεκὲς, ἁγιαζομένους |
+| 8 | [Freely](devotionals/03-march/03-08.md) | Romans 3:24 | δικαιούμενοι, δωρεὰν, ἀπολυτρώσεως |
+| 9 | [Sent Away](devotionals/03-march/03-09.md) | Ephesians 1:7 | ἔχομεν, ἄφεσιν, πλοῦτος |
+| 10 | [The Paper Is Gone](devotionals/03-march/03-10.md) | Colossians 2:14 | ἐξαλείψας, χειρόγραφον, προσηλώσας |
+| 11 | [The Losing Side](devotionals/03-march/03-11.md) | Colossians 2:15 | ἀπεκδυσάμενος, ἐδειγμάτισεν, θριαμβεύσας |
+| 12 | [Once for All](devotionals/03-march/03-12.md) | Hebrews 9:12 | ἐφάπαξ, αἰωνίαν, εὑράμενος |
+| 13 | [Finished and Growing](devotionals/03-march/03-13.md) | Hebrews 10:14 | προσφορᾷ, τετελείωκεν, ἁγιαζομένους |
 | 14 | [It Is Finished](devotionals/03-march/03-14.md) ★ | John 19:30 | Τετέλεσται, παρέδωκεν, πνεῦμα |
-| 15 | [For Us, and Not Only for Us](devotionals/03-march/03-15.md) | 1 John 2:2 | ἱλασμός, μόνον, ὅλου, κόσμου |
-| 16 | [The War Is Over](devotionals/03-march/03-16.md) | Romans 5:1 | Δικαιωθέντες, πίστεως, εἰρήνην, ἔχομεν |
-| 17 | [No Condemnation](devotionals/03-march/03-17.md) | Romans 8:1 | Οὐδὲν, νῦν, κατάκριμα, ἐν, Χριστῷ |
-| 18 | [Free from the Fear of Death](devotionals/03-march/03-18.md) | Hebrews 2:14-15 | τοῦ, καταργήσῃ, ἀπαλλάξῃ, φόβῳ |
-| 19 | [What You Cost](devotionals/03-march/03-19.md) | 1 Peter 1:18-19 | ἐλυτρώθητε, ματαίας, πατροπαραδότου, τιμίῳ, αἵματι |
-| 20 | [Brought Near](devotionals/03-march/03-20.md) | Ephesians 2:13 | μακρὰν, ἐγγὺς, αἵματι |
+| 15 | [For Us, and Not Only for Us](devotionals/03-march/03-15.md) | 1 John 2:2 | ἱλασμός, ὅλου, κόσμου |
+| 16 | [The War Is Over](devotionals/03-march/03-16.md) | Romans 5:1 | Δικαιωθέντες, εἰρήνην, πρὸς |
+| 17 | [No Condemnation](devotionals/03-march/03-17.md) | Romans 8:1 | Οὐδὲν, κατάκριμα, νῦν |
+| 18 | [Free from the Fear of Death](devotionals/03-march/03-18.md) | Hebrews 2:14-15 | καταργήσῃ, ἀπαλλάξῃ, δουλείας |
+| 19 | [What You Cost](devotionals/03-march/03-19.md) | 1 Peter 1:18-19 | φθαρτοῖς, ματαίας, τιμίῳ |
+| 20 | [Brought Near](devotionals/03-march/03-20.md) | Ephesians 2:13 | μακρὰν, ἐγγὺς, ἐγενήθητε |
 | 21 | [The Mercy Seat](devotionals/03-march/03-21.md) ★ | Romans 3:25 | προέθετο, ἱλαστήριον, αἵματι, δικαιοσύνης |
-| 22 | [Walk Right In](devotionals/03-march/03-22.md) | Hebrews 10:19 | ἀδελφοί, παρρησίαν, εἴσοδον, ἁγίων |
-| 23 | [To Bring You to God](devotionals/03-march/03-23.md) | 1 Peter 3:18 | ἅπαξ, δίκαιος, ἀδίκων, προσαγάγῃ |
-| 24 | [Father, Forgive Them](devotionals/03-march/03-24.md) | Luke 23:34 | ἔλεγεν, Πάτερ, ἄφες, οἴδασιν |
-| 25 | [Today, with Me](devotionals/03-march/03-25.md) | Luke 23:43 | σήμερον, ἐμοῦ, ἔσῃ, παραδείσῳ |
-| 26 | [Into Your Hands](devotionals/03-march/03-26.md) | Luke 23:46 | Πάτερ, χεῖράς, παρατίθεμαι, πνεῦμά |
-| 27 | [The Quiet Saturday](devotionals/03-march/03-27.md) | Luke 23:56 | ἡτοίμασαν, ἀρώματα, σάββατον, ἡσύχασαν |
+| 22 | [Walk Right In](devotionals/03-march/03-22.md) | Hebrews 10:19 | παρρησίαν, εἴσοδον, αἵματι |
+| 23 | [To Bring You to God](devotionals/03-march/03-23.md) | 1 Peter 3:18 | ἅπαξ, δίκαιος, προσαγάγῃ |
+| 24 | [Father, Forgive Them](devotionals/03-march/03-24.md) | Luke 23:34 | ἔλεγεν, ἄφες, οἴδασιν |
+| 25 | [Today, with Me](devotionals/03-march/03-25.md) | Luke 23:43 | σήμερον, μετ, παραδείσῳ |
+| 26 | [Into Your Hands](devotionals/03-march/03-26.md) | Luke 23:46 | παρατίθεμαι, χεῖράς, ἐξέπνευσεν |
+| 27 | [The Quiet Saturday](devotionals/03-march/03-27.md) | Luke 23:56 | ὑποστρέψασαι, ἀρώματα, ἡσύχασαν |
 | 28 | [But Now Christ Is Risen](devotionals/03-march/03-28.md) ★ | 1 Corinthians 15:20 | Νυνὶ, ἐγήγερται, ἀπαρχὴ, κεκοιμημένων |
-| 29 | [He Is Not Here](devotionals/03-march/03-29.md) | Luke 24:6 | οὐκ, ὧδε, ἠγέρθη, μνήσθητε |
-| 30 | [Raised for Us](devotionals/03-march/03-30.md) | Romans 4:25 | παρεδόθη, παραπτώματα, ἠγέρθη, δικαίωσιν |
-| 31 | [Seated with Him](devotionals/03-march/03-31.md) | Ephesians 2:6 | συνήγειρεν, συνεκάθισεν, ἐπουρανίοις, Χριστῷ |
+| 29 | [He Is Not Here](devotionals/03-march/03-29.md) | Luke 24:6 | ἠγέρθη, μνήσθητε, ἐλάλησεν |
+| 30 | [Raised for Us](devotionals/03-march/03-30.md) | Romans 4:25 | παρεδόθη, παραπτώματα, δικαίωσιν |
+| 31 | [Seated with Him](devotionals/03-march/03-31.md) | Ephesians 2:6 | συνήγειρεν, συνεκάθισεν, ἐπουρανίοις |
 
 ### April
 
