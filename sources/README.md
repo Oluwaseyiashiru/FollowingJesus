@@ -8,10 +8,6 @@
 
 The KJV follows a slightly different Greek text from the SBL edition. Where that changes a word, the page says so.
 
-**Messages**
-- `messages.json` lists the 1,281 catalogued videos: title, channel, length and link. `transcribed: true` marks the 272 whose words were collected. Transcripts are not stored here.
-- Quotes come from automatic captions. **Listen at the link before you publish one.** The other videos were left out because they repeat the same message, have no captions, or are guests, concerts, talk shows and events of several hours.
-
 **Older writers (public domain)**
 - C. H. Spurgeon, *Metropolitan Tabernacle Pulpit*, from [this text edition](https://github.com/lyteword/chspurgeon-sermons). Some sermons there have lightly updated English.
 - Andrew Murray, *Abide in Christ* (Altemus, 1895), from [this scan](https://github.com/openchristianlibrary/Abide_In_Christ_Murray_A).

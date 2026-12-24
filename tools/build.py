@@ -31,7 +31,7 @@ def load(path):
 
 
 def problems(path, meta, body, study=False):
-    need = [k for k in NEED if not (study and k in ("date", "quote_source"))]
+    need = [k for k in NEED if not (study and k == "date") and not (k == "quote_source" and "\n## Quote\n" not in body)]
     out = [f"missing '{k}'" for k in need if not meta.get(k)]
     if out:
         return out
@@ -40,7 +40,7 @@ def problems(path, meta, body, study=False):
     if not study and path.stem != meta["date"]:
         out.append("the file name and date differ")
     full = study or "full_study" in meta
-    parts = ["## Two voices" if p == "## Quote" and "\n## Two voices\n" in body else p for p in PARTS]  # a day may blend two teachers in place of one quote
+    parts = [p for p in PARTS if p != "## Quote" or "\n## Quote\n" in body]  # a day may have no quote
     out += [f"missing section {p!r}" for p in ([] if study else parts) + (LAYERS if full else []) if p not in body]
     if not study:
         at = [body.find(f"\n{p}\n") for p in parts]

@@ -27,7 +27,7 @@ Taken from the CMI Master Leadership Corpus v2.1 and the choices made for this p
 - Where scholars differ, say so in one line.
 
 ## Quotes
-- Mix them: Pastor Poju Oyemade, the 2 Minutes messages, and older writers whose work is in the public domain.
+- On public pages quote only the 2 Minutes messages and older writers whose work is in the public domain. Do not name, quote or link the teachers in the Priest Archive there.
 - Every quote needs a source someone can open. If you cannot find the source, leave the quote out.
 - Keep quotes from living speakers under about 25 words. A short summary written for a 2 Minutes episode is labelled "published episode summary", because it is not a transcript.
 

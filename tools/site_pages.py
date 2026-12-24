@@ -4,7 +4,7 @@ import html
 import json
 import re
 from calendar import month_name
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 import archive
 import journey
@@ -17,12 +17,9 @@ ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace
 STUDIES = '<a href="../studies.html">Studies</a>'
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
-COLLECTIONS = {  # folder in the private repo: its short name in the archive, and what its pages say. Each folder has an ideology.md and topic/NN-name.md
-    "joseph-prince": dict(out="jp", mark="JP", name="Joseph Prince", scene=5, about="The one idea behind everything, and thirteen beliefs in his own words"),
-    "pastor-chris": dict(out="pc", mark="PC", name="Pastor Chris", scene=4, about="The one idea behind everything, his core ideas in his own words, and how he applies them", videos="sources/pastor-chris-messages.csv"),
-    "poju-oyemade": dict(out="po", mark="PP", name="Pastor Poju Oyemade", scene=11, about="The one idea behind everything, twelve beliefs in his own words, and how he builds a message"),
-    "sam-adeyemi": dict(out="sa", mark="PS", name="Pastor Sam Adeyemi", scene=7, about="The one idea behind everything, twelve beliefs in his own words, and the processes he teaches", videos="sources/sam-adeyemi-messages.csv"),
-}
+PRIVATE = Path(__file__).resolve().parent.parent / "private/archive.json"  # says what is in the archive. Each collection is a folder with an ideology.md and topic/NN-name.md
+ARCHIVE = json.loads(PRIVATE.read_text(encoding="utf-8")) if PRIVATE.exists() else {"collections": {}, "groups": {}}
+COLLECTIONS = ARCHIVE["collections"]
 
 
 def local(m):
@@ -109,7 +106,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 
 
 def four(to):
-    """The four teachers side by side, each under his letters. to is the page that holds them."""
+    """The teachers side by side, each under his letters. to is the page that holds them."""
     return '<ul class="four">' + "".join(f'<li><a href="{to}#{c["out"]}"><b>{c["mark"]}</b><span>{c["name"]}</span></a></li>' for c in COLLECTIONS.values()) + "</ul>"
 
 
@@ -229,8 +226,8 @@ def write(root, days, studies, full, collections):
         study += f'<li><a href="s/{p.stem}.html"><b>{m["title"]}</b><span>{m["about"]}. {m["scripture"]}</span></a></li>'
     (docs / "studies.html").write_text(shell("Studies", opened(f"""<h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
-<section><h2>The four teachers</h2>{four("archive.html")}<ol><li><a href="archive.html#four-builders"><b>Four Builders, One Foundation</b><span>What the four believe, and how they build. In the Priest Archive. 1 Corinthians 3:10-11</span></a></li></ol></section>
-<section><h2>Studies by subject</h2><ol>{study}</ol></section>""").replace('</div>\n<div class="w', '<p><a class="go" href="archive.html">Open the Priest Archive</a></p>\n</div>\n<div class="w', 1), "studies.html", scene=7), encoding="utf-8")
+<section><h2>Studies by subject</h2><ol>{study}</ol></section>
+<p class="quiet"><a class="go" href="archive.html">Priest Archive</a></p>"""), "studies.html", scene=7), encoding="utf-8")
 
     print(archive.write(root, collections))
 

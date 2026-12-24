@@ -24,7 +24,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
 
 ## Steps
 
-1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it. For what Pastor Poju has said on a topic, `private/sources/topics.md` links to the minute. For Joseph Prince, start from `private/joseph-prince/ideology.md`. For Pastor Chris, `private/pastor-chris/ideology.md`. For Pastor Poju, `private/poju-oyemade/ideology.md`. The `private` folder is a separate private repo and may not be here. Check who is speaking, because some uploads include guests.
+1. **See what exists.** If `MENU.md` is there, search it for the topic and passage. Build on a page that already covers it rather than repeating it. The `private` folder is a separate private repo and may not be here. When it is, `private/archive.json` lists its collections, and each has an `ideology.md` to start from. Check who is speaking, because some uploads include guests.
 2. **Read the passage in context.** Read the paragraph around the verse, not only the verse. Ask who is speaking, to whom, and at what point in God's story.
 3. **Look up the words.** Run the script, because memory gets Greek and Hebrew forms wrong:
    ```
@@ -53,7 +53,7 @@ Start from these rather than from memory, and add to them:
 
 ## Layouts
 
-**Devotional** (one page, about 350 to 450 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (3 or 4 short paragraphs), The word, How sure is this?, Quote, the daily walk, Read further.
+**Devotional** (one page, about 350 to 450 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (3 or 4 short paragraphs), The word, How sure is this?, Quote (a public-domain writer, or none), the daily walk, Read further.
 
 **The daily walk goes on every page.** It is one path and not a set of topics, because a culture is made of the same small things done daily. After the teaching, The word, How sure is this? and the Quote, use these headings in this order:
 

@@ -233,7 +233,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 #room:focus{outline:0}
 #open .go{margin-top:1rem}
 
-/* The four teachers, each under his letters */
+/* The collections in the archive, each under its letters */
 .told .four{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.2rem;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .told .four li{margin:0;padding:0;border:0}
 .told .four a{display:block;padding:1.3rem 0 1.4rem;text-decoration:none}
@@ -242,3 +242,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 .told .four a:hover span{text-decoration:underline;text-underline-offset:.25em}
 .dusk .go{margin-top:1.2rem;text-shadow:none}
 @media (max-width:34em){.told .four{grid-template-columns:1fr 1fr}.told .four li:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* The way into the archive, below the studies */
+.quiet{margin-top:5rem}.quiet .go{background:none;color:var(--soft);border:1px solid var(--line);font-size:.95rem;padding:.45rem 1rem}.quiet .go:hover{color:var(--night);background:var(--lamp)}

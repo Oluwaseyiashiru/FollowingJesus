@@ -1,6 +1,6 @@
 # How to build a message people can use
 
-Use this for outlines, devotionals, message checks and Shabbat service notes. The steps come from our study of 208 messages by Pastor Sam Adeyemi. We kept what Scripture supports and corrected the rest.
+Use this for outlines, devotionals, message checks and Shabbat service notes. The steps come from our study of 208 recorded messages. We kept what Scripture supports and corrected the rest.
 
 ## Building it
 

@@ -11,25 +11,6 @@ from pathlib import Path
 import site_pages as site
 
 ROUNDS = 600_000
-SKILL = ".claude/skills/balanced-message"
-GROUPS = {  # heading: [(file, title or None to use its own)]. A teacher's name puts the files on that teacher's page
-    "Blueprints": [
-        (f"{SKILL}/SKILL.md", "How a balanced message is built"),
-        (f"{SKILL}/references/four-voices.md", "The four voices, and how they fit together"),
-        (f"{SKILL}/references/language-framework.md", "The original-language framework"),
-        ("framework/building-a-country.md", None),
-        ("framework/believers-country-proposals.md", None),
-        (".claude/skills/following-jesus/references/house-rules.md", None)],
-    "The four together": [
-        ("studies/four-builders.md", "Four Builders, One Foundation · What the four believe, and how they build")],
-    "Balanced messages": [
-        ("framework/messages/worry-philippians-4.md", "Hand It Over (worry)"),
-        ("framework/messages/healing-mark-5.md", "He Took Her by the Hand (healing)")],
-    "Pastor Poju Oyemade": [
-        ("studies/ministering-to-the-lord.md", None),
-        ("studies/hebrews-4-16-grace.md", None),
-        ("sources/topics.md", "Where to listen, by topic")],
-}
 
 
 def normal(code):
@@ -63,6 +44,7 @@ def page_html(text, render):
 def contents(root, collections):
     """Every page of the archive, made with the same parts as the rest of the site: {id: title, picture, html}. "home" lists them."""
     private = root / "private"
+    groups = site.ARCHIVE["groups"]  # heading: [[file, title or null to use its own]]. A collection's name puts the files on its page
     pages, home, prefix = {}, "", '<a href="#home">Priest Archive</a>'
     row = lambda i, title, about="": f'<li><a href="#{i}"><b>{site.inline(title)}</b>{about and f"<span>{about}</span>"}</a></li>'
 
@@ -79,7 +61,7 @@ def contents(root, collections):
 
     def files(group, back, scene):
         rows = ""
-        for f, title in GROUPS[group]:
+        for f, title in groups[group]:
             text = (private / f if (private / f).exists() else root / f).read_text(encoding="utf-8")
             title, _, about = (title or re.search(r"^# (.+)", text, re.M)[1]).partition(" · ")
             body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, long if group == "The four together" else site.render), count=1)
@@ -88,7 +70,7 @@ def contents(root, collections):
         return rows
 
     name = lambda f: "blueprint" if Path(f).stem == "SKILL" else Path(f).stem
-    ids = {"home", *(name(f) for fs in GROUPS.values() for f, _ in fs)}
+    ids = {"home", *(name(f) for fs in groups.values() for f, _ in fs)}
     for folder, days in collections.items():
         out = site.COLLECTIONS[folder]["out"]
         ids |= {out, f"{out}-ideology", *(f"{out}-{p.stem}" for p in days)}
@@ -141,7 +123,7 @@ def contents(root, collections):
         videos = list(csv.DictReader((private / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
         told = site.ideology((private / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
         add(f"{out}-ideology", f"{title}: his ideology", site.opened(told, back), scene, own=out)
-        more = files(title, back, scene) if title in GROUPS else ""
+        more = files(title, back, scene) if title in groups else ""
         add(out, title, site.opened(f"""<h1>{title}</h1>
 <p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
 <section><ol>{row(f"{out}-ideology", "His ideology", c["about"])}{more}</ol></section>
