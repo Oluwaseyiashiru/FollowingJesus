@@ -62,7 +62,7 @@ def split(body):
     return told, more, main
 
 
-IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me", "came": "come", "thought": "think", "shew": "show"}
+IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me", "came": "come", "become": "come", "now": "present", "thought": "think", "shew": "show"}
 
 
 def keys(meta, main):
@@ -89,9 +89,9 @@ def coloured(meta, main):
 
 
 def fits(english, n):
-    """Does the dictionary allow this English for this word? Beginnings are compared: "heareth", "hear"."""
+    """Does the King James use this English for this word? Beginnings are compared: "heareth", "hear"."""
     m, starts = meaning(n), lambda s: {IRREGULAR.get(w, w)[:3] for w in re.findall(r"[a-z]+", s.lower()) if w not in ("in", "is", "are", "was", "hath")}
-    return not starts(english) or bool(starts(english) & starts(f"{m['k']} {m['s']}"))
+    return not starts(english) or bool(starts(english) & starts(m["k"]))
 
 
 def problems(meta, body):
@@ -175,5 +175,5 @@ if __name__ == "__main__":
     for r in ("James 2:22", "Psalm 51:1", "Malachi 4:2", "Joel 2:28", "John 1:14"):
         a, b = ([bare(w) for w in x] for x in ([w for _, v in cells(r) for w, _, _ in v], [w for w, _, _ in words(r)]))
         assert len(set(a) & set(b)) > .7 * len(set(b)), (r, a, b)
-    assert fits("heareth", "H8085") and not fits("in Christ", "G2537") and not fits("own", "G5413")
+    assert fits("heareth", "H8085") and not fits("in Christ", "G2537") and not fits("own", "G5413") and not fits("great", "G1096")
     print("teach.py is sound")
