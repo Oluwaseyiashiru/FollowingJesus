@@ -10,7 +10,99 @@ sure: Likely
 ---
 # Changed by Looking at Jesus · 2 Corinthians 3:18
 
-**The belief.** You change by looking at Jesus, and not by looking at yourself and trying harder. Does Scripture say this?
+## What it means
+
+***You become like Jesus by looking at Him. The Holy Spirit does the changing, and He does it while you look.***
+
+Most of us try to change by watching ourselves. We count our failures, make a promise, break it, and begin again. Paul had seen many people live that way. He tells the Corinthians about another way, and he explains it with a story they knew.
+
+> But we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the LORD.
+
+*2 Corinthians 3:18, KJV*
+
+The verse has four parts. The cover comes off. We look. We are changed. And there is a likeness that we are changed into.
+
+## 1. The cover comes off
+
+When Moses came down from the mountain, his face was shining, and he put a veil over it (Exodus 34:33). Paul says that something like that veil still lies on people's hearts when they read God's word without Christ. Then he says that the veil "is done away in Christ" (2 Corinthians 3:14).
+
+The word for "open" is [anakalyptō](G343), to take the cover off. We did not take it off ourselves. So you do not have to become good enough to look at God. In Christ you may already look.
+
+## 2. We look
+
+"Beholding as in a glass" is one Greek word, [katoptrizomai](G2734). It has to do with a mirror. Mirrors in those days were made of polished metal. You saw truly, but not perfectly.
+
+What do we look at? Paul tells us a few verses later. It is "the glory of God in the face of Jesus Christ" (2 Corinthians 4:6). We see that face when we read the Gospels. We see how He spoke to a tired woman, how He touched a sick man, and how He forgave the people who were killing Him.
+
+This is where many sincere people go wrong. They look at themselves for an hour and at Jesus for a minute. It is right to be honest about yourself. But a man who studies his dirty face all day is still dirty. (Appendix B)
+
+## 3. We are changed
+
+The word is [metamorphoō](G3339). Our word "metamorphosis" comes from it. It means to be changed in form, as a caterpillar becomes a butterfly.
+
+Look carefully at how Paul says it. He does not say, "we change ourselves". He says that we "are changed", and that it is "by the Spirit". And it goes on "from glory to glory", which means step by step. It has begun, and it is still going on.
+
+This does not mean that we sit and do nothing. Paul tells us to work, and then he gives the reason: "it is God which worketh in you" (Philippians 2:13). What we see in Jesus, we begin to do. But the seeing comes first.
+
+## 4. Into the same image
+
+The word is [eikōn](G1504), a likeness, the picture of someone. God is not making you into a better version of the person next to you. He is making you like His Son.
+
+One day it will be finished. "We shall be like him; for we shall see him as he is" (1 John 3:2). Even at the end, it is seeing Him that makes us like Him. Today we see a little and change a little. On that day we will see all.
+
+## Jesus is the centre of it
+
+In the wilderness, people had been bitten by snakes. God told Moses to put a bronze serpent on a pole, and everyone who looked at it lived (Numbers 21:8). They did not have to treat the wound first.
+
+Jesus said that this was about Him. "As Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up" (John 3:14). So the first look is a look at the cross. There we are forgiven. And we never stop looking at the One who was lifted up there.
+
+## Someone who was changed by it
+
+When Moses came down with his face shining, there was one person who had not noticed. He "wist not that the skin of his face shone" (Exodus 34:29). He had been with God. He was not thinking about his own face.
+
+It is often like this. The person who is being changed is the last to see it. Other people will tell you.
+
+## How to live it
+
+1. **Read one story of Jesus each day.** Ask only one question: what is He like here? *Mark 1:41. He was moved with compassion.*
+2. **Stay with one detail.** *He put out His hand and touched the man, before the man was clean.*
+3. **Tell Him what you see.** *"Lord, You are not afraid of what is wrong with me."*
+4. **Do one thing that you saw Him do.** *I will sit beside the person whom others avoid.*
+5. **When you fail, look up quickly.** Do not give the evening to the failure. *"I shouted. I am sorry. Show me again how You are gentle."*
+
+Some habits also need a doctor, a counsellor or a wise friend. Asking for that help is not a lack of faith.
+
+## What to take away
+
+***Look at yourself long enough to be honest. Look at Jesus long enough to be changed.***
+
+Paul says "we *all*". One face shows a little of what Jesus is like. A whole people who are looking at Him can show much more.
+
+**Pray:** Lord Jesus, the veil is off, and I am looking at You. Holy Spirit, make me like the One I see. Amen.
+
+## Appendix
+
+### A. The scriptures behind this study
+
+| Where | What they looked at | What followed | In the original |
+|---|---|---|---|
+| Numbers 21:8 | People who had been bitten looked at the serpent on the pole | They lived | **וְרָאָה** (*vera'ah*), and he sees |
+| Exodus 34:29 | Moses had been with the LORD | His face shone, and he did not know it | **קָרַן** (*qaran*), shone |
+| Psalm 34:5 | "They looked unto him" | They "were lightened", and were not ashamed | **הִבִּיטוּ** (*hibbitu*), they looked |
+| Isaiah 45:22 | "Look unto me" | "And be ye saved" | **פְּנוּ** (*penu*), turn |
+| John 3:14-15 | The Son of man, lifted up like the serpent | Eternal life for all who believe | **ὑψωθῆναι** (*hypsōthēnai*), to be lifted up |
+| Hebrews 12:2 | "Looking unto Jesus" | We run, and we do not give up | **ἀφορῶντες** (*aphorōntes*), looking away to |
+| 1 John 3:2 | "We shall see him as he is" | "We shall be like him" | **ὀψόμεθα** (*opsometha*), we shall see |
+
+### B. Questions people ask
+
+**Does this mean that I do nothing?** No. Paul also says, "work out your own salvation", and he gives the reason: "it is God which worketh in you" (Philippians 2:12-13). Looking comes first, and obedience grows from it.
+
+**Should I never examine myself?** Scripture does ask for it at times (2 Corinthians 13:5). James also warns about a man who looks in a mirror and then forgets what he saw (James 1:23-25). Look at yourself long enough to be honest. Then look at Jesus for longer.
+
+**Why am I changing so slowly?** "From glory to glory" is a road. The verse does not give a speed. Some habits also need a doctor, a counsellor or a wise friend. To ask for that help is not a lack of faith.
+
+## The main verse
 
 ### 1. Standard English translation
 
@@ -53,49 +145,3 @@ sure: Likely
 
 - **Conventional reading:** I must work on myself until I look like Jesus.
 - **Original-language reading:** the veil is off, I am looking at Him, and the Spirit is changing me.
-
-**Christ first.** The glory that we look at has a face. God has given us "the light of the knowledge of the glory of God in the face of Jesus Christ" (2 Corinthians 4:6). We see that face in the Gospels, in how He treated people, and most of all at the cross.
-
-**Already done.** The veil "is done away in Christ" (2 Corinthians 3:14). You do not have to earn the right to look.
-
-## How Scripture builds it
-
-| Where | What they looked at | What followed | In the original |
-|---|---|---|---|
-| Numbers 21:8 | People who had been bitten looked at the serpent on the pole | They lived | **וְרָאָה** (*vera'ah*), and he sees |
-| Exodus 34:29 | Moses had been with the LORD | His face shone, and he did not know it | **קָרַן** (*qaran*), shone |
-| Psalm 34:5 | "They looked unto him" | They "were lightened", and were not ashamed | **הִבִּיטוּ** (*hibbitu*), they looked |
-| Isaiah 45:22 | "Look unto me" | "And be ye saved" | **פְּנוּ** (*penu*), turn |
-| John 3:14-15 | The Son of man, lifted up like the serpent | Eternal life for all who believe | **ὑψωθῆναι** (*hypsōthēnai*), to be lifted up |
-| Hebrews 12:2 | "Looking unto Jesus" | We run, and we do not give up | **ἀφορῶντες** (*aphorōntes*), looking away to |
-| 1 John 3:2 | "We shall see him as he is" | "We shall be like him" | **ὀψόμεθα** (*opsometha*), we shall see |
-
-The line runs from the wilderness to His coming. Now we look, and we are changed little by little. Then we shall see Him, and it will be finished.
-
-Look at Moses again. He "wist not that the skin of his face shone". The person who is being changed is often the last to notice. He was not studying his own face.
-
-## Weigh it
-
-**Does this mean that I do nothing?** No. Paul also says, "work out your own salvation", and he gives the reason: "it is God which worketh in you" (Philippians 2:12-13). Looking comes first, and obedience grows from it.
-
-**Should I never examine myself?** Scripture does ask for it at times (2 Corinthians 13:5). James also warns about a man who looks in a mirror and then forgets what he saw (James 1:23-25). Look at yourself long enough to be honest. Then look at Jesus for longer.
-
-**Why am I changing so slowly?** "From glory to glory" is a road. The verse does not give a speed. Some habits also need a doctor, a counsellor or a wise friend. To ask for that help is not a lack of faith.
-
-## How to live it
-
-1. **Read one Gospel story a day.** Ask only one thing: what is He like here?
-2. **Stay with one detail.** It may be His words, His hands, or the person He stopped for.
-3. **Tell Him what you see.** This is worship, and it needs no special words.
-4. **When you fail, look up quickly.** Do not spend the evening looking at the failure.
-5. **Copy one thing.** Do for someone today what you saw Him do.
-
-**Say:** Lord Jesus, the veil is off, and I am looking at You. Holy Spirit, make me like the One I see.
-
-## Result: keep the belief
-
-- **Keep:** we become like Him by beholding Him, and the Spirit does the changing.
-- **Add:** those who look also obey. The looking is what gives them strength for it.
-- **Take care:** "looking" here means looking at the Jesus of Scripture. It is not a picture that we make up for ourselves.
-
-**For His glory.** Paul says, "we *all*". One face shows a little of Him. A whole people who are looking at Him show much more.
