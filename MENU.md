@@ -260,37 +260,37 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [As They Ministered to the Lord](devotionals/08-august/08-01.md) | Acts 13:2 | λειτουργούντων, κυρίῳ, νηστευόντων, Ἀφορίσατε, προσκέκλημαι |
-| 2 | [Build the Altar First](devotionals/08-august/08-02.md) | Hebrews 13:15 | αὐτοῦ, ἀναφέρωμεν, θυσίαν, αἰνέσεως, χειλέων |
-| 3 | [Teach Us to Pray](devotionals/08-august/08-03.md) | Luke 11:1 | προσευχόμενον, δίδαξον, ἡμᾶς, προσεύχεσθαι |
-| 4 | [Pray and Do Not Give Up](devotionals/08-august/08-04.md) | Luke 18:1 | παραβολὴν, πάντοτε, προσεύχεσθαι, ἐγκακεῖν |
-| 5 | [While It Was Still Dark](devotionals/08-august/08-05.md) | Mark 1:35 | πρωῒ, ἔννυχα, ἀναστὰς, ἔρημον, προσηύχετο |
-| 6 | [Shut the Door](devotionals/08-august/08-06.md) | Matthew 6:6 | ταμεῖόν, κλείσας, πατρί, κρυπτῷ |
+| 1 | [As They Ministered to the Lord](devotionals/08-august/08-01.md) | Acts 13:2 | λειτουργούντων, Ἀφορίσατε, προσκέκλημαι |
+| 2 | [Build the Altar First](devotionals/08-august/08-02.md) | Hebrews 13:15 | ἀναφέρωμεν, θυσίαν, καρπὸν |
+| 3 | [Teach Us to Pray](devotionals/08-august/08-03.md) | Luke 11:1 | προσεύχεσθαι, ἐδίδαξεν, ἐπαύσατο |
+| 4 | [Pray and Do Not Give Up](devotionals/08-august/08-04.md) | Luke 18:1 | πάντοτε, ἐγκακεῖν, παραβολὴν |
+| 5 | [While It Was Still Dark](devotionals/08-august/08-05.md) | Mark 1:35 | πρωῒ, ἔρημον, προσηύχετο |
+| 6 | [Shut the Door](devotionals/08-august/08-06.md) | Matthew 6:6 | ταμεῖόν, κλείσας, κρυπτῷ |
 | 7 | [Pray for People](devotionals/08-august/08-07.md) ★ | 1 Timothy 2:1 | Παρακαλῶ, δεήσεις, προσευχάς, ἐντεύξεις, εὐχαριστίας, ἀνθρώπων |
-| 8 | [Wait for His Counsel](devotionals/08-august/08-08.md) | Psalms 106:13 | מִהֲרוּ, שָׁכְחוּ, חִכּוּ, לַעֲצָתוֹ |
-| 9 | [Open My Eyes](devotionals/08-august/08-09.md) | Genesis 21:19 | וַיִּפְקַח, עֵינֶיהָ, וַתֵּרֶא, בְּאֵר |
-| 10 | [Believe That You Receive](devotionals/08-august/08-10.md) | Mark 11:24 | προσεύχεσθε, αἰτεῖσθε, πιστεύετε, ἐλάβετε |
-| 11 | [He Hears](devotionals/08-august/08-11.md) | 1 John 5:14 | παρρησία, τι, αἰτώμεθα, θέλημα, ἀκούει |
-| 12 | [Tell One Another](devotionals/08-august/08-12.md) | James 5:16 | ἐξομολογεῖσθε, ἀλλήλοις, εὔχεσθε, ἀλλήλων, ἰαθῆτε, δέησις |
-| 13 | [All Kinds, All Times](devotionals/08-august/08-13.md) | Ephesians 6:18 | πάσης, παντὶ, καιρῷ, πνεύματι, προσκαρτερήσει, ἁγίων |
+| 8 | [Wait for His Counsel](devotionals/08-august/08-08.md) | Psalms 106:13 | מִהֲרוּ, חִכּוּ, לַעֲצָתוֹ |
+| 9 | [Open My Eyes](devotionals/08-august/08-09.md) | Genesis 21:19 | וַיִּפְקַח, בְּאֵר, מָיִם |
+| 10 | [Believe That You Receive](devotionals/08-august/08-10.md) | Mark 11:24 | πιστεύετε, ἐλάβετε, αἰτεῖσθε |
+| 11 | [He Hears](devotionals/08-august/08-11.md) | 1 John 5:14 | παρρησία, θέλημα, ἀκούει |
+| 12 | [Tell One Another](devotionals/08-august/08-12.md) | James 5:16 | ἐξομολογεῖσθε, ἀλλήλων, ἰαθῆτε |
+| 13 | [All Kinds, All Times](devotionals/08-august/08-13.md) | Ephesians 6:18 | καιρῷ, ἀγρυπνοῦντες, προσκαρτερήσει |
 | 14 | [Ask What You Will](devotionals/08-august/08-14.md) ★ | John 15:7 | μείνητε, ῥήματά, μείνῃ, θέλητε, αἰτήσασθε, γενήσεται |
-| 15 | [Far More Than We Ask](devotionals/08-august/08-15.md) | Ephesians 3:20 | δυναμένῳ, ὑπερεκπερισσοῦ, αἰτούμεθα, νοοῦμεν, δύναμιν |
-| 16 | [Keep At It, Keep Awake](devotionals/08-august/08-16.md) | Colossians 4:2 | προσευχῇ, προσκαρτερεῖτε, γρηγοροῦντες, εὐχαριστίᾳ |
-| 17 | [When Two Agree](devotionals/08-august/08-17.md) | Matthew 18:19 | δύο, συμφωνήσωσιν, πράγματος, αἰτήσωνται, πατρός |
-| 18 | [The Boy Called Pain](devotionals/08-august/08-18.md) | 1 Chronicles 4:10 | יַעְבֵּץ, תְּבָרֲכֵנִי, גְּבוּלִי, יָדְךָ, עָצְבִּי |
-| 19 | [One Thing I Asked](devotionals/08-august/08-19.md) | Psalms 27:4 | אַחַת, שָׁאַלְתִּי, אֲבַקֵּשׁ, לַחֲזוֹת, בְּנֹעַם |
-| 20 | [Come In with Thanks](devotionals/08-august/08-20.md) | Psalms 100:4 | בֹּאוּ, שְׁעָרָיו, בְּתוֹדָה, בִּתְהִלָּה, הוֹדוּ |
+| 15 | [Far More Than We Ask](devotionals/08-august/08-15.md) | Ephesians 3:20 | ὑπερεκπερισσοῦ, νοοῦμεν, ἐνεργουμένην |
+| 16 | [Keep At It, Keep Awake](devotionals/08-august/08-16.md) | Colossians 4:2 | προσκαρτερεῖτε, γρηγοροῦντες, εὐχαριστίᾳ |
+| 17 | [When Two Agree](devotionals/08-august/08-17.md) | Matthew 18:19 | συμφωνήσωσιν, δύο, πράγματος |
+| 18 | [The Boy Called Pain](devotionals/08-august/08-18.md) | 1 Chronicles 4:10 | תְּבָרֲכֵנִי, גְּבוּלִי, עָצְבִּי |
+| 19 | [One Thing I Asked](devotionals/08-august/08-19.md) | Psalms 27:4 | אַחַת, לַחֲזוֹת, בְּנֹעַם |
+| 20 | [Come In with Thanks](devotionals/08-august/08-20.md) | Psalms 100:4 | בְּתוֹדָה, שְׁעָרָיו, הוֹדוּ |
 | 21 | [Ask, Seek, Knock](devotionals/08-august/08-21.md) ★ | Matthew 7:7 | Αἰτεῖτε, δοθήσεται, ζητεῖτε, κρούετε, ἀνοιγήσεται |
-| 22 | [We Do Not Know What to Do](devotionals/08-august/08-22.md) | 2 Chronicles 20:12 | אֵין, כֹּחַ, נֵדַע, עָלֶיךָ, עֵינֵינוּ |
-| 23 | [As He Had Always Done](devotionals/08-august/08-23.md) | Daniel 6:10 | וְדָנִיֵּאל, וְכַוִּין, פְּתִיחָן, תְּלָתָה, וּמְצַלֵּא, וּמוֹדֵא |
-| 24 | [Songs at Midnight](devotionals/08-august/08-24.md) | Acts 16:25 | μεσονύκτιον, προσευχόμενοι, ὕμνουν, ἐπηκροῶντο, δέσμιοι |
+| 22 | [We Do Not Know What to Do](devotionals/08-august/08-22.md) | 2 Chronicles 20:12 | כֹּחַ, נֵדַע, עֵינֵינוּ |
+| 23 | [As He Had Always Done](devotionals/08-august/08-23.md) | Daniel 6:10 | פְּתִיחָן, וּמְצַלֵּא, יְדַע |
+| 24 | [Songs at Midnight](devotionals/08-august/08-24.md) | Acts 16:25 | μεσονύκτιον, ὕμνουν, ἐπηκροῶντο |
 | 25 | [Without Ceasing](devotionals/08-august/08-25.md) | 1 Thessalonians 5:17 | ἀδιαλείπτως, προσεύχεσθε |
-| 26 | [My Presence Will Go](devotionals/08-august/08-26.md) | Exodus 33:14 | פָּנַי, יֵלֵכוּ, וַהֲנִחֹתִי |
-| 27 | [Pour It Out](devotionals/08-august/08-27.md) | Psalms 62:8 | בִּטְחוּ, עֵת, שִׁפְכוּ, לְבַבְכֶם, מַחֲסֶה |
+| 26 | [My Presence Will Go](devotionals/08-august/08-26.md) | Exodus 33:14 | פָּנַי, יֵלֵכוּ, וַהֲנִחֹתִי |
+| 27 | [Pour It Out](devotionals/08-august/08-27.md) | Psalms 62:8 | שִׁפְכוּ, מַחֲסֶה, עֵת |
 | 28 | [In Spirit and Truth](devotionals/08-august/08-28.md) ★ | John 4:23-24 | ἀληθινοὶ, προσκυνηταὶ, πνεύματι, ἀληθείᾳ, ζητεῖ |
-| 29 | [I Have Prayed for You](devotionals/08-august/08-29.md) | Luke 22:32 | ἐδεήθην, σοῦ, ἐκλίπῃ, πίστις, στήρισον |
-| 30 | [Call to Me](devotionals/08-august/08-30.md) | Jeremiah 33:3 | קְרָא, וְאֶעֱנֶךָּ, גְּדֹלוֹת, וּבְצֻרוֹת, יְדַעְתָּם |
-| 31 | [I Will Watch to See](devotionals/08-august/08-31.md) | Habakkuk 2:1 | מִשְׁמַרְתִּי, אֶעֱמֹדָה, וַאֲצַפֶּה, לִרְאוֹת, יְדַבֶּר, אָשִׁיב |
+| 29 | [I Have Prayed for You](devotionals/08-august/08-29.md) | Luke 22:32 | ἐδεήθην, ἐκλίπῃ, στήρισον |
+| 30 | [Call to Me](devotionals/08-august/08-30.md) | Jeremiah 33:3 | קְרָא, וְאֶעֱנֶךָּ, וּבְצֻרוֹת |
+| 31 | [I Will Watch to See](devotionals/08-august/08-31.md) | Habakkuk 2:1 | מִשְׁמַרְתִּי, וַאֲצַפֶּה, תּוֹכַחְתִּי |
 
 ### September
 
