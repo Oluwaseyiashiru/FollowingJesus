@@ -12,6 +12,7 @@ import journey
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
 WALK = ["In Christ", "Receive", "Meditate", "Say", "Do", "Pray", "For His glory"]
+GROUPS = ["PO", "JP", "PC", "PP", "PS"]  # the letters a study stands under on the Studies page, in this order. Without a group line it is PO
 PAGES = {"a-people-for-his-glory.md": "people.html"}
 ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace"}  # these open only inside the Priest Archive
 STUDIES = '<a href="../studies.html">Studies</a>'
@@ -220,13 +221,18 @@ def write(root, days, studies, full, collections):
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
         (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
-    study = "".join(f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{m["scripture"]}</span></a></li>' for p, (m, _) in studies.items())
+    groups = {k: "" for k in GROUPS}
+    for p, (m, _) in studies.items():
+        about = f'{m["about"]}. ' if "about" in m else ""
+        groups[m.get("group", "PO")] += f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{about}{m["scripture"]}</span></a></li>'
     for p, (m, b) in full.items():
         (docs / "s" / f"{p.stem}.html").write_text(full_study(p.stem, m, b), encoding="utf-8")
-        study += f'<li><a href="s/{p.stem}.html"><b>{m["title"]}</b><span>{m["about"]}. {m["scripture"]}</span></a></li>'
+        groups["PO"] += f'<li><a href="s/{p.stem}.html"><b>{m["title"]}</b><span>{m["about"]}. {m["scripture"]}</span></a></li>'
+    held = {k: v for k, v in groups.items() if v}
     (docs / "studies.html").write_text(shell("Studies", opened(f"""<h1>Studies</h1>
 <p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
-<section><h2>Studies by subject</h2><ol>{study}</ol></section>
+<ul class="letters">{"".join(f'<li><a href="#{k}">{k}</a></li>' for k in held)}</ul>
+{"".join(f'<section class="lettered" id="{k}"><h2>{k}</h2><ol>{v}</ol></section>' for k, v in held.items())}
 <p class="quiet"><a class="go" href="archive.html">Priest Archive</a></p>"""), "studies.html", scene=7), encoding="utf-8")
 
     print(archive.write(root, collections))

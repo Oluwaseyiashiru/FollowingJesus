@@ -245,3 +245,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 
 /* The way into the archive, below the studies */
 .quiet{margin-top:5rem}.quiet .go{background:none;color:var(--soft);border:1px solid var(--line);font-size:.95rem;padding:.45rem 1rem}.quiet .go:hover{color:var(--night);background:var(--lamp)}
+
+/* Studies under their letters */
+.told .letters{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;list-style:none;margin:0;padding:0}.told .letters li{margin:0;padding:0}
+.letters a{font:400 1.7rem/1.6 var(--display);color:var(--lamp);text-decoration:none}.letters a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.lettered{display:grid;grid-template-columns:6.5rem 1fr;gap:0 1.5rem;scroll-margin-top:1rem}
+.lettered h2{color:var(--lamp);font-size:3.4rem;line-height:1;margin:0;padding-top:.7rem}.lettered ol{margin:0}
+@media(max-width:34em){.lettered{grid-template-columns:1fr}.lettered h2{padding-bottom:.8rem}}
+/* A three-column table stacks on a phone, so nothing is cut off at the side */
+@media(max-width:34em){table:has(th:nth-child(3)){min-width:0}table:has(th:nth-child(3)) tr:has(th){display:none}table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;border:0;padding:0}table:has(th:nth-child(3)) tr{padding:.8rem 0;border-bottom:1px solid var(--line)}table:has(th:nth-child(3)) td:first-child{color:var(--lamp)}}
