@@ -18,6 +18,8 @@ GROUPS = ["PO", "JP", "PC", "PP", "PS"]  # the letters a study stands under on t
 PAGES = {"a-people-for-his-glory.md": "people.html"}
 ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace"}  # these open only inside the Priest Archive
 STUDIES = '<a href="../studies.html">Studies</a>'
+SCRIPT = '<script src="../study.js" defer></script>'  # verses and words open in this sheet
+SHEET = '<dialog id="sheet" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>'
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
 PRIVATE = Path(__file__).resolve().parent.parent / "private/archive.json"  # says what is in the archive. Each collection is a folder with an ideology.md and topic/NN-name.md
@@ -179,10 +181,15 @@ def beside(prev, nxt, others="Other days", link="{}.html"):
 
 
 def day_page(meta, body, prev, nxt):
+    """(the page, what its verses and words open, or None for a full five-layer day)"""
     mm, dd = meta["date"].split("-")
     label = f"{int(dd)} {month_name[int(mm)]}"
-    return shell(f'{meta["title"]} ({label})', day(meta, body, label), "year.html", up="../",
-                 attrs=f' class="day" data-day="{meta["date"]}"', foot=beside(prev, nxt), scene=int(mm))
+    told, data = day(meta, body, label), None
+    if "full_study" not in meta:
+        told, data = teach.day(meta, body, told)
+    return shell(f'{meta["title"]} ({label})', told, "year.html", up="../",
+                 attrs=f' class="day{" full study" if data else ""}" data-day="{meta["date"]}"' + (f' data-study="{meta["date"]}"' if data else ""),
+                 foot=beside(prev, nxt) + (SHEET if data else ""), scene=int(mm), script=SCRIPT if data else ""), data
 
 
 def full_study(name, m, body):
@@ -198,8 +205,7 @@ def full_study(name, m, body):
 def tapped(name, m, told, kind="full study"):
     """A study whose verses and words open in a sheet. study.js fills it from s/<name>.json."""
     return shell(m["title"], opened(told, f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8,
-                 attrs=f' class="{kind}" data-study="{name}"', script='<script src="../study.js" defer></script>',
-                 foot='<dialog id="sheet" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>')
+                 attrs=f' class="{kind}" data-study="{name}"', script=SCRIPT, foot=SHEET)
 
 
 def write(root, days, studies, full, collections):
@@ -208,7 +214,10 @@ def write(root, days, studies, full, collections):
     (docs / "d").mkdir(parents=True, exist_ok=True)
     metas = [m for m, _ in days.values()]
     for i, (m, b) in enumerate(days.values()):
-        (docs / "d" / f'{m["date"]}.html').write_text(day_page(m, b, metas[i - 1], metas[(i + 1) % len(metas)]), encoding="utf-8")
+        told, data = day_page(m, b, metas[i - 1], metas[(i + 1) % len(metas)])
+        (docs / "d" / f'{m["date"]}.html').write_text(told, encoding="utf-8")
+        if data:
+            (docs / "d" / f'{m["date"]}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     months, rows = "", ""
     for mm in range(1, 13):

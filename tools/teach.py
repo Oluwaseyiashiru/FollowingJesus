@@ -109,11 +109,8 @@ def problems(meta, body):
         return [f"teaching: {e!r}"]
 
 
-def page(meta, body, render):
-    """(the page, the verses and words it opens)"""
-    told, more, main = split(body)
-    refs = [meta["scripture"]]
-
+def marker(refs):
+    """Turns the verses and words of a page into buttons, and adds each new verse to refs."""
     def mark(h):
         def ref(m):
             if m[0] not in refs:
@@ -125,6 +122,51 @@ def page(meta, body, render):
         h = re.sub(r"\((<button[^>]*>[^<]*</button>)\)", r'<span class="nb">(\1)</span>', h)
         h = re.sub(r"\[([^\]]+)\]\(([GH]\d+)\)", r'<button class="wd" data-w="\2">\1</button>', h)
         return re.sub(r"\(Appendix (\w)\)", lambda m: f'<a class="ap" href="#{m[1].lower()}">Appendix {m[1]}</a>', h)
+    return mark
+
+
+def opens(refs, out, card=None):
+    """What the sheet shows for each verse and word on the page."""
+    V, W = {}, {}
+    for r in refs:
+        book, ch, vs = parse(r)
+        for v, (key, ws) in zip(vs, cells(r)):
+            V[key] = {"h": html.escape(kjv(f"{book} {ch}:{v}"), quote=False), "n": [], "o": [[w, n if n and meaning(n) else "", sound(w), g] for w, n, g in ws]}
+    for n in {x[1] for v in V.values() for x in v["o"] if x[1]} | set(re.findall(r'data-w="(\w+)"', out + json.dumps(card).replace('\\"', '"'))):
+        W[n] = meaning(n)
+    return {"R": [{"q": r, "k": [c for c, _ in cells(r)], "w": []} for r in refs], "V": V, "N": {}, "W": dict(sorted(W.items())), "C": {"0": card} if card else {}}
+
+
+def day(meta, body, told):
+    """A devotional in the same form: its verses and words open in the sheet, and the original text and the further scriptures wait closed. told is the page as it was."""
+    refs = [meta["scripture"]]
+    roots = {bare(w).strip("־"): n for v in cells(meta["scripture"]) for w, n, _ in v[1]}
+    title, top, rest = re.match(r"(.*?<blockquote[^>]*>)(.*?)(</blockquote>.*)", told, re.S).groups()
+    for i, (w, line) in enumerate(zip(meta["word"].split(", "), re.findall(r"Usually translated as:\*\* (.+)", body)), 1):
+        n = roots[bare(w).strip("־")]
+        for e in re.findall(r"[A-Za-z' ]+", re.sub(r"\(.*?\)", "", line)):  # the first of its usual meanings that this verse has
+            top, hit = re.subn(rf"(?<!\w)(?<!\d\">){re.escape(e.strip())}(?!\w)(?=[^<>]*(?:<|$))", lambda m: f'<b class="k k{i}"><button class="wd" data-w="{n}">{m[0]}</button></b>', top, count=1, flags=re.I) if fits(e, n) and e.strip() else (top, 0)
+            if hit:
+                break
+    lang = "Hebrew" if parse(meta["scripture"])[0] in OT else "Greek"
+    rest, hit = re.subn(r'<div class="part"><h2>The word</h2>(.*?)(<p><strong>What changes when you see it\.</strong>.*?</p>)\s*</div>',
+                        rf'<details><summary>The verse in {lang}, and what its words mean</summary>\1</details>\n\2', rest, flags=re.S)
+    more = re.search(r'<div class="part"><h2>Across the Scriptures</h2>(.*?)</div>', rest, re.S)
+    if not hit or not more:
+        raise ValueError(f"{meta['date']}: a part of the day is missing")
+    rest = rest.replace(more[0], f"<details><summary>Across the Scriptures: {', '.join(re.findall(r'<p><strong>([^<]+?)[.]?</strong>', more[1]))}</summary>{more[1]}</details>")
+    held = re.findall(r"<summary>.*?</summary>|<a .*?</a>", rest, re.S)  # a button cannot stand inside these
+    rest = re.sub(r"<summary>.*?</summary>|<a .*?</a>", "\0", rest, flags=re.S)
+    rest = re.sub("\0", lambda _: held.pop(0), marker(refs)(rest))
+    out = title + top + rest
+    return out, opens(refs, out)
+
+
+def page(meta, body, render):
+    """(the page, the verses and words it opens)"""
+    told, more, main = split(body)
+    refs = [meta["scripture"]]
+    mark = marker(refs)
 
     def listed(m):
         """A table of verses reads as a list on a phone."""
@@ -145,7 +187,7 @@ def page(meta, body, render):
 
     layer = {n: t.strip() for n, t in re.findall(r"^### (\d)\. [^\n]*\n(.*?)(?=^### |\Z)", main, re.M | re.S)}
     k = {n: i for i, (_, _, n) in enumerate(keys(meta, main), 1)}
-    V, W, lang = {}, {}, "Hebrew" if parse(meta["scripture"])[0] in OT else "Greek"
+    lang = "Hebrew" if parse(meta["scripture"])[0] in OT else "Greek"
     lit = mark(render(re.search(r"^> .+", layer["3"], re.M)[0])).replace("blockquote", "p")
     card = {"q": meta["scripture"], "l": lang, "en": [coloured(meta, main)], "f": "",
             "d": [f"<details><summary>{t}</summary>{h}</details>" for t, h in (("Word for word", lit), ("What the key words hold", mark(render(layer["4"]))), ("What changes when you see it", mark(render(layer["5"]))))]}
@@ -159,14 +201,7 @@ def page(meta, body, render):
         shown += (f'<p class="c-o {"he" if he else "gr"}" lang="{"he" if he else "grc"}"{" dir=rtl" if he else ""}>' + " ".join(tint(tap(w, n), n) for w, n, _ in ws)
                   + '</p><p class="c-x">' + " ".join(tint(html.escape(sound(w)), n) for w, n, _ in ws) + "</p>")
     card["o"] = [shown]
-    for r in refs:
-        book, ch, vs = parse(r)
-        for v, (key, ws) in zip(vs, cells(r)):
-            V[key] = {"h": html.escape(kjv(f"{book} {ch}:{v}"), quote=False), "n": [], "o": [[w, n if n and meaning(n) else "", sound(w), g] for w, n, g in ws]}
-    for n in {x[1] for v in V.values() for x in v["o"] if x[1]} | set(re.findall(r'data-w="(\w+)"', out + json.dumps(card).replace('\\"', '"'))):
-        W[n] = meaning(n)
-    data = {"R": [{"q": r, "k": [c for c, _ in cells(r)], "w": []} for r in refs], "V": V, "N": {}, "W": dict(sorted(W.items())), "C": {"0": card}}
-    return out, data
+    return out, opens(refs, out, card)
 
 
 if __name__ == "__main__":
