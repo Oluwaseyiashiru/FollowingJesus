@@ -125,6 +125,11 @@ def verse(ref):
     return found
 
 
+def hard(lemma):
+    """Strong's leaves the dot out of some roots, and a word begins hard: barakh, not varakh."""
+    return re.sub("^([בכפ])(?![\u05b0-\u05c7]*\u05bc)", "\\1\u05bc", lemma)
+
+
 def pick(mark, refs):
     """The written word and the dictionary form for a Strong's number, from the first of refs that has it."""
     number, _, nth = mark.partition("#")
@@ -133,7 +138,7 @@ def pick(mark, refs):
         hits = [w for w, root in verse(ref) if root == number or bare(root) == bare(lemma)]
         hits = hits or [w for w, root in verse(ref) if root[0] != "H" and plain(root)[:6] == plain(lemma)[:6]]  # Strong's spells some roots with another ending or accent
         if len(hits) >= int(nth or 1):
-            return re.sub(r"[^\w\u0300-\u036f\u05b0-\u05c7]", "", hits[int(nth or 1) - 1]), unicodedata.normalize("NFC", lemma)
+            return re.sub(r"[^\w\u0300-\u036f\u05b0-\u05c7]", "", hits[int(nth or 1) - 1]), hard(unicodedata.normalize("NFC", lemma))
     have = {ref: " ".join(f"{w}<{root}>" for w, root in verse(ref)) for ref in refs}
     raise ValueError(f"{mark} ({lemma}) is not in {have}")
 
@@ -194,6 +199,7 @@ def section(meta, body):
 
 if __name__ == "__main__":
     # the marks are easy to get wrong by one letter, so prove the hard cases each time
+    assert sound(hard("בָרַךְ")) == "barakh" and hard("בָּרָא") == "בָּרָא"
     assert (greek("υἱός"), greek("ἁγία"), greek("ἄγγελος"), greek("Ἰησοῦ"), greek("εὑρίσκω")) == ("huios", "hagia", "angelos", "Iēsou", "heuriskō")
     assert (hebrew("שָׁלוֹם"), hebrew("רוּחַ"), hebrew("דָּבָר"), hebrew("יְהוָה"), hebrew("מִצְוָה"), hebrew("יִהְיוּ"), hebrew("וְהָיוּ"), hebrew("פָּנָיו"), hebrew("שָׁאוּל"), sound("הוּא")) == ("shalom", "ruach", "davar", "YHWH", "mitsvah", "yihyu", "vehayu", "panav", "shaul", "hu")
     print(fill(Path(sys.argv[1]).read_text(encoding="utf-8")), end="")
