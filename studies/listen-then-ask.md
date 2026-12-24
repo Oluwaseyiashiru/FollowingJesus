@@ -118,7 +118,7 @@ One boy listened, and in time the whole nation knew that God had given them a pr
 
 > And the LORD came, and stood, and called as at other times, Samuel, Samuel. Then Samuel answered, Speak; for thy servant heareth.
 
-*KJV. Key words: **stood**, **speak**, **servant**, **heareth**.*
+*KJV. Key words: **stood**, **speak**, **heareth**, **servant**.*
 
 ### 2. Original text (Hebrew)
 

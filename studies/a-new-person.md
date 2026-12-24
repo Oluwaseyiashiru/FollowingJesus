@@ -112,7 +112,7 @@ One new person is a sign. When people who were enemies become a new people and e
 
 > Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.
 
-*KJV. Key words: **in Christ**, **new**, **creature**, **passed away**.*
+*KJV. Key words: **new**, **creature**, **passed away**, **become**.*
 
 ### 2. Original text (Greek)
 

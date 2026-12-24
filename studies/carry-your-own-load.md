@@ -112,7 +112,7 @@ When each person carries a load, there are free hands for the one who falls. Thi
 
 > For every man shall bear his own burden.
 
-*KJV. Key words: **every man**, **bear**, **own**, **burden**.*
+*KJV. Key words: **every man**, **own**, **burden**, **bear**.*
 
 ### 2. Original text (Greek)
 

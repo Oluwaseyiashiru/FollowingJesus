@@ -111,7 +111,7 @@ Paul could see this word at work in a whole church, and other places heard about
 
 > For this cause also thank we God without ceasing, because, when ye received the word of God which ye heard of us, ye received it not as the word of men, but as it is in truth, the word of God, which effectually worketh also in you that believe.
 
-*KJV. Key words: **received** (two different words), **word**, **effectually worketh**, **believe**.*
+*KJV. Key words: **received**, **received** (two different words in Greek), **effectually worketh**, **believe**.*
 
 ### 2. Original text (Greek)
 

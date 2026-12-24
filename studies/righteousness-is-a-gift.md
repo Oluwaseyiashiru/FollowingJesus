@@ -106,7 +106,7 @@ When nobody in a room is earning their place, nobody has to pretend. People like
 
 > For if by one man's offence death reigned by one; much more they which receive abundance of grace and of the gift of righteousness shall reign in life by one, Jesus Christ.
 
-*KJV. Key words: **receive**, **gift**, **righteousness**, **shall reign**.*
+*KJV. Key words: **gift**, **righteousness**, **receive**, **shall reign**.*
 
 ### 2. Original text (Greek)
 

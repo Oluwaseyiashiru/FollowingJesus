@@ -62,6 +62,9 @@ def split(body):
     return told, more, main
 
 
+IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me", "came": "come", "thought": "think", "shew": "show"}
+
+
 def keys(meta, main):
     """[(the English words, the word in the original, its Strong's number)] for the coloured words of the main verse"""
     english = re.findall(r"\*\*(.+?)\*\*", re.search(r"Key words: (.+)", main)[1])
@@ -85,9 +88,18 @@ def coloured(meta, main):
     return text
 
 
+def fits(english, n):
+    """Does the dictionary allow this English for this word? Beginnings are compared: "heareth", "hear"."""
+    m, starts = meaning(n), lambda s: {IRREGULAR.get(w, w)[:3] for w in re.findall(r"[a-z]+", s.lower()) if w not in ("in", "is", "are", "was", "hath")}
+    return not starts(english) or bool(starts(english) & starts(f"{m['k']} {m['s']}"))
+
+
 def problems(meta, body):
     try:
         coloured(meta, split(body)[2])
+        wrong = [f"{e!r} is paired with {w} {n}" for e, w, n in keys(meta, split(body)[2]) if not fits(e, n)]
+        if wrong:
+            return wrong
         for r in {meta["scripture"], *REF.findall(body)}:
             cells(r)
         out = [f"{n} is not a Strong's number" for n in re.findall(r"\]\(([GH]\d+)\)", body) if not meaning(n)]
@@ -163,4 +175,5 @@ if __name__ == "__main__":
     for r in ("James 2:22", "Psalm 51:1", "Malachi 4:2", "Joel 2:28", "John 1:14"):
         a, b = ([bare(w) for w in x] for x in ([w for _, v in cells(r) for w, _, _ in v], [w for w, _, _ in words(r)]))
         assert len(set(a) & set(b)) > .7 * len(set(b)), (r, a, b)
+    assert fits("heareth", "H8085") and not fits("in Christ", "G2537") and not fits("own", "G5413")
     print("teach.py is sound")
