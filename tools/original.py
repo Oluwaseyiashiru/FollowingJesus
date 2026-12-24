@@ -76,6 +76,7 @@ def hebrew(word):
         if c == "י" and not v and not dot and "\u05b0" not in m and (before in ("i", "e") or before == "a" and bases[i:] == "יו" and not cells[-1][1]):
             continue
         if c == "א" and not v:
+            before = ""
             continue
         s = {"ב": "b", "כ": "k", "ך": "k", "פ": "p"}.get(c, HEBREW[c]) if dot else HEBREW[c]
         if c == "ש" and "\u05c2" in m:
@@ -101,7 +102,7 @@ def hebrew(word):
 def sound(word):
     """A Hebrew word written without vowels has no sound to give."""
     if re.search("[\u05d0-\u05ea]", word):
-        return hebrew(word) if re.search("[\u05b0-\u05bb]", unicodedata.normalize("NFD", word)) else ""
+        return hebrew(word) if re.search("[\u05b0-\u05bc]", unicodedata.normalize("NFD", word)) else ""
     return greek(word)
 
 
@@ -194,5 +195,5 @@ def section(meta, body):
 if __name__ == "__main__":
     # the marks are easy to get wrong by one letter, so prove the hard cases each time
     assert (greek("υἱός"), greek("ἁγία"), greek("ἄγγελος"), greek("Ἰησοῦ"), greek("εὑρίσκω")) == ("huios", "hagia", "angelos", "Iēsou", "heuriskō")
-    assert (hebrew("שָׁלוֹם"), hebrew("רוּחַ"), hebrew("דָּבָר"), hebrew("יְהוָה"), hebrew("מִצְוָה"), hebrew("יִהְיוּ"), hebrew("וְהָיוּ"), hebrew("פָּנָיו")) == ("shalom", "ruach", "davar", "YHWH", "mitsvah", "yihyu", "vehayu", "panav")
+    assert (hebrew("שָׁלוֹם"), hebrew("רוּחַ"), hebrew("דָּבָר"), hebrew("יְהוָה"), hebrew("מִצְוָה"), hebrew("יִהְיוּ"), hebrew("וְהָיוּ"), hebrew("פָּנָיו"), hebrew("שָׁאוּל"), sound("הוּא")) == ("shalom", "ruach", "davar", "YHWH", "mitsvah", "yihyu", "vehayu", "panav", "shaul", "hu")
     print(fill(Path(sys.argv[1]).read_text(encoding="utf-8")), end="")
