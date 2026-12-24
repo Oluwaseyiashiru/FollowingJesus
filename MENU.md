@@ -189,35 +189,35 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [You Will Receive Power](devotionals/06-june/06-01.md) | Acts 1:8 | λήμψεσθε, δύναμιν, πνεύματος, μάρτυρες |
-| 2 | [Filled](devotionals/06-june/06-02.md) | Acts 2:4 | ἐπλήσθησαν, πάντες, πνεύματος, γλώσσαις |
-| 3 | [Rivers](devotionals/06-june/06-03.md) | John 7:38 | πιστεύων, ποταμοὶ, ῥεύσουσιν, ζῶντος |
-| 4 | [With You and in You](devotionals/06-june/06-04.md) | John 14:17 | πνεῦμα, ἀληθείας, γινώσκετε, μένει, ὑμῖν |
-| 5 | [A Holy Place](devotionals/06-june/06-05.md) | 1 Corinthians 6:19 | σῶμα, ναὸς, ἁγίου, ἔχετε |
-| 6 | [Sealed](devotionals/06-june/06-06.md) | Ephesians 1:13 | ἀκούσαντες, τὸ, πιστεύσαντες, ἐσφραγίσθητε, ἐπαγγελίας |
+| 1 | [You Will Receive Power](devotionals/06-june/06-01.md) | Acts 1:8 | λήμψεσθε, δύναμιν, μάρτυρες |
+| 2 | [Filled](devotionals/06-june/06-02.md) | Acts 2:4 | ἐπλήσθησαν, πάντες, γλώσσαις |
+| 3 | [Rivers](devotionals/06-june/06-03.md) | John 7:38 | ποταμοὶ, κοιλίας, ζῶντος |
+| 4 | [With You and in You](devotionals/06-june/06-04.md) | John 14:17 | μένει, ἀληθείας, γινώσκετε |
+| 5 | [A Holy Place](devotionals/06-june/06-05.md) | 1 Corinthians 6:19 | ναὸς, σῶμα, ἑαυτῶν |
+| 6 | [Sealed](devotionals/06-june/06-06.md) | Ephesians 1:13 | ἐσφραγίσθητε, πιστεύσαντες, ἐπαγγελίας |
 | 7 | [Another Helper](devotionals/06-june/06-07.md) ★ | John 14:16 | ἐρωτήσω, ἄλλον, παράκλητον, δώσει, αἰῶνα |
-| 8 | [To Know What We Have Been Given](devotionals/06-june/06-08.md) | 1 Corinthians 2:12 | ἐλάβομεν, πνεῦμα, εἰδῶμεν, χαρισθέντα |
-| 9 | [When You Do Not Know What to Ask](devotionals/06-june/06-09.md) | Romans 8:26 | συναντιλαμβάνεται, ἀσθενείᾳ, ὑπερεντυγχάνει, στεναγμοῖς, ἀλαλήτοις |
-| 10 | [Building in the Spirit](devotionals/06-june/06-10.md) | Jude 1:20 | ἐποικοδομοῦντες, πίστει, πνεύματι, προσευχόμενοι |
-| 11 | [Speaking to God](devotionals/06-june/06-11.md) | 1 Corinthians 14:2 | γλώσσῃ, θεῷ, λαλεῖ, μυστήρια |
-| 12 | [Not by Might](devotionals/06-june/06-12.md) | Zechariah 4:6 | בְחַיִל, בְכֹחַ, בְּרוּחִי |
-| 13 | [Keep Being Filled](devotionals/06-june/06-13.md) | Ephesians 5:18 | μεθύσκεσθε, πληροῦσθε, πνεύματι |
+| 8 | [To Know What We Have Been Given](devotionals/06-june/06-08.md) | 1 Corinthians 2:12 | εἰδῶμεν, χαρισθέντα, ἐλάβομεν |
+| 9 | [When You Do Not Know What to Ask](devotionals/06-june/06-09.md) | Romans 8:26 | συναντιλαμβάνεται, ἀσθενείᾳ, ἀλαλήτοις |
+| 10 | [Building in the Spirit](devotionals/06-june/06-10.md) | Jude 1:20 | ἐποικοδομοῦντες, πίστει, προσευχόμενοι |
+| 11 | [Speaking to God](devotionals/06-june/06-11.md) | 1 Corinthians 14:2 | γλώσσῃ, θεῷ, μυστήρια |
+| 12 | [Not by Might](devotionals/06-june/06-12.md) | Zechariah 4:6 | בְחַיִל, בְכֹחַ, בְּרוּחִי |
+| 13 | [Keep Being Filled](devotionals/06-june/06-13.md) | Ephesians 5:18 | πληροῦσθε, ἀσωτία, πνεύματι |
 | 14 | [Fruit Takes Time](devotionals/06-june/06-14.md) ★ | Galatians 5:22-23 | καρπὸς, ἀγάπη, χαρά, εἰρήνη, ἐγκράτεια |
-| 15 | [Walk by the Spirit](devotionals/06-june/06-15.md) | Galatians 5:16 | πνεύματι, περιπατεῖτε, ἐπιθυμίαν, οὐ |
-| 16 | [Keep in Step](devotionals/06-june/06-16.md) | Galatians 5:25 | ζῶμεν, πνεύματι, στοιχῶμεν |
-| 17 | [For Everyone's Good](devotionals/06-june/06-17.md) | 1 Corinthians 12:7 | ἑκάστῳ, δίδοται, φανέρωσις, συμφέρον |
-| 18 | [One Spirit, One Body](devotionals/06-june/06-18.md) | 1 Corinthians 12:13 | ἑνὶ, ἓν, σῶμα, ἐβαπτίσθημεν, ἐποτίσθημεν |
-| 19 | [Do Not Make Him Sad](devotionals/06-june/06-19.md) | Ephesians 4:30 | λυπεῖτε, πνεῦμα, ἐσφραγίσθητε, ἀπολυτρώσεως |
-| 20 | [Where the Spirit Is](devotionals/06-june/06-20.md) | 2 Corinthians 3:17 | κύριος, πνεῦμά, ἐλευθερία |
+| 15 | [Walk by the Spirit](devotionals/06-june/06-15.md) | Galatians 5:16 | περιπατεῖτε, ἐπιθυμίαν, τελέσητε |
+| 16 | [Keep in Step](devotionals/06-june/06-16.md) | Galatians 5:25 | στοιχῶμεν, ζῶμεν, πνεύματι |
+| 17 | [For Everyone's Good](devotionals/06-june/06-17.md) | 1 Corinthians 12:7 | ἑκάστῳ, φανέρωσις, συμφέρον |
+| 18 | [One Spirit, One Body](devotionals/06-june/06-18.md) | 1 Corinthians 12:13 | ἓν, ἐβαπτίσθημεν, ἐποτίσθημεν |
+| 19 | [Do Not Make Him Sad](devotionals/06-june/06-19.md) | Ephesians 4:30 | λυπεῖτε, ἐσφραγίσθητε, ἀπολυτρώσεως |
+| 20 | [Where the Spirit Is](devotionals/06-june/06-20.md) | 2 Corinthians 3:17 | ἐλευθερία, κύριος, πνεῦμα |
 | 21 | [Test and Keep](devotionals/06-june/06-21.md) ★ | 1 Thessalonians 5:19-21 | σβέννυτε, προφητείας, ἐξουθενεῖτε, δοκιμάζετε, καλὸν |
-| 22 | [The Spirit Who Raised Jesus](devotionals/06-june/06-22.md) | Romans 8:11 | πνεῦμα, ἐγείραντος, οἰκεῖ, ζῳοποιήσει, ἐνοικοῦν |
-| 23 | [By the Spirit, Not by Teeth](devotionals/06-june/06-23.md) | Romans 8:13 | πνεύματι, πράξεις, θανατοῦτε, ζήσεσθε |
-| 24 | [What the Kingdom Is Made Of](devotionals/06-june/06-24.md) | Romans 14:17 | βασιλεία, δικαιοσύνη, εἰρήνη, χαρὰ, πνεύματι |
-| 25 | [Go Back to Your Own Company](devotionals/06-june/06-25.md) | Acts 4:31 | δεηθέντων, ἐσαλεύθη, ἐπλήσθησαν, παρρησίας |
-| 26 | [Not a Spirit of Fear](devotionals/06-june/06-26.md) | 2 Timothy 1:7 | δειλίας, δυνάμεως, ἀγάπης, σωφρονισμοῦ |
-| 27 | [He Teaches You](devotionals/06-june/06-27.md) | 1 John 2:27 | χρῖσμα, μένει, διδάσκει, μένετε |
+| 22 | [The Spirit Who Raised Jesus](devotionals/06-june/06-22.md) | Romans 8:11 | ζῳοποιήσει, ἐνοικοῦν, θνητὰ |
+| 23 | [By the Spirit, Not by Teeth](devotionals/06-june/06-23.md) | Romans 8:13 | θανατοῦτε, πράξεις, ζῆτε |
+| 24 | [What the Kingdom Is Made Of](devotionals/06-june/06-24.md) | Romans 14:17 | βασιλεία, εἰρήνη, χαρὰ |
+| 25 | [Go Back to Your Own Company](devotionals/06-june/06-25.md) | Acts 4:31 | συνηγμένοι, ἐπλήσθησαν, παρρησίας |
+| 26 | [Not a Spirit of Fear](devotionals/06-june/06-26.md) | 2 Timothy 1:7 | δειλίας, ἀγάπης, σωφρονισμοῦ |
+| 27 | [He Teaches You](devotionals/06-june/06-27.md) | 1 John 2:27 | χρῖσμα, μένετε, ἐδίδαξεν |
 | 28 | [Led by the Spirit](devotionals/06-june/06-28.md) ★ | Romans 8:14 | πνεύματι, ἄγονται, υἱοί |
-| 29 | [Doing Good](devotionals/06-june/06-29.md) | Acts 10:38 | ἔχρισεν, πνεύματι, δυνάμει, εὐεργετῶν, ἰώμενος |
+| 29 | [Doing Good](devotionals/06-june/06-29.md) | Acts 10:38 | ἔχρισεν, εὐεργετῶν, καταδυναστευομένους |
 | 30 | [Grace, Love and Company](devotionals/06-june/06-30.md) | 2 Corinthians 13:14 | χάρις, ἀγάπη, κοινωνία |
 
 ### July
