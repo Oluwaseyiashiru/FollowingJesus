@@ -1,5 +1,5 @@
 // The Priest Archive. Everything is decrypted here in the browser, and only with the right code.
-const gate = document.querySelector("#gate"), room = document.querySelector("#room"), told = document.querySelector("#told");
+const gate = document.querySelector("#gate"), room = document.querySelector("#room"), said = document.querySelector("#said");
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 let pages, now;
 
@@ -21,7 +21,7 @@ document.querySelector("#open").addEventListener("submit", async (e) => {
   e.preventDefault();
   const button = e.target.querySelector("button"), code = document.querySelector("#code").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
   button.disabled = true;
-  told.textContent = "Opening…";
+  said.textContent = "Opening…";
   try {
     const r = await fetch("archive.json");
     if (!r.ok) throw new Error("load");
@@ -29,12 +29,14 @@ document.querySelector("#open").addEventListener("submit", async (e) => {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
     const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(box.salt), iterations: 600000 }, base, usage, false, ["decrypt"]);
     const open = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, key, bytes(box.data));
-    pages = JSON.parse(new TextDecoder().decode(open));
+    const all = await new Response(new Blob([open]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+    pages = all.pages;
+    D = all.opens; // study.js reads the verses and words from here
     gate.remove();
     room.hidden = false;
     show();
   } catch (err) {
-    told.textContent = err.name === "OperationError" ? "That code did not open it. Check it and try again." : "The archive could not be loaded. Check your connection and try again.";
+    said.textContent = err.name === "OperationError" ? "That code did not open it. Check it and try again." : "The archive could not be loaded. Check your connection and try again.";
     button.disabled = false;
   }
 });

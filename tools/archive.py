@@ -4,11 +4,12 @@ The studies live in a private repo. Clone it into a folder named private (git ig
 The code is never stored in the repo. Put it in the ARCHIVE_CODE environment variable, or in a file named
 .archive-code (git ignores it), then run tools/build.py. Without the code or the private folder, the locked page is left as it is.
 """
-import base64, csv, html, json, os, re
+import base64, csv, gzip, html, json, os, re
 from datetime import date
 from pathlib import Path
 
 import site_pages as site
+import teach
 
 ROUNDS = 600_000
 
@@ -42,10 +43,10 @@ def page_html(text, render):
 
 
 def contents(root, collections):
-    """Every page of the archive, made with the same parts as the rest of the site: {id: title, picture, html}. "home" lists them."""
+    """{pages: every page of the archive, made with the same parts as the rest of the site: {id: title, picture, html}, opens: what its verses and words open}. "home" lists the pages."""
     private = root / "private"
     groups = site.ARCHIVE["groups"]  # heading: [[file, title or null to use its own]]. A collection's name puts the files on its page
-    pages, home, prefix = {}, "", '<a href="#home">Priest Archive</a>'
+    refs, pages, home, prefix = [], {}, "", '<a href="#home">Priest Archive</a>'
     row = lambda i, title, about="": f'<li><a href="#{i}"><b>{site.inline(title)}</b>{about and f"<span>{about}</span>"}</a></li>'
 
     def add(i, title, body, scene, day=False, own=""):
@@ -55,7 +56,7 @@ def contents(root, collections):
             return next((f'href="#{k}"' for k in (stem, f"{own}-{stem}") if k in ids), f'href="{m[1]}{stem}.html{m[3] or ""}"')
         body = re.sub(r'href="\.\./archive\.html#', 'href="#', body)
         body = re.sub(r'href="\.\./((?:\w+/)?)([\w-]+)\.html(#[^"]*)?"', fix, body)
-        pages[i] = dict(title=title, scene=scene, day=day, html=body)
+        pages[i] = dict(title=title, scene=scene, day=day, html=body if day else teach.tappable(body, refs))
 
     long = lambda t: site.ideology(t, {}, [])  # with links to its parts at the top
 
@@ -65,7 +66,7 @@ def contents(root, collections):
             text = (private / f if (private / f).exists() else root / f).read_text(encoding="utf-8")
             title, _, about = (title or re.search(r"^# (.+)", text, re.M)[1]).partition(" · ")
             body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, long if group == "The four together" else site.render), count=1)
-            add(name(f), title, site.opened(body, back), scene)
+            add(name(f), title, site.opened(teach.closed(body) if group == "Balanced messages" else body, back), scene)
             rows += row(name(f), title, about)
         return rows
 
@@ -89,7 +90,7 @@ def contents(root, collections):
             links = "".join(row(k, notes[k][1]["title"], f"{label}, {notes[k][1]['hebrew']}")
                             for label, near in (("The Shabbat before", order[max(n - 1, 0):n]), ("The next Shabbat", order[n + 1:n + 2])) for k in near)
             back = f'{prefix}, <a href="#quarter-{m["quarter"]}">{m["theme"]}</a>'
-            add(i, m["title"], site.opened(page_html(text, site.render) + f"<section><h2>Other Shabbats</h2><ol>{links}</ol></section>", back), date.fromisoformat(m["date"]).month)
+            add(i, m["title"], site.opened(teach.layered(page_html(text, site.render)) + f"<section><h2>Other Shabbats</h2><ol>{links}</ol></section>", back), date.fromisoformat(m["date"]).month)
         # each quarter stands under its theme, with From Shabbat To Shabbat as the line below it
         rows = ""
         for q, held in quarters.items():
@@ -118,7 +119,7 @@ def contents(root, collections):
         metas, topics = [m for m, _ in days.values()], {}
         for i, (p, (m, b)) in enumerate(days.items()):
             foot = site.beside(metas[i - 1], metas[(i + 1) % len(metas)], "Other pages", f"#{out}-{{}}")
-            add(f"{out}-{p.stem}", m["title"], site.day(m, b, f"{back}, {site.topic(p)}") + foot, scene, True)
+            add(f"{out}-{p.stem}", m["title"], teach.day(m, b, site.day(m, b, f"{back}, {site.topic(p)}"), refs) + foot, scene, True)
             topics.setdefault(site.topic(p), []).append(row(f"{out}-{p.stem}", m["title"], m["scripture"]))
         videos = list(csv.DictReader((private / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
         told = site.ideology((private / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
@@ -134,7 +135,10 @@ def contents(root, collections):
     clash = ids & {i for p in pages.values() for i in re.findall(r' id="([^"]+)"', p["html"])}
     if clash:
         raise SystemExit(f"These sections have the same name as an archive page: {clash}")
-    return json.dumps(pages, ensure_ascii=False)
+    opens = teach.opens(refs, "".join(p["html"] for p in pages.values()))
+    for r in opens["R"]:
+        r["q"] += ", KJV"  # some notes quote another translation
+    return json.dumps(dict(pages=pages, opens=opens), ensure_ascii=False)
 
 
 def key(c, salt):
@@ -145,13 +149,14 @@ def key(c, salt):
 def unlock(c, box):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     raw = {k: base64.b64decode(box[k]) for k in ("salt", "iv", "data")}
-    return AESGCM(key(c, raw["salt"])).decrypt(raw["iv"], raw["data"], None).decode()
+    return AESGCM(key(c, raw["salt"])).decrypt(raw["iv"], raw["data"], None)
 
 
 def lock(c, text):
+    """Locked bytes do not shrink, so the text is made small first."""
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     salt, iv = os.urandom(16), os.urandom(12)
-    data = AESGCM(key(c, salt)).encrypt(iv, text.encode(), None)
+    data = AESGCM(key(c, salt)).encrypt(iv, gzip.compress(text.encode(), mtime=0), None)
     return {k: base64.b64encode(v).decode() for k, v in (("salt", salt), ("iv", iv), ("data", data))}
 
 
@@ -162,8 +167,9 @@ def write(root, collections):
 <form id="open"><label for="code">Your code</label>
 <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
 <p><button type="submit" class="go">Open the archive</button></p>
-<p id="told" role="status"></p></form>""", '<a href="studies.html">Studies</a>')
-    page = site.shell("Priest Archive", f'<div id="gate">{gate}</div>\n<div id="room" tabindex="-1" hidden></div>', "studies.html", scene=9, script='<script src="archive.js" defer></script>')
+<p id="said" role="status"></p></form>""", '<a href="studies.html">Studies</a>')
+    page = site.shell("Priest Archive", f'<div id="gate">{gate}</div>\n<div id="room" tabindex="-1" hidden></div>', "studies.html", scene=9, attrs=' class="full study"', foot=site.SHEET,
+                      script='<script src="study.js" defer></script><script src="archive.js" type="module"></script>')  # a module, so that its names do not meet those of study.js
     (docs / "archive.html").write_text(page.replace("aria-current=page", "aria-current=true"), encoding="utf-8")
     if not collections:
         return "The private folder is not here, so the locked archive was left as it was."
@@ -174,7 +180,7 @@ def write(root, collections):
     if store.exists():
         from cryptography.exceptions import InvalidTag
         try:
-            if unlock(c, json.loads(store.read_text())) == text:
+            if unlock(c, json.loads(store.read_text())) == gzip.compress(text.encode(), mtime=0):
                 return "The archive has not changed."
         except InvalidTag:
             print("Note: this is a new code. The old one will stop working.")

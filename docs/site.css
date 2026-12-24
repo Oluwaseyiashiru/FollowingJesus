@@ -64,7 +64,7 @@ body:not(.day)>.scene{height:38rem}
 #ov{touch-action:pan-y;cursor:grab}#ov:active{cursor:grabbing}
 #hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(76deg,rgba(6,11,20,.72),rgba(6,11,20,.42) 36%,transparent 62%),linear-gradient(0deg,rgba(6,11,20,.62),transparent 24%)}
 .say{position:absolute;z-index:2;left:var(--edge);bottom:clamp(6.5rem,17svh,10rem);width:min(41rem,86vw);pointer-events:none;text-shadow:0 1px 22px rgba(6,11,20,.55)}
-.say a{pointer-events:auto;text-shadow:none}
+.say :is(a,button){pointer-events:auto;text-shadow:none}
 #say p{margin:0}#say .w{max-width:none;padding:0;margin-bottom:1rem;font:400 1.05rem/1.5 var(--plain)}#say .w:empty{display:none}
 #say h1{font-size:clamp(2.9rem,min(6.2vw,11svh),6rem);line-height:.98;margin:0 0 1.4rem}
 #say .v{font:400 clamp(1.3rem,1.75vw,1.6rem)/1.4 var(--display);max-width:25em}#say .r{margin:.6rem 0 1.8rem;font:400 1rem/1.5 var(--plain)}
@@ -265,6 +265,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 @media(max-width:34em){.lettered{grid-template-columns:1fr}.lettered h2{padding-bottom:.8rem}}
 /* A three-column table stacks on a phone, so nothing is cut off at the side */
 @media(max-width:34em){.told table{min-width:0}table:has(th:nth-child(3)) tr:has(th){display:none}table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;border:0;padding:0}table:has(th:nth-child(3)) tr{padding:.8rem 0;border-bottom:1px solid var(--line)}table:has(th:nth-child(3)) td:first-child{color:var(--lamp)}}
-.day .told>details+p{border-top:1px solid var(--line);padding-top:1.3rem}
+.full .told>details+p{border-top:1px solid var(--line);padding-top:1.3rem}
 /* The verses of a study, each opening to its Greek or Hebrew */
 .own details{border-top:1px solid var(--line)}.own summary{width:auto;padding:.7rem 0;min-height:46px;color:var(--ink)}.own details p{font-size:inherit;margin:0 0 .7rem}.own details p:first-of-type{color:var(--lamp);font-size:1.25rem;line-height:1.7}.own details[open]{padding-bottom:.8rem}

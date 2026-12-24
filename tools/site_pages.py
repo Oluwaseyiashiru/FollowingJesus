@@ -19,7 +19,7 @@ PAGES = {"a-people-for-his-glory.md": "people.html"}
 ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace"}  # these open only inside the Priest Archive
 STUDIES = '<a href="../studies.html">Studies</a>'
 SCRIPT = '<script src="../study.js" defer></script>'  # verses and words open in this sheet
-SHEET = '<dialog id="sheet" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>'
+SHEET = '<dialog id="sheet" class="full" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>'
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
 PRIVATE = Path(__file__).resolve().parent.parent / "private/archive.json"  # says what is in the archive. Each collection is a folder with an ideology.md and topic/NN-name.md
@@ -184,7 +184,8 @@ def day_page(meta, body, prev, nxt):
     """(the page, what its verses and words open)"""
     mm, dd = meta["date"].split("-")
     label = f"{int(dd)} {month_name[int(mm)]}"
-    told, data = teach.day(meta, body, day(meta, body, label))
+    told = teach.day(meta, body, day(meta, body, label), refs := [meta["scripture"]])
+    data = teach.opens(refs, told)
     return shell(f'{meta["title"]} ({label})', told, "year.html", up="../",
                  attrs=f' class="day full study" data-day="{meta["date"]}" data-study="{meta["date"]}"',
                  foot=beside(prev, nxt) + SHEET, scene=int(mm), script=SCRIPT), data
@@ -204,6 +205,11 @@ def tapped(name, m, told, kind="full study"):
     """A study whose verses and words open in a sheet. study.js fills it from s/<name>.json."""
     return shell(m["title"], opened(told, f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8,
                  attrs=f' class="{kind}" data-study="{name}"', script=SCRIPT, foot=SHEET)
+
+
+def verses(name, refs, told):
+    """What the verses and words of a page at the top of the site open."""
+    (PRIVATE.parent.parent / f"docs/{name}.json").write_text(json.dumps(teach.opens(refs, told), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def write(root, days, studies, full, collections):
@@ -263,14 +269,20 @@ def write(root, days, studies, full, collections):
     print(archive.write(root, collections))
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
-    (docs / "people.html").write_text(shell("A people for His glory", opened(vision), "people.html", scene=12), encoding="utf-8")
+    told = teach.tappable(opened(vision), refs := [])
+    verses("people", refs, told)
+    (docs / "people.html").write_text(shell("A people for His glory", told, "people.html", scene=12, attrs=' class="full study" data-study="people"', script=SCRIPT.replace("../", ""), foot=SHEET), encoding="utf-8")
 
     # today.html works out the date in the browser and opens that day's page
     (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=' data-go', scene=1), encoding="utf-8")
 
+    refs = ["Matthew 4:19"]  # the opening verse, then the hours in their order: road.js counts on it
+    refs += [r for r in re.findall(r'data-r="([^"]+)"', journey.day_list(html.escape))]
+    road = teach.tappable(journey.year_road(metas), refs)
+    verses("journey", refs, road)
     (docs / "index.html").write_text(shell("Following Jesus", f"""<section id="hero">
 <canvas id="gl" role="img" aria-label="A flight over the real hills and lakes of Scripture. A company of small lights follows one Light along the road, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day."></canvas><canvas id="ov" aria-hidden="true"></canvas>
-<div class="say"><div id="say"><p class="w"></p><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p></div>
+<div class="say"><div id="say"><p class="w"></p><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r full"><button type="button" class="ref" data-r="0">Matthew 4:19</button></p></div>
 <p><a class="go" id="go" href="today.html">Read today’s page</a></p></div>
 <div class="bar"><div class="ctl"><button type="button" id="play" aria-pressed="false">Walk on</button><button type="button" id="prev" aria-label="Back to the last place">Back</button><button type="button" id="next" aria-label="Next place">Next</button></div>
 <input id="hour" type="range" min="0" max="1439" value="0" aria-label="Hour of the day"><span id="clock"></span></div>
@@ -282,11 +294,11 @@ def write(root, days, studies, full, collections):
 <details class="wide"><summary>How we chose the hours</summary>
 <p>Most of these hours come from the verse itself. John 3 only says "by night" and Luke 6 "all night", so we chose a place for them. Mark 15:33-37 gives the hours of the cross, and the sky goes dark there because Mark says it did. Some think John counts his hours from midnight, which would move the well and "Come and see". The land is drawn from measured heights, made about twice as tall so that you can see the hills. The landmarks, such as the cross and the garden, are signs and not copies of the real places. They are drawn far larger than life.</p></details>
 </section>
-<section class="year-road">
+<section class="year-road full">
 <div class="wide"><h2>One year, one road</h2>
 <p>366 days run from the shore where He said "Follow me" to the City He lights. Each month passes a place in Scripture. Every light is a day. Choose one to stop there.</p>
 <p id="count" role="status"></p></div>
-{journey.year_road(metas)}
+{road}
 <p class="wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
 </section>
 <section class="wide app" id="app">
@@ -295,14 +307,14 @@ def write(root, days, studies, full, collections):
 <p>Install Following Jesus as an app. All 366 days and every study then open without internet.</p>
 <p><button type="button" class="go" id="install" hidden>Install the app</button></p>
 <p>On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu, then tap Add to Home screen or Install app.</p>
-</section>""", "index.html", script='<script src="road.js" type="module"></script>'), encoding="utf-8")
+</section>""", "index.html", attrs=' data-study="journey"', foot=SHEET, script='<script src="study.js" defer></script><script src="road.js" type="module"></script>'), encoding="utf-8")
     (docs / "offline.html").write_text(shell("No internet", opened("""<h1>No internet</h1>
 <p>This page is not saved on your device yet. Open it once with internet and it will be here next time.</p>
 <p><a href="/FollowingJesus/docs/today.html">Open today’s page</a></p>"""), up="/FollowingJesus/docs/", scene=8), encoding="utf-8")  # shown at any address
     (docs / ".nojekyll").touch()
 
     # what the app saves at once. The archive is saved when it is first opened
-    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
+    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "people.json", "journey.json", "icon*", "d/*", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
                    for f in docs.glob(g) if f.name not in ("sw.js", "files.js"))
     mark = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
     names = ["./"] + [f.relative_to(docs).as_posix() for f in files]

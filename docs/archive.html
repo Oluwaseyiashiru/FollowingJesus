@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script><script src="archive.js" defer></script>
+<script src="site.js" defer></script><script src="study.js" defer></script><script src="archive.js" type="module"></script>
 </head>
-<body>
+<body class="full study">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top"><a class="name" href="index.html"><img src="icon-192.png" alt="" width="192" height="192">Following Jesus</a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button><a href="today.html">Today</a><a href="index.html">Journey</a><a href="year.html">Find a day</a><a href="studies.html" aria-current=true>Studies</a><a href="people.html">Why country</a></nav></header>
 <div class="scene"><img src="places/09.webp" alt="" width="1600" height="1000"></div>
@@ -27,9 +27,9 @@
 <form id="open"><label for="code">Your code</label>
 <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
 <p><button type="submit" class="go">Open the archive</button></p>
-<p id="told" role="status"></p></form></div></div>
+<p id="said" role="status"></p></form></div></div>
 <div id="room" tabindex="-1" hidden></div>
 </main>
-
+<dialog id="sheet" class="full" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>
 </body>
 </html>

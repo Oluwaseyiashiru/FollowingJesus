@@ -166,24 +166,53 @@ def opens(refs, out, card=None):
     return {"R": [{"q": r, "k": [c for c, _ in cells(r)], "w": []} for r in refs], "V": V, "N": {}, "W": dict(sorted(W.items())), "C": {"0": card} if card else {}}
 
 
-SECOND = {("Mark 10:45", "for"), ("Colossians 3:23", "do"), ("James 2:13", "mercy")}  # here the word is the verse's second one, and the first is another word in Greek
+SECOND = {("Mark 10:45", "for"), ("Colossians 3:23", "do"), ("James 2:13", "mercy"), ("Luke 5:38", "new"), ("Romans 2:4", "goodness"), ("John 3:14", "lifted")}  # here the word is the verse's second one, and the first is another word in Greek
+
+
+def rooted(ref, ws):
+    """The same, for a word given with its dictionary form: that form is matched first."""
+    here = dict.fromkeys(n for _, v in cells(ref) for _, n, _ in v)
+    return next((n for n in here for w in ws if meaning(n) and bare(meaning(n)["l"]) == bare(w)), None) or root(ref, ws[0])
 
 
 def paired(meta, body):
     """[(Strong's number, its usual English, whether the page itself matches the two)] for the key words of a day"""
+    if "Usually translated as:" not in body:  # a page of the archive: one word, and its English in the header when the verse as quoted has it
+        return [(root(meta["scripture"], meta["word"]), meta["english"], True)] if "english" in meta else []
     if "full_study" not in meta:
         return [(root(meta["scripture"], w), line, False) for w, line in zip(meta["word"].split(", "), re.findall(r"Usually translated as:\*\* (.+)", body))]
-    out, here = [], list(dict.fromkeys(n for _, v in cells(meta["scripture"]) for _, n, _ in v))
+    out = []
     for head, line in re.findall(r"^- \*\*.+?\*\*(.*)\n  - \*\*Usually translated as:\*\* (.+)", body, re.M):  # each line names its root, so it is matched by that
-        ws = SCRIPT.findall(head)
-        n = next((n for n in here for w in ws if meaning(n) and bare(meaning(n)["l"]) == bare(w)), None) or root(meta["scripture"], ws[0])
-        out.append((n, line, "(" not in line))  # "(KJV)" marks a word the Greek copies differ on
+        out.append((rooted(meta["scripture"], SCRIPT.findall(head)), line, "(" not in line))  # "(KJV)" marks a word the Greek copies differ on
     return out
 
 
-def day(meta, body, told):
+def tappable(told, refs):
+    """Any part of a page with its verses as buttons. A button cannot stand inside a link or a summary, and headings and code stay plain."""
+    kept = r"<(summary|a|h[1-6]|pre|code|button)\b.*?</\1>"
+    held = [m[0] for m in re.finditer(kept, told, re.S)]
+    return re.sub("\0", lambda _: held.pop(0), marker(refs)(re.sub(kept, "\0", told, flags=re.S)))
+
+
+def layered(told):
+    """A service note teaches a verse in five layers. The English stands with its key words in colour, the original waits closed, and the change stays open."""
+    def verse(m):
+        ref, english, deep = m.groups()
+        for i, (head, gloss) in enumerate(re.findall(r"<li><strong>[^<]*</strong> \((.*?)\), “(.*?)”", deep), 1):
+            n = rooted(ref, SCRIPT.findall(re.sub(r"<[^>]*>", "", head)))
+            english = re.sub(rf"<strong>({re.escape(gloss)}[,.;:]?)</strong>", lambda w: f'<b class="k k{i}"><button class="wd" data-w="{n}">{w[1]}</button></b>', english, count=1, flags=re.I)
+        deep = re.sub(r"<p><strong>\d\. (.*?)</strong></p>", r"<h3>\1</h3>", deep)
+        return f"<h3>{ref}</h3>\n{english}<details><summary>The verse in {'Hebrew' if parse(ref)[0] in OT else 'Greek'}, and what its words mean</summary>{deep}</details>\n<p><strong>What changes when you see it</strong></p>"
+    return re.sub(r"<h3>([^<]*)</h3>\s*<p><strong>1\. In English</strong></p>\s*(.*?)(<p><strong>2\. .*?)<p><strong>5\. What changes when you see it</strong></p>", verse, told, flags=re.S)
+
+
+def closed(told):
+    """The same for a finished message, which numbers its layers under headings."""
+    return re.sub(r"(<h3>2\. Original Text</h3>.*?)(?=<h3>5\. )", r"<details><summary>The verse in the original, and what its words mean</summary>\1</details>\n", told, flags=re.S)
+
+
+def day(meta, body, told, refs):
     """A devotional in the same form: its verses and words open in the sheet, and the original text and the further scriptures wait closed. told is the page as it was."""
-    refs = [meta["scripture"]]
     title, top, rest = re.match(r"(.*?<blockquote[^>]*>)(.*?)(</blockquote>.*)", told, re.S).groups()
     for i, (n, line, sure) in enumerate(paired(meta, body), 1):
         for e in re.findall(r"[A-Za-z' ]+", re.sub(r"\(.*?\)", "", line) + ("," + line.removeprefix("is ") if sure else "")):  # "is Christ risen" parts the two words; the first of its usual meanings that this verse has
@@ -198,18 +227,17 @@ def day(meta, body, told):
     five = re.compile(r'<h3>1\. .*?(<h3>2\. .*?)<h3>5\. (.*?)</h3>\s*(.*?)(<div class="part"><h2>The word</h2>.*?</div>)', re.S)
     if "full_study" in meta:  # five layers: the fifth is the point, so it leads, and the first is already the opening verse
         rest, hit = five.subn(lambda m: f'<div class="part"><h2>{m[2]}</h2>\n{m[3]}</div>\n{m[4]}\n<details><summary>The verse in {lang}, and what its words mean</summary>{re.sub(r"<h3>[0-9][.] ", "<h3>", m[1])}</details>', rest)
+    elif "What changes when you see it" not in body:
+        rest, hit = re.subn(r'<div class="part"><h2>The word</h2>(.*?)</div>', rf'<details><summary>The word in {lang}, and what it means</summary>\1</details>', rest, flags=re.S)
     else:
         rest, hit = re.subn(r'<div class="part"><h2>The word</h2>(.*?)(<p><strong>What changes when you see it\.</strong>.*?</p>)\s*</div>',
                             rf'<details><summary>The verse in {lang}, and what its words mean</summary>\1</details>\n\2', rest, flags=re.S)
     more = re.search(r'<div class="part"><h2>Across the Scriptures</h2>(.*?)</div>', rest, re.S)
-    if not hit or not more:
+    if not hit or not more and "## Across the Scriptures" in body:
         raise ValueError(f"{meta['date']}: a part of the day is missing")
-    rest = rest.replace(more[0], f"<details><summary>Across the Scriptures: {', '.join(re.findall(r'<p><strong>([^<]+?)[.]?</strong>', more[1]))}</summary>{more[1]}</details>")
-    held = re.findall(r"<summary>.*?</summary>|<a .*?</a>", rest, re.S)  # a button cannot stand inside these
-    rest = re.sub(r"<summary>.*?</summary>|<a .*?</a>", "\0", rest, flags=re.S)
-    rest = re.sub("\0", lambda _: held.pop(0), marker(refs)(rest))
-    out = title + top + rest
-    return out, opens(refs, out)
+    if more:
+        rest = rest.replace(more[0], f"<details><summary>Across the Scriptures: {', '.join(re.findall(r'<p><strong>([^<]+?)[.]?</strong>', more[1]))}</summary>{more[1]}</details>")
+    return title + top + tappable(rest, refs)
 
 
 def page(meta, body, render):
@@ -263,4 +291,6 @@ if __name__ == "__main__":
     assert fits("heareth", "H8085") and not fits("in Christ", "G2537") and not fits("own", "G5413") and not fits("great", "G1096")
     assert [w[0] for _, v in cells("Matthew 20:26") for w in v][6:8] == ["ὃς", "ἂν"] and "ἐνοικοῦν" in [w[0] for _, v in cells("Romans 8:11") for w in v]  # words where the editions differ
     assert "G3765" in [w[1] for _, v in cells("Galatians 4:7") for w in v]
+    seen = []
+    assert tappable('<h2>John 3:16</h2><p>John 3:16, <a href="#">John 3:3</a></p>', seen).count("<button") == 1 and seen == ["John 3:16"]
     print("teach.py is sound")

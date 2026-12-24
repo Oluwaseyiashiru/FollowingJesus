@@ -125,7 +125,7 @@ function say() {
   void b.offsetWidth;
   $("#say h1").textContent = p.title;
   $("#say .v").textContent = p.v;
-  $("#say .r").textContent = p.r + (p.known ? "" : ". The exact site is not known.");
+  $("#say .r").innerHTML = `<button type="button" class="ref" data-r="${k + 1}">${p.r}</button>${p.known ? "" : ". The exact site is not known."}`;
   $("#say .w").textContent = p.when;
   b.classList.add("in");
 }
