@@ -7,8 +7,9 @@ from calendar import month_name
 from pathlib import Path, PurePosixPath
 
 import archive
-import original
 import journey
+import original
+import teach
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
@@ -185,14 +186,19 @@ def day_page(meta, body, prev, nxt):
 
 
 def full_study(name, m, body):
-    """A long study with every verse beside its Greek or Hebrew. study.js opens the verses and words."""
+    """A long study with every verse beside its Greek or Hebrew."""
     parts = "".join(f'<li><a href="#{at}">{head}</a></li>' for at, head in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
-    return shell(m["title"], opened(f"""<h1>{m["title"]}</h1>
+    return tapped(name, m, f"""<h1>{m["title"]}</h1>
 <p>{m["about"]}</p>
 <p class="how">Choose a verse to read it here. Choose an underlined word to see the Hebrew, Greek or Aramaic behind it. <button type="button" id="all" aria-pressed="false">Open every layer</button></p>
 <ul class="months parts">{parts}</ul>
-{body}""", f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8,
-                 attrs=f' class="full" data-study="{name}"', script='<script src="../study.js" defer></script>',
+{body}""", "full")
+
+
+def tapped(name, m, told, kind="full study"):
+    """A study whose verses and words open in a sheet. study.js fills it from s/<name>.json."""
+    return shell(m["title"], opened(told, f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8,
+                 attrs=f' class="{kind}" data-study="{name}"', script='<script src="../study.js" defer></script>',
                  foot='<dialog id="sheet" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>')
 
 
@@ -225,17 +231,22 @@ def write(root, days, studies, full, collections):
 
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
+        if teach.MAIN in b:
+            told, data = teach.page(m, b, render)
+            (docs / "s" / f"{p.stem}.html").write_text(tapped(p.stem, m, told), encoding="utf-8")
+            (docs / "s" / f"{p.stem}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            continue
         (docs / "s" / f"{p.stem}.html").write_text(shell(m["title"], opened(re.sub(r"<h1>.*?</h1>", lambda _: f'<h1>{inline(m["title"])}</h1>', render(b) + inline_scripts(original.section(m, b)), count=1), f'{STUDIES}, {m["scripture"]}'), "studies.html", up="../", scene=8), encoding="utf-8")
     groups = {k: "" for k in GROUPS}
     for p, (m, _) in studies.items():
         about = f'{m["about"]}. ' if "about" in m else ""
         groups[m.get("group", "PO")] += f'<li><a href="s/{p.stem}.html"><b>{inline(m["title"])}</b><span>{about}{m["scripture"]}</span></a></li>'
     for p, (m, b) in full.items():
-        (docs / "s" / f"{p.stem}.html").write_text(full_study(p.stem, m, b), encoding="utf-8")
+        (docs / "s" / f"{p.stem}.html").write_text(tapped(p.stem, m, b) if "taught" in m else full_study(p.stem, m, b), encoding="utf-8")
         groups["PO"] += f'<li><a href="s/{p.stem}.html"><b>{m["title"]}</b><span>{m["about"]}. {m["scripture"]}</span></a></li>'
     held = {k: v for k, v in groups.items() if v}
     (docs / "studies.html").write_text(shell("Studies", opened(f"""<h1>Studies</h1>
-<p>Each one takes the passage through five layers, from the English to the Greek or Hebrew and back to daily life.</p>
+<p>Each one teaches a single topic, from what it means to how to live it. Tap a verse or an underlined word to see the Hebrew or Greek.</p>
 <ul class="letters">{"".join(f'<li><a href="#{k}">{k}</a></li>' for k in held)}</ul>
 {"".join(f'<section class="lettered" id="{k}"><h2>{k}</h2><ol>{v}</ol></section>' for k, v in held.items())}
 <p class="quiet"><a class="go" href="archive.html">Priest Archive</a></p>"""), "studies.html", scene=7), encoding="utf-8")

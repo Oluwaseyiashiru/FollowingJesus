@@ -222,6 +222,17 @@ body:not(.day)>.scene img{object-position:38% 60%} /* the Light stands beside th
 .xl{font-size:1.15rem}.def{font-size:1.1rem}
 .il{list-style:none;padding:0}.il li{display:grid;grid-template-columns:1fr auto;gap:0 1rem;padding:.6rem 0;margin:0;border-top:1px solid var(--line)}
 .il .o{font-size:1.5rem;line-height:1.4}.il .o.he{font-family:'Frank Ruhl Libre',serif;text-align:left}.il .o.gr{font-family:'Gentium Book Plus',serif}.il .n{grid-area:1/2/4/3;align-self:center}.il .t{color:var(--soft)}
+/* A study that teaches: the answer in one line, the verse, steps, and an appendix that opens */
+.study b:not(.k){font-weight:700}.study i{font-style:italic}.study .big{font:400 1.45rem/1.45 var(--display);color:var(--lamp);margin-bottom:1.4rem}
+.study .vb{color:var(--ink);font-size:1.15em;line-height:1.75;padding-left:1.2rem;border-left:1px solid var(--lamp);margin:1.6rem 0}.vb cite{display:block;margin-top:.5rem}
+.study .wd,.vt .wd{text-decoration-style:solid}
+.study .ap{font:400 .95rem/1 var(--plain);color:var(--soft);white-space:nowrap;text-underline-offset:.25em}
+.do{padding-left:1.4rem}.do li{margin:0 0 1.2rem;padding-left:.4rem}.do span{display:block;margin-top:.3rem;color:var(--soft)}
+.study .told>details{border-top:1px solid var(--line);scroll-margin-top:1rem}.study .told>details:last-child{border-bottom:1px solid var(--line)}
+.study .told>details>summary{width:auto;padding:.8rem 0;min-height:48px;color:var(--ink)}.study .told>details[open]{padding-bottom:1.2rem}
+.wy{list-style:none;padding:0!important}.wy li{padding:.55rem 0;margin:0;border-top:1px solid var(--line)}.wy span{display:block;color:var(--soft);font:400 1rem/1.5 var(--plain)}
+.bk{font:400 1rem/1.4 var(--plain);min-height:46px;padding:.6rem 1.1rem;margin-top:.6rem;border:1px solid var(--line)}
+#told .card{margin:1.2rem 0 0;padding:0;border-bottom:1px solid var(--line)}#told .c-x{margin-bottom:.8rem}
 @media(min-width:52.01rem){#sheet{margin:auto}}
 @media(max-width:66rem){.card{margin-inline:0}}
 @media(max-width:52rem){.c-row{grid-template-columns:1fr}.c-bear{margin-left:0}#told{padding-inline:1.25rem}

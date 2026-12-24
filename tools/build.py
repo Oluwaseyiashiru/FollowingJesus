@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / ".claude/skills/following-jesus/scripts"))
 from scripture import bare, kjv, parse, words  # noqa: E402
 import original  # noqa: E402
 import site_pages  # noqa: E402
+import teach  # noqa: E402
 
 NEED = "date title scripture word topics situations quote_source sure".split()
 SURE = {"Settled", "Likely", "Disputed"}
@@ -64,6 +65,8 @@ def problems(path, meta, body, study=False):
         out += [f"{w} is not in {meta['scripture']}" for w in meta["word"].split(", ") if bare(w) not in found]
         if study:
             out += original.problems(meta, body)
+            if teach.MAIN in body:
+                out += teach.problems(meta, body)
     except (ValueError, KeyError, TypeError, StopIteration) as e:
         out.append(f"scripture check failed: {e}")
     return out

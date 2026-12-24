@@ -1753,6 +1753,6 @@
 - [What Fills the Heart](studies/what-fills-the-heart.md) (Luke 6:45)
 - [Your Words Bear Fruit](studies/your-words-bear-fruit.md) (Proverbs 18:21)
 - [Follow Me](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/follow-me.html), what following Jesus means (Matthew 4:19)
-- [Meditate](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/meditate.html), what Scripture means, and how a Believer does it (Joshua 1:8)
+- [Meditate](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/meditate.html), what it means, and how to do it (Joshua 1:8)
 - [Mercy](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/mercy.html), what His mercy is, and how it meets us each morning (Lamentations 3:22-23)
 - [Talking to God in His language](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/tongues.html), what speaking in tongues is (Acts 2:4)
