@@ -296,36 +296,36 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [Lean Your Weight](devotionals/09-september/09-01.md) | Proverbs 3:5 | בְּטַח, בְּכָל, לִבֶּךָ, בִּינָתְךָ, תִּשָּׁעֵן |
-| 2 | [Behind the Shepherd](devotionals/09-september/09-02.md) | Psalms 23:3 | נַפְשִׁי, יְשׁוֹבֵב, יַנְחֵנִי, בְמַעְגְּלֵי, שְׁמוֹ |
-| 3 | [His Eye on You](devotionals/09-september/09-03.md) | Psalms 32:8 | אַשְׂכִּילְךָ, וְאוֹרְךָ, בְּדֶרֶךְ, אִיעֲצָה, עֵינִי |
-| 4 | [Take the Dream to God First](devotionals/09-september/09-04.md) | Proverbs 16:9 | לֵב, יְחַשֵּׁב, דַּרְכּוֹ, יָכִין, צַעֲדוֹ |
-| 5 | [Without Scolding](devotionals/09-september/09-05.md) | James 1:5 | λείπεται, σοφίας, αἰτείτω, ἁπλῶς, ὀνειδίζοντος |
-| 6 | [As They Went](devotionals/09-september/09-06.md) | Luke 17:14 | Πορευθέντες, ἐπιδείξατε, ὑπάγειν, ἐκαθαρίσθησαν |
+| 1 | [Lean Your Weight](devotionals/09-september/09-01.md) | Proverbs 3:5 | בְּטַח, תִּשָּׁעֵן, בִּינָתְךָ |
+| 2 | [Behind the Shepherd](devotionals/09-september/09-02.md) | Psalms 23:3 | יְשׁוֹבֵב, יַנְחֵנִי, בְמַעְגְּלֵי |
+| 3 | [His Eye on You](devotionals/09-september/09-03.md) | Psalms 32:8 | אַשְׂכִּילְךָ, וְאוֹרְךָ, אִיעֲצָה |
+| 4 | [Take the Dream to God First](devotionals/09-september/09-04.md) | Proverbs 16:9 | יְחַשֵּׁב, יָכִין, צַעֲדוֹ |
+| 5 | [Without Scolding](devotionals/09-september/09-05.md) | James 1:5 | λείπεται, ἁπλῶς, ὀνειδίζοντος |
+| 6 | [As They Went](devotionals/09-september/09-06.md) | Luke 17:14 | Πορευθέντες, ὑπάγειν, ἐκαθαρίσθησαν |
 | 7 | [Thoughts of Peace](devotionals/09-september/09-07.md) ★ | Jeremiah 29:11 | יָדַעְתִּי, הַמַּחֲשָׁבֹת, שָׁלוֹם, לְרָעָה, אַחֲרִית, וְתִקְוָה |
-| 8 | [Not Knowing Where](devotionals/09-september/09-08.md) | Hebrews 11:8 | Πίστει, καλούμενος, ὑπήκουσεν, ἐξῆλθεν, ἐπιστάμενος |
-| 9 | [Steps, Not Miles](devotionals/09-september/09-09.md) | Psalms 37:23 | מִצְעֲדֵי, כּוֹנָנוּ, וְדַרְכּוֹ, יֶחְפָּץ |
-| 10 | [What the Lord Wants](devotionals/09-september/09-10.md) | Ephesians 5:17 | μὴ, ἄφρονες, συνίετε, θέλημα |
-| 11 | [Let Peace Be the Umpire](devotionals/09-september/09-11.md) | Colossians 3:15 | εἰρήνη, βραβευέτω, καρδίαις, ἐκλήθητε, σώματι, εὐχάριστοι |
-| 12 | [Love Comes First](devotionals/09-september/09-12.md) | John 14:15 | ἀγαπᾶτέ, ἐντολὰς, ἐμὰς, τηρήσετε |
-| 13 | [Not Heavy](devotionals/09-september/09-13.md) | 1 John 5:3 | ἀγάπη, ἐντολὰς, τηρῶμεν, βαρεῖαι |
+| 8 | [Not Knowing Where](devotionals/09-september/09-08.md) | Hebrews 11:8 | καλούμενος, ὑπήκουσεν, ἐπιστάμενος |
+| 9 | [Steps, Not Miles](devotionals/09-september/09-09.md) | Psalms 37:23 | מִצְעֲדֵי, כּוֹנָנוּ, יֶחְפָּץ |
+| 10 | [What the Lord Wants](devotionals/09-september/09-10.md) | Ephesians 5:17 | ἄφρονες, συνίετε, θέλημα |
+| 11 | [Let Peace Be the Umpire](devotionals/09-september/09-11.md) | Colossians 3:15 | βραβευέτω, εἰρήνη, εὐχάριστοι |
+| 12 | [Love Comes First](devotionals/09-september/09-12.md) | John 14:15 | ἀγαπᾶτέ, τηρήσετε, ἐντολὰς |
+| 13 | [Not Heavy](devotionals/09-september/09-13.md) | 1 John 5:3 | βαρεῖαι, ἀγάπη, τηρῶμεν |
 | 14 | [What Faith Is](devotionals/09-september/09-14.md) ★ | Hebrews 11:1 | πίστις, ἐλπιζομένων, ὑπόστασις, ἔλεγχος, βλεπομένων |
-| 15 | [He Is, and He Rewards](devotionals/09-september/09-15.md) | Hebrews 11:6 | πίστεως, ἀδύνατον, εὐαρεστῆσαι, ἔστιν, ἐκζητοῦσιν, μισθαποδότης |
-| 16 | [Better Than Sacrifice](devotionals/09-september/09-16.md) | 1 Samuel 15:22 | הַחֵפֶץ, בְּעֹלוֹת, בְּקוֹל, שְׁמֹעַ, טוֹב |
-| 17 | [A Closed Door](devotionals/09-september/09-17.md) | Acts 16:7 | ἐπείραζον, Βιθυνίαν, εἴασεν, πνεῦμα, Ἰησοῦ |
-| 18 | [Cloud and Fire](devotionals/09-september/09-18.md) | Exodus 13:21 | הֹלֵךְ, בְּעַמּוּד, עָנָן, לַנְחֹתָם, אֵשׁ, לְהָאִיר |
-| 19 | [Ask Around](devotionals/09-september/09-19.md) | Proverbs 11:14 | בְּאֵין, תַּחְבֻּלוֹת, וּתְשׁוּעָה, בְּרֹב, יוֹעֵץ |
-| 20 | [What Does He Want?](devotionals/09-september/09-20.md) | Micah 6:8 | הִגִּיד, דּוֹרֵשׁ, מִשְׁפָּט, חֶסֶד, וְהַצְנֵעַ, לֶכֶת |
+| 15 | [He Is, and He Rewards](devotionals/09-september/09-15.md) | Hebrews 11:6 | προσερχόμενον, μισθαποδότης, ἐκζητοῦσιν |
+| 16 | [Better Than Sacrifice](devotionals/09-september/09-16.md) | 1 Samuel 15:22 | שְׁמֹעַ, לְהַקְשִׁיב, הַחֵפֶץ |
+| 17 | [A Closed Door](devotionals/09-september/09-17.md) | Acts 16:7 | ἐπείραζον, εἴασεν, πνεῦμα |
+| 18 | [Cloud and Fire](devotionals/09-september/09-18.md) | Exodus 13:21 | הֹלֵךְ, לַנְחֹתָם, לְהָאִיר |
+| 19 | [Ask Around](devotionals/09-september/09-19.md) | Proverbs 11:14 | תַּחְבֻּלוֹת, יִפָּל, וּתְשׁוּעָה |
+| 20 | [What Does He Want?](devotionals/09-september/09-20.md) | Micah 6:8 | מִשְׁפָּט, חֶסֶד, וְהַצְנֵעַ |
 | 21 | [Desires That Grow Up](devotionals/09-september/09-21.md) ★ | Psalms 37:4 | וְהִתְעַנַּג, יְהוָה, וְיִתֶּן, מִשְׁאֲלֹת, לִבֶּךָ |
-| 22 | [Whatever He Says](devotionals/09-september/09-22.md) | John 2:5 | μήτηρ, διακόνοις, λέγῃ, ποιήσατε |
-| 23 | [Not Disobedient](devotionals/09-september/09-23.md) | Acts 26:19 | οὐκ, ἐγενόμην, ἀπειθὴς, οὐρανίῳ, ὀπτασίᾳ |
-| 24 | [Small Things](devotionals/09-september/09-24.md) | Luke 16:10 | πιστὸς, ἐλαχίστῳ, πολλῷ, ἄδικος |
-| 25 | [Higher](devotionals/09-september/09-25.md) | Isaiah 55:9 | גָבְהוּ, שָׁמַיִם, דְרָכַי, וּמַחְשְׁבֹתַי |
-| 26 | [It Will Not Be Late](devotionals/09-september/09-26.md) | Habakkuk 2:3 | חָזוֹן, לַמּוֹעֵד, יִתְמַהְמָהּ, חַכֵּה, יָבֹא, יְאַחֵר |
+| 22 | [Whatever He Says](devotionals/09-september/09-22.md) | John 2:5 | λέγῃ, ποιήσατε, διακόνοις |
+| 23 | [Not Disobedient](devotionals/09-september/09-23.md) | Acts 26:19 | ἀπειθὴς, ὀπτασίᾳ, οὐρανίῳ |
+| 24 | [Small Things](devotionals/09-september/09-24.md) | Luke 16:10 | πιστὸς, ἐλαχίστῳ, ἄδικός |
+| 25 | [Higher](devotionals/09-september/09-25.md) | Isaiah 55:9 | גָבְהוּ, מִדַּרְכֵיכֶם, מִמַּחְשְׁבֹתֵיכֶם |
+| 26 | [It Will Not Be Late](devotionals/09-september/09-26.md) | Habakkuk 2:3 | לַמּוֹעֵד, וְיָפֵחַ, חַכֵּה |
 | 27 | [A Season for It](devotionals/09-september/09-27.md) | Ecclesiastes 3:1 | זְמָן, וְעֵת, חֵפֶץ |
 | 28 | [Working Out, Working In](devotionals/09-september/09-28.md) ★ | Philippians 2:12-13 | ὑπηκούσατε, φόβου, σωτηρίαν, κατεργάζεσθε, ἐνεργῶν, θέλειν, ἐνεργεῖν |
-| 29 | [Eagles, Runners, Walkers](devotionals/09-september/09-29.md) | Isaiah 40:31 | וְקוֹיֵ, יַחֲלִיפוּ, כֹחַ, יַעֲלוּ, יָרוּצוּ, יֵלְכוּ |
-| 30 | [For Such a Time as This](devotionals/09-september/09-30.md) | Esther 4:14 | בָּעֵת, רֶוַח, יוֹדֵעַ, לְעֵת, לַמַּלְכוּת |
+| 29 | [Eagles, Runners, Walkers](devotionals/09-september/09-29.md) | Isaiah 40:31 | וְקוֹיֵ, יַחֲלִיפוּ, יֵלְכוּ |
+| 30 | [For Such a Time as This](devotionals/09-september/09-30.md) | Esther 4:14 | תַּחֲרִישִׁי, רֶוַח, לְעֵת |
 
 ### October
 
