@@ -62,7 +62,7 @@ def split(body):
     return told, more, main
 
 
-IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me", "came": "come", "become": "come", "now": "present", "thought": "think", "shew": "show"}
+IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me", "came": "come", "become": "come", "now": "present", "thought": "think", "shew": "show", "would": "will", "filled": "full"}
 
 
 def keys(meta, main):
