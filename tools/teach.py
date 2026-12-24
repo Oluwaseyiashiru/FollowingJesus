@@ -184,8 +184,12 @@ def day(meta, body, told):
             if hit:
                 break
     lang = "Hebrew" if parse(meta["scripture"])[0] in OT else "Greek"
-    rest, hit = re.subn(r'<div class="part"><h2>The word</h2>(.*?)(<p><strong>What changes when you see it\.</strong>.*?</p>)\s*</div>',
-                        rf'<details><summary>The verse in {lang}, and what its words mean</summary>\1</details>\n\2', rest, flags=re.S)
+    five = re.compile(r'<h3>1\. .*?(<h3>2\. .*?)<h3>5\. (.*?)</h3>\s*(.*?)(<div class="part"><h2>The word</h2>.*?</div>)', re.S)
+    if "full_study" in meta:  # five layers: the fifth is the point, so it leads, and the first is already the opening verse
+        rest, hit = five.subn(lambda m: f'<div class="part"><h2>{m[2]}</h2>\n{m[3]}</div>\n{m[4]}\n<details><summary>The verse in {lang}, and what its words mean</summary>{re.sub(r"<h3>[0-9][.] ", "<h3>", m[1])}</details>', rest)
+    else:
+        rest, hit = re.subn(r'<div class="part"><h2>The word</h2>(.*?)(<p><strong>What changes when you see it\.</strong>.*?</p>)\s*</div>',
+                            rf'<details><summary>The verse in {lang}, and what its words mean</summary>\1</details>\n\2', rest, flags=re.S)
     more = re.search(r'<div class="part"><h2>Across the Scriptures</h2>(.*?)</div>', rest, re.S)
     if not hit or not more:
         raise ValueError(f"{meta['date']}: a part of the day is missing")
