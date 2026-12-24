@@ -48,33 +48,33 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [Before the Beginning](devotionals/02-february/02-01.md) | John 1:1 | ἀρχῇ, λόγος, πρὸς, θεὸς |
-| 2 | [He Moved In](devotionals/02-february/02-02.md) | John 1:14 | σὰρξ, ἐσκήνωσεν, χάριτος, ἀληθείας |
+| 1 | [Before the Beginning](devotionals/02-february/02-01.md) | John 1:1 | ἦν, λόγος, πρὸς |
+| 2 | [He Moved In](devotionals/02-february/02-02.md) | John 1:14 | σὰρξ, ἐσκήνωσεν, χάριτος |
 | 3 | [The Face of the Unseen God](devotionals/02-february/02-03.md) | Colossians 1:15 | εἰκὼν, ἀοράτου, πρωτότοκος |
-| 4 | [The Exact Likeness](devotionals/02-february/02-04.md) | Hebrews 1:3 | ἀπαύγασμα, χαρακτὴρ, φέρων, ἐκάθισεν |
-| 5 | [His Name Is His Work](devotionals/02-february/02-05.md) | Matthew 1:21 | ὄνομα, Ἰησοῦν, σώσει, ἁμαρτιῶν |
-| 6 | [Bread for Today](devotionals/02-february/02-06.md) | John 6:35 | ἄρτος, ζωῆς, ἐρχόμενος, πεινάσῃ |
+| 4 | [The Exact Likeness](devotionals/02-february/02-04.md) | Hebrews 1:3 | ἀπαύγασμα, χαρακτὴρ, ἐκάθισεν |
+| 5 | [His Name Is His Work](devotionals/02-february/02-05.md) | Matthew 1:21 | Ἰησοῦν, σώσει, ἁμαρτιῶν |
+| 6 | [Bread for Today](devotionals/02-february/02-06.md) | John 6:35 | ἄρτος, ἐρχόμενος, πώποτε |
 | 7 | [The Light of Life](devotionals/02-february/02-07.md) ★ | John 8:12 | Ἐγώ, φῶς, ἀκολουθῶν, σκοτίᾳ, ζωῆς |
-| 8 | [The Open Door](devotionals/02-february/02-08.md) | John 10:9 | θύρα, εἰσέλθῃ, σωθήσεται, νομὴν |
-| 9 | [He Stayed for the Sheep](devotionals/02-february/02-09.md) | John 10:11 | ποιμὴν, καλός, ψυχὴν, τίθησιν |
-| 10 | [Standing at a Grave](devotionals/02-february/02-10.md) | John 11:25 | ἀνάστασις, ζωή, ἀποθάνῃ, ζήσεται |
-| 11 | [The Way Home](devotionals/02-february/02-11.md) | John 14:6 | ὁδὸς, ἀλήθεια, ζωή, πατέρα |
-| 12 | [He Came to Serve](devotionals/02-february/02-12.md) | Mark 10:45 | διακονηθῆναι, διακονῆσαι, λύτρον, ἀντὶ |
-| 13 | [Who Do You Say I Am?](devotionals/02-february/02-13.md) | Matthew 16:16 | Σὺ, χριστὸς, υἱὸς, ζῶντος |
+| 8 | [The Open Door](devotionals/02-february/02-08.md) | John 10:9 | θύρα, σωθήσεται, νομὴν |
+| 9 | [He Stayed for the Sheep](devotionals/02-february/02-09.md) | John 10:11 | καλὸς, ψυχὴν, ὑπὲρ |
+| 10 | [Standing at a Grave](devotionals/02-february/02-10.md) | John 11:25 | ἀνάστασις, ζωή, ζήσεται |
+| 11 | [The Way Home](devotionals/02-february/02-11.md) | John 14:6 | ὁδὸς, ἀλήθεια, πατέρα |
+| 12 | [He Came to Serve](devotionals/02-february/02-12.md) | Mark 10:45 | διακονῆσαι, λύτρον, ἀντὶ |
+| 13 | [Who Do You Say I Am?](devotionals/02-february/02-13.md) | Matthew 16:16 | χριστὸς, υἱὸς, ζῶντος |
 | 14 | [God So Loved](devotionals/02-february/02-14.md) ★ | John 3:16 | Οὕτως, ἠγάπησεν, κόσμον, μονογενῆ, πιστεύων |
-| 15 | [He Holds It Together](devotionals/02-february/02-15.md) | Colossians 1:17 | πρὸ, ἐν, συνέστηκεν |
+| 15 | [He Holds It Together](devotionals/02-february/02-15.md) | Colossians 1:17 | συνέστηκεν, πρὸ, πάντων |
 | 16 | [Looking for You](devotionals/02-february/02-16.md) | Luke 19:10 | ζητῆσαι, σῶσαι, ἀπολωλός |
-| 17 | [Good News to the Poor](devotionals/02-february/02-17.md) | Luke 4:18 | Πνεῦμα, ἔχρισέν, εὐαγγελίσασθαι, ἄφεσιν |
-| 18 | [Moved in the Depths](devotionals/02-february/02-18.md) | Matthew 9:36 | ἐσπλαγχνίσθη, ἐσκυλμένοι, ἐρριμμένοι, ποιμένα |
+| 17 | [Good News to the Poor](devotionals/02-february/02-17.md) | Luke 4:18 | ἔχρισέν, εὐαγγελίσασθαι, ἄφεσιν |
+| 18 | [Moved in the Depths](devotionals/02-february/02-18.md) | Matthew 9:36 | ἐσπλαγχνίσθη, ἐσκυλμένοι, ἐρριμμένοι |
 | 19 | [Peace, Be Still](devotionals/02-february/02-19.md) | Mark 4:39 | Σιώπα, πεφίμωσο, γαλήνη |
-| 20 | [The Towel](devotionals/02-february/02-20.md) | John 13:14 | ἔνιψα, κύριος, διδάσκαλος, ὀφείλετε |
+| 20 | [The Towel](devotionals/02-february/02-20.md) | John 13:14 | κύριος, ἔνιψα, ὀφείλετε |
 | 21 | [He Emptied Himself](devotionals/02-february/02-21.md) ★ | Philippians 2:6-7 | μορφῇ, ὑπάρχων, ἁρπαγμὸν, ἐκένωσεν, δούλου |
-| 22 | [He Feels It Too](devotionals/02-february/02-22.md) | Hebrews 4:15 | ἀρχιερέα, συμπαθῆσαι, ἀσθενείαις, πεπειρασμένον |
-| 23 | [Someone Is Praying for You](devotionals/02-february/02-23.md) | Hebrews 7:25 | σῴζειν, παντελὲς, ζῶν, ἐντυγχάνειν |
-| 24 | [Behold the Lamb](devotionals/02-february/02-24.md) | John 1:29 | Ἴδε, ἀμνὸς, αἴρων, ἁμαρτίαν |
-| 25 | [Four Names for a Child](devotionals/02-february/02-25.md) | Isaiah 9:6 | פֶּלֶא, יוֹעֵץ, גִּבּוֹר, שָׁלוֹם |
-| 26 | [My Lord and My God](devotionals/02-february/02-26.md) | John 20:28 | κύριός, μου, θεός, μου |
-| 27 | [Don't Be Afraid](devotionals/02-february/02-27.md) | Revelation 1:17-18 | φοβοῦ, πρῶτος, ζῶν, κλεῖς |
+| 22 | [He Feels It Too](devotionals/02-february/02-22.md) | Hebrews 4:15 | συμπαθῆσαι, ἀσθενείαις, πεπειρασμένον |
+| 23 | [Someone Is Praying for You](devotionals/02-february/02-23.md) | Hebrews 7:25 | παντελὲς, προσερχομένους, ἐντυγχάνειν |
+| 24 | [Behold the Lamb](devotionals/02-february/02-24.md) | John 1:29 | Ἴδε, ἀμνὸς, αἴρων |
+| 25 | [Four Names for a Child](devotionals/02-february/02-25.md) | Isaiah 9:6 | יֶלֶד, פֶּלֶא, שָׁלוֹם |
+| 26 | [My Lord and My God](devotionals/02-february/02-26.md) | John 20:28 | κύριός, θεός, μου |
+| 27 | [Don't Be Afraid](devotionals/02-february/02-27.md) | Revelation 1:17-18 | φοβοῦ, ζῶν, κλεῖς |
 | 28 | [Full in Him](devotionals/02-february/02-28.md) ★ | Colossians 2:9-10 | κατοικεῖ, πλήρωμα, θεότητος, σωματικῶς, πεπληρωμένοι |
 | 29 | [The Same Jesus](devotionals/02-february/02-29.md) | Hebrews 13:8 | ἐχθὲς, σήμερον, αὐτός |
 
