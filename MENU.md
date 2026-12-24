@@ -331,37 +331,37 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [Work Before the Trouble](devotionals/10-october/10-01.md) | Genesis 2:15 | וַיַּנִּחֵהוּ, בְגַן, לְעָבְדָהּ, וּלְשָׁמְרָהּ |
-| 2 | [From the Soul](devotionals/10-october/10-02.md) | Colossians 3:23 | ποιῆτε, ψυχῆς, ἐργάζεσθε, κυρίῳ, ἀνθρώποις |
-| 3 | [Prosperous in Someone Else's House](devotionals/10-october/10-03.md) | Genesis 39:2 | יְהוָה, יוֹסֵף, מַצְלִיחַ, בְּבֵית |
-| 4 | [Speak Well of Your Five Loaves](devotionals/10-october/10-04.md) | Matthew 14:19 | λαβὼν, πέντε, ἀναβλέψας, εὐλόγησεν, κλάσας, ἔδωκεν |
-| 5 | [Good at What You Do](devotionals/10-october/10-05.md) | Proverbs 22:29 | חָזִיתָ, מָהִיר, בִּמְלַאכְתּוֹ, יִתְיַצָּב |
-| 6 | [Filled for a Craft](devotionals/10-october/10-06.md) | Exodus 31:3 | וָאֲמַלֵּא, רוּחַ, בְּחָכְמָה, וּבִתְבוּנָה, מְלָאכָה |
+| 1 | [Work Before the Trouble](devotionals/10-october/10-01.md) | Genesis 2:15 | וַיַּנִּחֵהוּ, לְעָבְדָהּ, וּלְשָׁמְרָהּ |
+| 2 | [From the Soul](devotionals/10-october/10-02.md) | Colossians 3:23 | ψυχῆς, ἐργάζεσθε, κυρίῳ |
+| 3 | [Prosperous in Someone Else's House](devotionals/10-october/10-03.md) | Genesis 39:2 | אֶת, מַצְלִיחַ, בְּבֵית |
+| 4 | [Speak Well of Your Five Loaves](devotionals/10-october/10-04.md) | Matthew 14:19 | ἀναβλέψας, εὐλόγησεν, κλάσας |
+| 5 | [Good at What You Do](devotionals/10-october/10-05.md) | Proverbs 22:29 | מָהִיר, בִּמְלַאכְתּוֹ, יִתְיַצָּב |
+| 6 | [Filled for a Craft](devotionals/10-october/10-06.md) | Exodus 31:3 | וָאֲמַלֵּא, רוּחַ, בְּחָכְמָה |
 | 7 | [First](devotionals/10-october/10-07.md) ★ | Matthew 6:33 | ζητεῖτε, πρῶτον, βασιλείαν, δικαιοσύνην, προστεθήσεται |
-| 8 | [Two Masters](devotionals/10-october/10-08.md) | Matthew 6:24 | δύναται, δυσὶ, κυρίοις, δουλεύειν, θεῷ, μαμωνᾷ |
-| 9 | [Richly to Enjoy](devotionals/10-october/10-09.md) | 1 Timothy 6:17 | πλουσίοις, ὑψηλοφρονεῖν, ἠλπικέναι, ἀδηλότητι, πλουσίως, ἀπόλαυσιν |
-| 10 | [Learned](devotionals/10-october/10-10.md) | Philippians 4:11 | ἐγὼ, ἔμαθον, αὐτάρκης |
-| 11 | [All Your Need](devotionals/10-october/10-11.md) | Philippians 4:19 | θεός, πληρώσει, χρείαν, κατὰ, πλοῦτος, Χριστῷ |
-| 12 | [A Cheerful Giver](devotionals/10-october/10-12.md) | 2 Corinthians 9:7 | προῄρηται, καρδίᾳ, λύπης, ἀνάγκης, ἱλαρὸν, δότην |
-| 13 | [He Became Poor](devotionals/10-october/10-13.md) | 2 Corinthians 8:9 | τὴν, χάριν, ἐπτώχευσεν, πλούσιος, πτωχείᾳ, πλουτήσητε |
+| 8 | [Two Masters](devotionals/10-october/10-08.md) | Matthew 6:24 | δουλεύειν, ἀνθέξεται, μαμωνᾷ |
+| 9 | [Richly to Enjoy](devotionals/10-october/10-09.md) | 1 Timothy 6:17 | ἀδηλότητι, πλουσίως, ἀπόλαυσιν |
+| 10 | [Learned](devotionals/10-october/10-10.md) | Philippians 4:11 | ἔμαθον, αὐτάρκης, ὑστέρησιν |
+| 11 | [All Your Need](devotionals/10-october/10-11.md) | Philippians 4:19 | πληρώσει, χρείαν, πλοῦτος |
+| 12 | [A Cheerful Giver](devotionals/10-october/10-12.md) | 2 Corinthians 9:7 | προῄρηται, ἀνάγκης, ἱλαρὸν |
+| 13 | [He Became Poor](devotionals/10-october/10-13.md) | 2 Corinthians 8:9 | χάριν, ἐπτώχευσεν, πλούσιος |
 | 14 | [As Your Soul Prospers](devotionals/10-october/10-14.md) ★ | 3 John 1:2 | Ἀγαπητέ, πάντων, εὔχομαί, εὐοδοῦσθαι, ὑγιαίνειν, ψυχή |
-| 15 | [The Strange Arithmetic](devotionals/10-october/10-15.md) | Proverbs 11:24 | מְפַזֵּר, וְנוֹסָף, וְחוֹשֵׂךְ, מִיֹּשֶׁר, לְמַחְסוֹר |
-| 16 | [So That He May Have to Give](devotionals/10-october/10-16.md) | Ephesians 4:28 | κλέπτων, κοπιάτω, χερσὶν, ἀγαθόν, μεταδιδόναι, χρείαν |
-| 17 | [More Than Things](devotionals/10-october/10-17.md) | Luke 12:15 | Ὁρᾶτε, φυλάσσεσθε, πλεονεξίας, περισσεύειν, ζωὴ, ὑπαρχόντων |
-| 18 | [It Is He Who Gives You Power](devotionals/10-october/10-18.md) | Deuteronomy 8:18 | וְזָכַרְתָּ, הוּא, הַנֹּתֵן, כֹּחַ, חָיִל, בְּרִיתוֹ |
-| 19 | [Come and Share My Joy](devotionals/10-october/10-19.md) | Matthew 25:21 | Εὖ, ἀγαθὲ, πιστέ, ὀλίγα, εἴσελθε, χαρὰν |
-| 20 | [Passing It On](devotionals/10-october/10-20.md) | 1 Peter 4:10 | ἕκαστος, χάρισμα, διακονοῦντες, οἰκονόμοι, ποικίλης, χάριτος |
+| 15 | [The Strange Arithmetic](devotionals/10-october/10-15.md) | Proverbs 11:24 | מְפַזֵּר, וְנוֹסָף, וְחוֹשֵׂךְ |
+| 16 | [So That He May Have to Give](devotionals/10-october/10-16.md) | Ephesians 4:28 | κοπιάτω, μεταδιδόναι, χρείαν |
+| 17 | [More Than Things](devotionals/10-october/10-17.md) | Luke 12:15 | φυλάσσεσθε, πλεονεξίας, ζωὴ |
+| 18 | [It Is He Who Gives You Power](devotionals/10-october/10-18.md) | Deuteronomy 8:18 | וְזָכַרְתָּ, כֹּחַ, חָיִל |
+| 19 | [Come and Share My Joy](devotionals/10-october/10-19.md) | Matthew 25:21 | Εὖ, πιστός, χαρὰν |
+| 20 | [Passing It On](devotionals/10-october/10-20.md) | 1 Peter 4:10 | χάρισμα, ποικίλης, οἰκονόμοι |
 | 21 | [Everyone Gets to Work](devotionals/10-october/10-21.md) ★ | Ephesians 4:12 | καταρτισμὸν, ἁγίων, ἔργον, διακονίας, οἰκοδομὴν |
-| 22 | [A Mind to Work](devotionals/10-october/10-22.md) | Nehemiah 4:6 | וַנִּבְנֶה, הַחוֹמָה, וַתִּקָּשֵׁר, חֶצְיָהּ, לֵב, לַעֲשׂוֹת |
-| 23 | [Not in Vain](devotionals/10-october/10-23.md) | 1 Corinthians 15:58 | ἑδραῖοι, ἀμετακίνητοι, περισσεύοντες, ἔργῳ, κόπος, κενὸς |
-| 24 | [Go and Look at an Ant](devotionals/10-october/10-24.md) | Proverbs 6:6 | נְמָלָה, עָצֵל, רְאֵה, דְרָכֶיהָ, וַחֲכָם |
-| 25 | [The Day of Small Things](devotionals/10-october/10-25.md) | Zechariah 4:10 | בַז, לְיוֹם, קְטַנּוֹת, וְשָׂמְחוּ, בְּיַד |
-| 26 | [Come Away and Rest](devotionals/10-october/10-26.md) | Mark 6:31 | Δεῦτε, ἰδίαν, ἔρημον, ἀναπαύσασθε, ὀλίγον, φαγεῖν |
-| 27 | [Happier to Give](devotionals/10-october/10-27.md) | Acts 20:35 | κοπιῶντας, ἀντιλαμβάνεσθαι, ἀσθενούντων, Μακάριόν, διδόναι, λαμβάνειν |
+| 22 | [A Mind to Work](devotionals/10-october/10-22.md) | Nehemiah 4:6 | וַתִּקָּשֵׁר, חֶצְיָהּ, לֵב |
+| 23 | [Not in Vain](devotionals/10-october/10-23.md) | 1 Corinthians 15:58 | ἑδραῖοι, κόπος, κενὸς |
+| 24 | [Go and Look at an Ant](devotionals/10-october/10-24.md) | Proverbs 6:6 | נְמָלָה, עָצֵל, וַחֲכָם |
+| 25 | [The Day of Small Things](devotionals/10-october/10-25.md) | Zechariah 4:10 | בַז, קְטַנּוֹת, וְשָׂמְחוּ |
+| 26 | [Come Away and Rest](devotionals/10-october/10-26.md) | Mark 6:31 | Δεῦτε, ἀναπαύσασθε, ὀλίγον |
+| 27 | [Happier to Give](devotionals/10-october/10-27.md) | Acts 20:35 | Μακάριόν, ἀντιλαμβάνεσθαι, ἀσθενούντων |
 | 28 | [Great by Serving](devotionals/10-october/10-28.md) ★ | Mark 10:43-44 | μέγας, διάκονος, πρῶτος, ἔσται, πάντων, δοῦλος |
-| 29 | [Do Not Be Weary](devotionals/10-october/10-29.md) | Galatians 6:9 | καλὸν, ἐγκακῶμεν, καιρῷ, ἰδίῳ, θερίσομεν, ἐκλυόμενοι |
-| 30 | [Riches Without the Ache](devotionals/10-october/10-30.md) | Proverbs 10:22 | בִּרְכַּת, יְהוָה, תַעֲשִׁיר, עֶצֶב, עִמָּהּ |
-| 31 | [Establish the Work of Our Hands](devotionals/10-october/10-31.md) | Psalms 90:17 | נֹעַם, וּמַעֲשֵׂה, יָדֵינוּ, כּוֹנְנָה, כּוֹנְנֵהוּ |
+| 29 | [Do Not Be Weary](devotionals/10-october/10-29.md) | Galatians 6:9 | ἐγκακῶμεν, καιρῷ, ἐκλυόμενοι |
+| 30 | [Riches Without the Ache](devotionals/10-october/10-30.md) | Proverbs 10:22 | בִּרְכַּת, תַעֲשִׁיר, עֶצֶב |
+| 31 | [Establish the Work of Our Hands](devotionals/10-october/10-31.md) | Psalms 90:17 | נֹעַם, וּמַעֲשֵׂה, כּוֹנְנָה |
 
 ### November
 
