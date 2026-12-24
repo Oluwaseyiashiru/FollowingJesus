@@ -253,4 +253,4 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 .lettered h2{color:var(--lamp);font-size:3.4rem;line-height:1;margin:0;padding-top:.7rem}.lettered ol{margin:0}
 @media(max-width:34em){.lettered{grid-template-columns:1fr}.lettered h2{padding-bottom:.8rem}}
 /* A three-column table stacks on a phone, so nothing is cut off at the side */
-@media(max-width:34em){table:has(th:nth-child(3)){min-width:0}table:has(th:nth-child(3)) tr:has(th){display:none}table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;border:0;padding:0}table:has(th:nth-child(3)) tr{padding:.8rem 0;border-bottom:1px solid var(--line)}table:has(th:nth-child(3)) td:first-child{color:var(--lamp)}}
+@media(max-width:34em){.told table{min-width:0}table:has(th:nth-child(3)) tr:has(th){display:none}table:has(th:nth-child(3)) :is(tbody,tr,td){display:block;border:0;padding:0}table:has(th:nth-child(3)) tr{padding:.8rem 0;border-bottom:1px solid var(--line)}table:has(th:nth-child(3)) td:first-child{color:var(--lamp)}}
