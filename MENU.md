@@ -119,35 +119,35 @@
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
 | 1 | [Born from Above](devotionals/04-april/04-01.md) | John 3:3 | γεννηθῇ, ἄνωθεν, ἰδεῖν |
-| 2 | [A New Heart](devotionals/04-april/04-02.md) | Ezekiel 36:26 | לֵב, חָדָשׁ, הָאֶבֶן, בָּשָׂר |
-| 3 | [Seed That Cannot Die](devotionals/04-april/04-03.md) | 1 Peter 1:23 | ἀναγεγεννημένοι, σπορᾶς, ἀφθάρτου, ζῶντος |
-| 4 | [But God](devotionals/04-april/04-04.md) | Ephesians 2:4-5 | θεὸς, πλούσιος, ἐλέει, νεκροὺς, συνεζωοποίησεν |
-| 5 | [God's Workmanship](devotionals/04-april/04-05.md) | Ephesians 2:10 | ποίημα, κτισθέντες, ἀγαθοῖς, περιπατήσωμεν |
-| 6 | [The Gift](devotionals/04-april/04-06.md) | Ephesians 2:8 | χάριτί, σεσῳσμένοι, πίστεως, δῶρον |
+| 2 | [A New Heart](devotionals/04-april/04-02.md) | Ezekiel 36:26 | לֵב, חָדָשׁ, מִבְּשַׂרְכֶם |
+| 3 | [Seed That Cannot Die](devotionals/04-april/04-03.md) | 1 Peter 1:23 | σπορᾶς, ἀφθάρτου, μένοντος |
+| 4 | [But God](devotionals/04-april/04-04.md) | Ephesians 2:4-5 | πλούσιος, νεκροὺς, συνεζωοποίησεν |
+| 5 | [God's Workmanship](devotionals/04-april/04-05.md) | Ephesians 2:10 | ποίημα, κτισθέντες, περιπατήσωμεν |
+| 6 | [The Gift](devotionals/04-april/04-06.md) | Ephesians 2:8 | χάριτί, σεσῳσμένοι, δῶρον |
 | 7 | [Christ Lives in Me](devotionals/04-april/04-07.md) ★ | Galatians 2:20 | οὐκέτι, ζῇ, Χριστός, πίστει, ἀγαπήσαντός |
-| 8 | [A Different Kind of Life](devotionals/04-april/04-08.md) | Romans 6:4 | συνετάφημεν, βαπτίσματος, καινότητι, περιπατήσωμεν |
-| 9 | [The Old Self](devotionals/04-april/04-09.md) | Romans 6:6 | παλαιὸς, συνεσταυρώθη, καταργηθῇ, δουλεύειν |
-| 10 | [Count on It](devotionals/04-april/04-10.md) | Romans 6:11 | λογίζεσθε, νεκροὺς, ζῶντας, ἐν |
-| 11 | [Hidden](devotionals/04-april/04-11.md) | Colossians 3:3 | ἀπεθάνετε, ζωὴ, κέκρυπται, σὺν |
-| 12 | [The Secret Is Out](devotionals/04-april/04-12.md) | Colossians 1:27 | πλοῦτος, μυστηρίου, ἐν, ἐλπὶς |
-| 13 | [One Spirit](devotionals/04-april/04-13.md) | 1 Corinthians 6:17 | κολλώμενος, κυρίῳ, ἓν, πνεῦμά |
+| 8 | [A Different Kind of Life](devotionals/04-april/04-08.md) | Romans 6:4 | συνετάφημεν, καινότητι, περιπατήσωμεν |
+| 9 | [The Old Self](devotionals/04-april/04-09.md) | Romans 6:6 | παλαιὸς, συνεσταυρώθη, καταργηθῇ |
+| 10 | [Count on It](devotionals/04-april/04-10.md) | Romans 6:11 | λογίζεσθε, ζῶντας, ἐν |
+| 11 | [Hidden](devotionals/04-april/04-11.md) | Colossians 3:3 | ἀπεθάνετε, κέκρυπται, σὺν |
+| 12 | [The Secret Is Out](devotionals/04-april/04-12.md) | Colossians 1:27 | μυστηρίου, πλοῦτος, ἐλπὶς |
+| 13 | [One Spirit](devotionals/04-april/04-13.md) | 1 Corinthians 6:17 | κολλώμενος, κυρίῳ, πνεῦμά |
 | 14 | [Moved to Another Kingdom](devotionals/04-april/04-14.md) ★ | Colossians 1:13 | ἐρρύσατο, ἐξουσίας, μετέστησεν, βασιλείαν, ἀγάπης |
-| 15 | [Your Passport](devotionals/04-april/04-15.md) | Philippians 3:20 | πολίτευμα, οὐρανοῖς, σωτῆρα, ἀπεκδεχόμεθα |
-| 16 | [Who You Are Together](devotionals/04-april/04-16.md) | 1 Peter 2:9 | ἐκλεκτόν, ἱεράτευμα, λαὸς, ἐξαγγείλητε |
-| 17 | [Family](devotionals/04-april/04-17.md) | Ephesians 2:19 | ξένοι, πάροικοι, συμπολῖται, οἰκεῖοι |
-| 18 | [Changed by Looking](devotionals/04-april/04-18.md) | 2 Corinthians 3:18 | ἀνακεκαλυμμένῳ, κατοπτριζόμενοι, εἰκόνα, μεταμορφούμεθα |
-| 19 | [Get Dressed](devotionals/04-april/04-19.md) | Ephesians 4:24 | ἐνδύσασθαι, καινὸν, κτισθέντα, δικαιοσύνῃ |
-| 20 | [Loved People Wear This](devotionals/04-april/04-20.md) | Colossians 3:12 | ἐκλεκτοὶ, ἅγιοι, ἠγαπημένοι, σπλάγχνα, μακροθυμίαν |
+| 15 | [Your Passport](devotionals/04-april/04-15.md) | Philippians 3:20 | πολίτευμα, ἀπεκδεχόμεθα, σωτῆρα |
+| 16 | [Who You Are Together](devotionals/04-april/04-16.md) | 1 Peter 2:9 | ἐκλεκτόν, ἱεράτευμα, περιποίησιν |
+| 17 | [Family](devotionals/04-april/04-17.md) | Ephesians 2:19 | ξένοι, πάροικοι, οἰκεῖοι |
+| 18 | [Changed by Looking](devotionals/04-april/04-18.md) | 2 Corinthians 3:18 | ἀνακεκαλυμμένῳ, κατοπτριζόμενοι, μεταμορφούμεθα |
+| 19 | [Get Dressed](devotionals/04-april/04-19.md) | Ephesians 4:24 | ἐνδύσασθαι, καινὸν, κτισθέντα |
+| 20 | [Loved People Wear This](devotionals/04-april/04-20.md) | Colossians 3:12 | ἠγαπημένοι, σπλάγχνα, μακροθυμίαν |
 | 21 | [Life to the Full](devotionals/04-april/04-21.md) ★ | John 10:10 | κλέπτης, ἦλθον, ζωὴν, περισσὸν |
-| 22 | [Life Is in the Son](devotionals/04-april/04-22.md) | 1 John 5:11 | μαρτυρία, ζωὴν, ἔδωκεν, ἐν |
-| 23 | [Sharing His Nature](devotionals/04-april/04-23.md) | 2 Peter 1:4 | τίμια, ἐπαγγέλματα, θείας, κοινωνοὶ |
-| 24 | [As He Is](devotionals/04-april/04-24.md) | 1 John 4:17 | τετελείωται, παρρησίαν, κρίσεως, ἐκεῖνός |
-| 25 | [A Stronger Law](devotionals/04-april/04-25.md) | Romans 8:2 | νόμος, πνεύματος, ζωῆς, ἠλευθέρωσέν |
-| 26 | [Stay Free](devotionals/04-april/04-26.md) | Galatians 5:1 | ἐλευθερίᾳ, ἠλευθέρωσεν, στήκετε, ζυγῷ |
-| 27 | [What Counts](devotionals/04-april/04-27.md) | Galatians 6:15 | περιτομή, ἀκροβυστία, καινὴ, κτίσις |
+| 22 | [Life Is in the Son](devotionals/04-april/04-22.md) | 1 John 5:11 | μαρτυρία, ἔδωκεν, αἰώνιον |
+| 23 | [Sharing His Nature](devotionals/04-april/04-23.md) | 2 Peter 1:4 | ἐπαγγέλματα, κοινωνοὶ, φύσεως |
+| 24 | [As He Is](devotionals/04-april/04-24.md) | 1 John 4:17 | τετελείωται, παρρησίαν, κρίσεως |
+| 25 | [A Stronger Law](devotionals/04-april/04-25.md) | Romans 8:2 | νόμου, πνεύματος, ἠλευθέρωσέν |
+| 26 | [Stay Free](devotionals/04-april/04-26.md) | Galatians 5:1 | ἐλευθερίᾳ, στήκετε, ζυγῷ |
+| 27 | [What Counts](devotionals/04-april/04-27.md) | Galatians 6:15 | καινὴ, κτίσις, περιτομή |
 | 28 | [Reigning in Life](devotionals/04-april/04-28.md) ★ | Romans 5:17 | ἐβασίλευσεν, περισσείαν, δωρεᾶς, λαμβάνοντες, βασιλεύσουσιν |
-| 29 | [Everything You Need Is a Person](devotionals/04-april/04-29.md) | 1 Corinthians 1:30 | σοφία, δικαιοσύνη, ἁγιασμὸς, ἀπολύτρωσις |
-| 30 | [He Will Finish It](devotionals/04-april/04-30.md) | Philippians 1:6 | πεποιθὼς, ἐναρξάμενος, ἐπιτελέσει, ἡμέρας |
+| 29 | [Everything You Need Is a Person](devotionals/04-april/04-29.md) | 1 Corinthians 1:30 | σοφία, ἁγιασμὸς, ἀπολύτρωσις |
+| 30 | [He Will Finish It](devotionals/04-april/04-30.md) | Philippians 1:6 | πεποιθὼς, ἐναρξάμενος, ἐπιτελέσει |
 
 ### May
 
