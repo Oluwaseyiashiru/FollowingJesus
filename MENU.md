@@ -153,37 +153,37 @@
 
 | Day | Devotional | Scripture | Word |
 |---|---|---|---|
-| 1 | [The Right to Be Called His](devotionals/05-may/05-01.md) | John 1:12 | ἔλαβον, ἐξουσίαν, τέκνα, πιστεύουσιν |
-| 2 | [Look at This Love](devotionals/05-may/05-02.md) | 1 John 3:1 | ἴδετε, ποταπὴν, ἀγάπην, τέκνα |
-| 3 | [My Father and Your Father](devotionals/05-may/05-03.md) | John 20:17 | ἀδελφούς, πατέρα, πατέρα, ὑμῶν |
-| 4 | [At the Right Time](devotionals/05-may/05-04.md) | Galatians 4:4-5 | πλήρωμα, χρόνου, ἐξαγοράσῃ, υἱοθεσίαν |
-| 5 | [The Spirit of His Son](devotionals/05-may/05-05.md) | Galatians 4:6 | ἐξαπέστειλεν, πνεῦμα, υἱοῦ, κρᾶζον, Αββα |
-| 6 | [Not a Servant Any More](devotionals/05-may/05-06.md) | Galatians 4:7 | οὐκέτι, δοῦλος, υἱός, κληρονόμος |
+| 1 | [The Right to Be Called His](devotionals/05-may/05-01.md) | John 1:12 | ἔλαβον, ἐξουσίαν, τέκνα |
+| 2 | [Look at This Love](devotionals/05-may/05-02.md) | 1 John 3:1 | ἴδετε, ποταπὴν, δέδωκεν |
+| 3 | [My Father and Your Father](devotionals/05-may/05-03.md) | John 20:17 | ἀδελφούς, πατέρα, ὑμῶν |
+| 4 | [At the Right Time](devotionals/05-may/05-04.md) | Galatians 4:4-5 | πλήρωμα, ἐξαγοράσῃ, υἱοθεσίαν |
+| 5 | [The Spirit of His Son](devotionals/05-may/05-05.md) | Galatians 4:6 | ἐξαπέστειλεν, κρᾶζον, Αββα |
+| 6 | [Not a Servant Any More](devotionals/05-may/05-06.md) | Galatians 4:7 | οὐκέτι, δοῦλος, κληρονόμος |
 | 7 | [The Spirit Who Says Abba](devotionals/05-may/05-07.md) ★ | Romans 8:15 | δουλείας, φόβον, υἱοθεσίας, κράζομεν, Αββα |
-| 8 | [A Second Witness](devotionals/05-may/05-08.md) | Romans 8:16 | πνεῦμα, συμμαρτυρεῖ, πνεύματι, τέκνα |
-| 9 | [Heirs Together](devotionals/05-may/05-09.md) | Romans 8:17 | κληρονόμοι, συγκληρονόμοι, συμπάσχομεν, συνδοξασθῶμεν |
-| 10 | [He Already Knows](devotionals/05-may/05-10.md) | Matthew 6:8 | οἶδεν, πατὴρ, χρείαν, αἰτῆσαι |
-| 11 | [Our Father](devotionals/05-may/05-11.md) | Matthew 6:9 | Πάτερ, ἡμῶν, ἁγιασθήτω, ὄνομά |
-| 12 | [Watch the Birds](devotionals/05-may/05-12.md) | Matthew 6:26 | ἐμβλέψατε, πετεινὰ, πατὴρ, τρέφει, διαφέρετε |
-| 13 | [How Much More](devotionals/05-may/05-13.md) | Matthew 7:11 | ὑμεῖς, ἀγαθὰ, μᾶλλον, αἰτοῦσιν |
+| 8 | [A Second Witness](devotionals/05-may/05-08.md) | Romans 8:16 | συμμαρτυρεῖ, πνεῦμα, τέκνα |
+| 9 | [Heirs Together](devotionals/05-may/05-09.md) | Romans 8:17 | συγκληρονόμοι, συμπάσχομεν, συνδοξασθῶμεν |
+| 10 | [He Already Knows](devotionals/05-may/05-10.md) | Matthew 6:8 | οἶδεν, χρείαν, αἰτῆσαι |
+| 11 | [Our Father](devotionals/05-may/05-11.md) | Matthew 6:9 | Πάτερ, ἁγιασθήτω, ὄνομά |
+| 12 | [Watch the Birds](devotionals/05-may/05-12.md) | Matthew 6:26 | ἐμβλέψατε, τρέφει, διαφέρετε |
+| 13 | [How Much More](devotionals/05-may/05-13.md) | Matthew 7:11 | ἀγαθὰ, μᾶλλον, αἰτοῦσιν |
 | 14 | [He Saw Him First](devotionals/05-may/05-14.md) ★ | Luke 15:20 | μακρὰν, εἶδεν, ἐσπλαγχνίσθη, δραμὼν, κατεφίλησεν |
-| 15 | [You Are Always with Me](devotionals/05-may/05-15.md) | Luke 15:31 | Τέκνον, πάντοτε, μετ’, ἐμὰ, σά |
-| 16 | [He Wanted To](devotionals/05-may/05-16.md) | Ephesians 1:5 | προορίσας, υἱοθεσίαν, Ἰησοῦ, εὐδοκίαν |
-| 17 | [The Way In](devotionals/05-may/05-17.md) | Ephesians 2:18 | δι’, προσαγωγὴν, πνεύματι, πατέρα |
-| 18 | [Show Us the Father](devotionals/05-may/05-18.md) | John 14:9 | ἔγνωκάς, ἑωρακὼς, ἑώρακεν, πατέρα |
-| 19 | [Loved as Jesus Is Loved](devotionals/05-may/05-19.md) | John 17:23 | ἕν, ἠγάπησας, καθὼς, ἠγάπησας |
-| 20 | [A Father Who Trains](devotionals/05-may/05-20.md) | Hebrews 12:6 | ἀγαπᾷ, παιδεύει, υἱὸν, παραδέχεται |
+| 15 | [You Are Always with Me](devotionals/05-may/05-15.md) | Luke 15:31 | Τέκνον, πάντοτε, σά |
+| 16 | [He Wanted To](devotionals/05-may/05-16.md) | Ephesians 1:5 | προορίσας, υἱοθεσίαν, εὐδοκίαν |
+| 17 | [The Way In](devotionals/05-may/05-17.md) | Ephesians 2:18 | προσαγωγὴν, ἀμφότεροι, πατέρα |
+| 18 | [Show Us the Father](devotionals/05-may/05-18.md) | John 14:9 | ἔγνωκάς, ἑώρακεν, Δεῖξον |
+| 19 | [Loved as Jesus Is Loved](devotionals/05-may/05-19.md) | John 17:23 | καθὼς, ἠγάπησας, τετελειωμένοι |
+| 20 | [A Father Who Trains](devotionals/05-may/05-20.md) | Hebrews 12:6 | παιδεύει, παραδέχεται, ἀγαπᾷ |
 | 21 | [Love Throws Fear Out](devotionals/05-may/05-21.md) ★ | 1 John 4:18 | φόβος, τελεία, βάλλει, κόλασιν |
-| 22 | [He Went First](devotionals/05-may/05-22.md) | 1 John 4:19 | ἡμεῖς, ἀγαπῶμεν, πρῶτος, ἠγάπησεν |
-| 23 | [God Is Singing](devotionals/05-may/05-23.md) | Zephaniah 3:17 | גִּבּוֹר, בְּשִׂמְחָה, בְּאַהֲבָתוֹ, בְּרִנָּה |
-| 24 | [He Remembers We Are Dust](devotionals/05-may/05-24.md) | Psalms 103:13 | כְּרַחֵם, אָב, רִחַם, יְרֵאָיו |
-| 25 | [He Will Not Forget](devotionals/05-may/05-25.md) | Isaiah 49:15 | הֲתִשְׁכַּח, עוּלָהּ, תִשְׁכַּחְנָה, אֶשְׁכָּחֵךְ |
-| 26 | [He Has Already Given the Most](devotionals/05-may/05-26.md) | Romans 8:32 | ἰδίου, ἐφείσατο, παρέδωκεν, σὺν, χαρίσεται |
-| 27 | [Nothing Can](devotionals/05-may/05-27.md) | Romans 8:38-39 | πέπεισμαι, θάνατος, ζωὴ, χωρίσαι, ἀγάπης |
+| 22 | [He Went First](devotionals/05-may/05-22.md) | 1 John 4:19 | πρῶτος, ἠγάπησεν, ἡμεῖς |
+| 23 | [God Is Singing](devotionals/05-may/05-23.md) | Zephaniah 3:17 | גִּבּוֹר, יַחֲרִישׁ, בְּרִנָּה |
+| 24 | [He Remembers We Are Dust](devotionals/05-may/05-24.md) | Psalms 103:13 | רִחַם, אָב, יְרֵאָיו |
+| 25 | [He Will Not Forget](devotionals/05-may/05-25.md) | Isaiah 49:15 | תִשְׁכַּחְנָה, מֵרַחֵם, וְאָנֹכִי |
+| 26 | [He Has Already Given the Most](devotionals/05-may/05-26.md) | Romans 8:32 | ἐφείσατο, παρέδωκεν, χαρίσεται |
+| 27 | [Nothing Can](devotionals/05-may/05-27.md) | Romans 8:38-39 | πέπεισμαι, χωρίσαι, κτίσις |
 | 28 | [To Know Him](devotionals/05-may/05-28.md) ★ | John 17:3 | ἡ, αἰώνιος, γινώσκωσι, ἀληθινὸν, ἀπέστειλας |
-| 29 | [The Father of Lights](devotionals/05-may/05-29.md) | James 1:17 | ἀγαθὴ, δώρημα, πατρὸς, φώτων, παραλλαγὴ |
-| 30 | [Little Flock](devotionals/05-may/05-30.md) | Luke 12:32 | φοβοῦ, μικρὸν, εὐδόκησεν, βασιλείαν |
-| 31 | [The God of All Comfort](devotionals/05-may/05-31.md) | 2 Corinthians 1:3 | πατὴρ, οἰκτιρμῶν, παρακλήσεως |
+| 29 | [The Father of Lights](devotionals/05-may/05-29.md) | James 1:17 | ἀγαθὴ, παραλλαγὴ, ἄνωθέν |
+| 30 | [Little Flock](devotionals/05-may/05-30.md) | Luke 12:32 | μικρὸν, εὐδόκησεν, βασιλείαν |
+| 31 | [The God of All Comfort](devotionals/05-may/05-31.md) | 2 Corinthians 1:3 | οἰκτιρμῶν, παρακλήσεως, Εὐλογητὸς |
 
 ### June
 
