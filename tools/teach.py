@@ -12,7 +12,7 @@ import re
 import unicodedata
 from functools import lru_cache
 
-from original import NT, OT, REF, bare, kjv, parse, sound, strongs, words, written
+from original import NT, OT, REF, SCRIPT, bare, kjv, parse, sound, strongs, words, written
 from scripture import CACHE, fetch
 
 MAIN = "\n## The main verse\n"
@@ -32,7 +32,7 @@ def said(gloss):
 def greek(c):
     """[[word, Strong's number, plain English]] of one row of the Greek table, as the SBL edition reads. Where the editions differ, its word may stand in the next column."""
     clean = lambda w: re.sub("[¶⸀⸁⸂⸃]", "", w).strip()
-    number = lambda n: {"6063": "G1492"}.get(n, "G" + n)  # "to know" has the number 1492 in Strong's
+    number = lambda n: {"6063": "G1492", "3165": "G1473"}.get(n, "G" + n)  # as Strong's has them: "to know", and "I" with its other forms
     joined = next((x for x in c[11:] if re.fullmatch(r"G\d+", x.strip())), "") if " + " in c[3] else ""  # "no" and "longer" written as one word has a number of its own
     if "SBL" in c[5] or c[0].startswith("Mrk.1.41#04"):  # there SBL alone has "angry", against nearly every manuscript and the KJV
         return [[clean(c[1].split(" (")[0]), number(re.search(r"G0*(\d+)", joined or c[3])[1]), said(c[2])]]
@@ -48,7 +48,7 @@ def greek(c):
 @lru_cache(maxsize=None)
 def tagged():
     """Every verse as [[word, Strong's number, plain English]], by its English chapter and verse. Built once from STEPBible's tables."""
-    kept = CACHE / "tagged-3.json"  # a new name whenever the reading of the tables changes
+    kept = CACHE / "tagged-4.json"  # a new name whenever the reading of the tables changes
     if not kept.exists():
         out = {}
         for part in ("Mat-Jhn", "Act-Rev"):
@@ -169,17 +169,28 @@ def opens(refs, out, card=None):
 SECOND = {("Mark 10:45", "for"), ("Colossians 3:23", "do"), ("James 2:13", "mercy")}  # here the word is the verse's second one, and the first is another word in Greek
 
 
+def paired(meta, body):
+    """[(Strong's number, its usual English, whether the page itself matches the two)] for the key words of a day"""
+    if "full_study" not in meta:
+        return [(root(meta["scripture"], w), line, False) for w, line in zip(meta["word"].split(", "), re.findall(r"Usually translated as:\*\* (.+)", body))]
+    out, here = [], list(dict.fromkeys(n for _, v in cells(meta["scripture"]) for _, n, _ in v))
+    for head, line in re.findall(r"^- \*\*.+?\*\*(.*)\n  - \*\*Usually translated as:\*\* (.+)", body, re.M):  # each line names its root, so it is matched by that
+        ws = SCRIPT.findall(head)
+        n = next((n for n in here for w in ws if meaning(n) and bare(meaning(n)["l"]) == bare(w)), None) or root(meta["scripture"], ws[0])
+        out.append((n, line, "(" not in line))  # "(KJV)" marks a word the Greek copies differ on
+    return out
+
+
 def day(meta, body, told):
     """A devotional in the same form: its verses and words open in the sheet, and the original text and the further scriptures wait closed. told is the page as it was."""
     refs = [meta["scripture"]]
     title, top, rest = re.match(r"(.*?<blockquote[^>]*>)(.*?)(</blockquote>.*)", told, re.S).groups()
-    for i, (w, line) in enumerate(zip(meta["word"].split(", "), re.findall(r"Usually translated as:\*\* (.+)", body)), 1):
-        n = root(meta["scripture"], w)
-        for e in re.findall(r"[A-Za-z' ]+", re.sub(r"\(.*?\)", "", line)):  # the first of its usual meanings that this verse has
+    for i, (n, line, sure) in enumerate(paired(meta, body), 1):
+        for e in re.findall(r"[A-Za-z' ]+", re.sub(r"\(.*?\)", "", line) + ("," + line.removeprefix("is ") if sure else "")):  # "is Christ risen" parts the two words; the first of its usual meanings that this verse has
             before = rf"^.*?(?<!\w){e.strip()}(?!\w)" if (meta["scripture"], e.strip()) in SECOND else ""
             skip = re.match(before, top, re.I | re.S).end() if before else 0
             start, top = top[:skip], top[skip:]
-            top, hit = re.subn(rf"(?<!\w)(?<!\d\">){re.escape(e.strip())}(?!\w)(?=[^<>]*(?:<|$))", lambda m: f'<b class="k k{i}"><button class="wd" data-w="{n}">{m[0]}</button></b>', top, count=1, flags=re.I) if fits(e, n) and e.strip() else (top, 0)
+            top, hit = re.subn(rf"(?<!\w)(?<!\d\">){re.escape(e.strip())}(?!\w)(?=[^<>]*(?:<|$))", lambda m: f'<b class="k k{i}"><button class="wd" data-w="{n}">{m[0]}</button></b>', top, count=1, flags=re.I) if e.strip() and (sure or fits(e, n)) else (top, 0)
             top = start + top
             if hit:
                 break

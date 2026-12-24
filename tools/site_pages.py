@@ -181,15 +181,13 @@ def beside(prev, nxt, others="Other days", link="{}.html"):
 
 
 def day_page(meta, body, prev, nxt):
-    """(the page, what its verses and words open, or None for a full five-layer day)"""
+    """(the page, what its verses and words open)"""
     mm, dd = meta["date"].split("-")
     label = f"{int(dd)} {month_name[int(mm)]}"
-    told, data = day(meta, body, label), None
-    if "full_study" not in meta:
-        told, data = teach.day(meta, body, told)
+    told, data = teach.day(meta, body, day(meta, body, label))
     return shell(f'{meta["title"]} ({label})', told, "year.html", up="../",
-                 attrs=f' class="day{" full study" if data else ""}" data-day="{meta["date"]}"' + (f' data-study="{meta["date"]}"' if data else ""),
-                 foot=beside(prev, nxt) + (SHEET if data else ""), scene=int(mm), script=SCRIPT if data else ""), data
+                 attrs=f' class="day full study" data-day="{meta["date"]}" data-study="{meta["date"]}"',
+                 foot=beside(prev, nxt) + SHEET, scene=int(mm), script=SCRIPT), data
 
 
 def full_study(name, m, body):
@@ -217,9 +215,8 @@ def write(root, days, studies, full, collections):
     for i, (m, b) in enumerate(days.values()):
         told, data = day_page(m, b, metas[i - 1], metas[(i + 1) % len(metas)])
         (docs / "d" / f'{m["date"]}.html').write_text(told, encoding="utf-8")
-        if data:
-            meant |= data.pop("W")  # the days share one list of words, or the saved site would be three times the size
-            (docs / "d" / f'{m["date"]}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        meant |= data.pop("W")  # the days share one list of words, or the saved site would be three times the size
+        (docs / "d" / f'{m["date"]}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (docs / "d/words.json").write_text(json.dumps(dict(sorted(meant.items())), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     months, rows = "", ""

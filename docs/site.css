@@ -203,7 +203,7 @@ body:not(.day)>.scene img{object-position:38% 60%} /* the Light stands beside th
 .c-o .wd{text-decoration-color:transparent}
 .full sup{font:400 .72rem/1 var(--plain);color:var(--soft);margin-right:.3em}
 .k{font-weight:400}.k,.k .wd{color:var(--kc)}.k .wd{text-decoration:underline solid 1px!important}
-.k1{--kc:#f3cf8d}.k2{--kc:var(--b)}.k3{--kc:#a8d8ae}.k4{--kc:#efadc4}
+.k1{--kc:#f3cf8d}.k2{--kc:var(--b)}.k3{--kc:#a8d8ae}.k4{--kc:#efadc4}.k5{--kc:#c8b6f0}
 .fn{list-style:none;padding:0}
 .c-fn{list-style:none;padding:0;margin:0 0 .8rem;font-size:.95rem}.c-fn li,.fn li{margin:0}.c-fn b,.fn b{font-weight:500}
 .card details{border-top:1px solid var(--line)}.card summary{width:auto;padding:.7rem 0;min-height:46px;color:var(--ink)}
