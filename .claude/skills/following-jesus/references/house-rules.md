@@ -27,7 +27,9 @@ Taken from the CMI Master Leadership Corpus v2.1 and the choices made for this p
 - Where scholars differ, say so in one line.
 
 ## Quotes
-- On public pages quote only the 2 Minutes messages and older writers whose work is in the public domain. Do not name, quote or link the teachers in the Priest Archive there.
+- Daily pages carry two quotes: one from a teacher in the Priest Archive, one from an older writer such as Spurgeon, Murray or Kenyon. Name the speaker and link the place. They show that seasoned ministers have said the same thing.
+- Check every quote word for word against the transcript or the book before it goes in. Read the lines around it, so that it still means what the speaker meant.
+- On the Studies pages do not name, quote or link the teachers in the Priest Archive.
 - Every quote needs a source someone can open. If you cannot find the source, leave the quote out.
 - Keep quotes from living speakers under about 25 words. A short summary written for a 2 Minutes episode is labelled "published episode summary", because it is not a transcript.
 

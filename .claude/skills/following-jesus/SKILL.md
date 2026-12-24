@@ -53,9 +53,9 @@ Start from these rather than from memory, and add to them:
 
 ## Layouts
 
-**Devotional** (one page, about 350 to 450 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (3 or 4 short paragraphs), The word, How sure is this?, Quote (a public-domain writer, or none), the daily walk, Read further.
+**Devotional** (10 to 15 minutes with the walk, about 900 to 1,100 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (the setting first: who is speaking, to whom, when), The word (three words from the verse, in full), How sure is this?, What changes when you see it, Across the Scriptures (two or three passages, each with its own Greek or Hebrew word beside the English), Quote (two, checked), Where this meets you, the daily walk, Read further.
 
-**The daily walk goes on every page.** It is one path and not a set of topics, because a culture is made of the same small things done daily. After the teaching, The word, How sure is this? and the Quote, use these headings in this order:
+**The daily walk goes on every page.** It is one path and not a set of topics, because a culture is made of the same small things done daily. After the teaching and the parts above, use these headings in this order:
 
 1. `## In Christ`: how the text leads to Him, then `**Already done.**` with one sentence on what He has finished and its reference. Read that verse before you cite it.
 2. `## Receive`: one or two sentences on taking it as a gift, by the Spirit. This is not a task.
