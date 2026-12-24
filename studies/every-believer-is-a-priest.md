@@ -10,7 +10,106 @@ sure: Settled
 ---
 # Every Believer Is a Priest · 1 Peter 2:5
 
-**The belief.** Every believer is a priest. Before we bring requests, we come to minister to the Lord. Does Scripture say this?
+## What it means
+
+***Through Jesus, every believer may come near to God and bring Him an offering. Together we are His priests, and our first service is to Him.***
+
+In many churches people think that a few are close to God, and that everyone else must ask those few to pray. Peter was writing to ordinary believers. Some of them were slaves. He gave all of them the same name.
+
+> Ye also, as lively stones, are built up a spiritual house, an holy priesthood, to offer up spiritual sacrifices, acceptable to God by Jesus Christ.
+
+*1 Peter 2:5, KJV*
+
+Peter gives us two pictures, a building and a priesthood. Then he tells us what priests do.
+
+## 1. Living stones in one house
+
+"Stones" is [lithos](G3037). In the verse before this one, Peter calls Jesus the living stone, chosen by God (1 Peter 2:4). Now he uses the same name for us. We are alive because we are joined to Him.
+
+And we are being built *together*. One stone in a field is not a house. So this truth does not mean, "I do not need the church." It means that every stone has a place in the wall, and that the house has a gap if you are not there.
+
+## 2. A holy priesthood
+
+The word is [hierateuma](G2406), a whole group of priests. In the old tabernacle, only the high priest could go into the inner room, and only once a year (Hebrews 9:7). Everybody else stayed outside.
+
+But this was not all that God wanted. At Sinai He had told the whole nation, "ye shall be unto me a kingdom of priests" (Exodus 19:6). In Christ this has come true. Now we have "boldness to enter into the holiest by the blood of Jesus" (Hebrews 10:19). The curtain is open, and it is open to you.
+
+God still gives pastors and teachers, and we need them. They help God's people to grow (Ephesians 4:11-12). They do not stand between you and Him. Nobody can sell you a place near God, and nobody may rule your life by claiming to be your priest. (Appendix B)
+
+## 3. We bring offerings
+
+"To offer up" is [anapherō](G399), to carry something up to the altar. "Sacrifices" is [thysia](G2378), what is given to God. But Peter calls them *spiritual* sacrifices. No blood is needed any more. That was finished at the cross.
+
+So what do we bring? The letter to the Hebrews gives us a list:
+
+- **Praise.** "Let us offer the sacrifice of praise to God continually, that is, the fruit of our lips giving thanks to his name" (Hebrews 13:15).
+- **Kindness.** "But to do good and to communicate forget not: for with such sacrifices God is well pleased" (Hebrews 13:16). To "communicate" here means to share what we have.
+- **Ourselves.** "Present your bodies a living sacrifice" (Romans 12:1). This is your work, your strength and your time.
+
+The mechanic's hands and the mother's tired arms can be an offering, as well as the song on Sunday.
+
+## 4. To God first
+
+See the direction of the verse. The offerings go "to God". Much of our praying is about what we need. That is allowed, and Jesus taught us to ask for bread. But a priest comes in for God Himself.
+
+In Antioch some leaders "ministered to the Lord, and fasted" (Acts 13:2). Luke does not say that they were asking for a plan. They were giving God their attention. While they were doing it, the Holy Spirit spoke, and the mission to the nations began.
+
+## Jesus is the centre of it
+
+Look at the last words of the verse: "acceptable to God by Jesus Christ". Your praise does not reach God because it is beautiful. It reaches Him because of Jesus.
+
+He is our "great high priest" (Hebrews 4:14). Other priests brought an animal. He brought Himself. John says that He "loved us, and washed us from our sins in his own blood, and hath made us kings and priests unto God and his Father" (Revelation 1:5-6). He did not only open the door. He gave us work to do inside.
+
+## Someone who came to give
+
+In Bethany, a few days before Jesus died, a woman came in while He was at table. She broke a jar of very expensive perfume and poured it on His head (Mark 14:3). She did not ask Him for anything.
+
+Some people were angry, and they called it a waste. Jesus said, "Let her alone; why trouble ye her? she hath wrought a good work on me" (Mark 14:6). She held no office, and she preached no sermon. She came to give Him something, and He has made sure that we still hear about it (Mark 14:9).
+
+## How to live it
+
+1. **Give Him the first five minutes.** Leave your requests for later. *"Lord, You are faithful. You brought me through last year. Thank You."*
+2. **Keep a place and a time.** *The chair by the window, before the children wake.*
+3. **Carry three people in with you.** The high priest carried the names of the tribes on his heart (Exodus 28:29). *My brother, my neighbour, and the new man at work.*
+4. **Turn one task into an offering.** *"Lord, I am cleaning this ward for You."*
+5. **Do it with others.** *Meet one friend this week to give thanks together, for fifteen minutes.*
+
+If you feel that you have nothing to bring, bring thanks. It is the first thing on the list.
+
+## What to take away
+
+***Jesus has brought me near to God. I come first to give to Him, and I come together with His people.***
+
+Peter tells us why God did this: "that ye should shew forth the praises of him who hath called you out of darkness into his marvellous light" (1 Peter 2:9). Priests live to make Him known.
+
+**Pray:** Lord Jesus, You are my High Priest, and You have brought me in. I come first to thank You. Receive my praise, and use my day. Amen.
+
+## Appendix
+
+### A. The scriptures behind this study
+
+| Where | What it adds | In the original |
+|---|---|---|
+| Exodus 19:6 | God wanted a whole nation of priests from the beginning | **כֹּהֲנִים** (*kohanim*), priests |
+| Isaiah 61:6 | He promised it again: "Ye shall be named the Priests of the LORD" | **מְשָׁרְתֵי** (*mesharte*), those who serve |
+| Hebrews 10:19-22 | The way in is open, so "let us draw near" | **προσερχώμεθα** (*proserchōmetha*), let us come near |
+| Hebrews 13:15-16 | The sacrifices are named: praise, doing good, and sharing | **κοινωνίας** (*koinōnias*), sharing |
+| Romans 15:16 | Paul calls his preaching a priest's work. The people are the offering | **ἱερουργοῦντα** (*hierourgounta*), serving as a priest |
+| Acts 13:2 | "As they ministered to the Lord, and fasted", the Spirit spoke and the mission began | **λειτουργούντων** (*leitourgountōn*), ministering |
+| 1 Peter 2:9 | "A royal priesthood... that ye should shew forth the praises of him" | **βασίλειον** (*basileion*), royal |
+| Revelation 1:5-6 | He loved us, freed us, and made us priests to His God and Father | **ἱερεῖς** (*hiereis*), priests |
+
+### B. Questions people ask
+
+**Do I still need pastors and the church?** Yes. The word is a *priesthood*, and the picture is a *house*. One stone in a field is not a house. God gives pastors to care for the people (Ephesians 4:11-12). They do not stand between you and Him.
+
+**Does "sacrifice" mean that I must give money to be heard?** No. Jesus is the reason that you are heard. Giving is one good offering among several, and Hebrews names praise and kindness beside it. Nobody can sell you a place at the altar.
+
+**Can someone claim to be my priest and give orders for my life?** No. There is "one mediator between God and men, the man Christ Jesus" (1 Timothy 2:5). Good leaders bring you to Him.
+
+**What if I have nothing to bring?** Bring thanks. It is the first sacrifice in the list.
+
+## The main verse
 
 ### 1. Standard English translation
 
@@ -53,50 +152,3 @@ sure: Settled
 
 - **Conventional reading:** the pastor is close to God, and I ask the pastor to pray.
 - **Original-language reading:** I am one of the stones, and together we bring our offering to God through Jesus.
-
-**Christ first.** We are priests because we have "a great high priest", Jesus the Son of God (Hebrews 4:14). Look at the last words of the verse: "acceptable to God *by Jesus Christ*". Our praise does not reach God because it is good. It reaches Him because of Jesus.
-
-**Already done.** We have "boldness to enter into the holiest by the blood of Jesus" (Hebrews 10:19). The curtain is open. In the old tabernacle only the high priest went in there, and only once a year (Hebrews 9:7).
-
-## How Scripture builds it
-
-| Where | What it adds | In the original |
-|---|---|---|
-| Exodus 19:6 | God wanted a whole nation of priests from the beginning | **כֹּהֲנִים** (*kohanim*), priests |
-| Isaiah 61:6 | He promised it again: "Ye shall be named the Priests of the LORD" | **מְשָׁרְתֵי** (*mesharte*), those who serve |
-| Hebrews 10:19-22 | The way in is open, so "let us draw near" | **προσερχώμεθα** (*proserchōmetha*), let us come near |
-| Hebrews 13:15-16 | The sacrifices are named: praise, doing good, and sharing | **κοινωνίας** (*koinōnias*), sharing |
-| Romans 15:16 | Paul calls his preaching a priest's work. The people are the offering | **ἱερουργοῦντα** (*hierourgounta*), serving as a priest |
-| Acts 13:2 | "As they ministered to the Lord, and fasted", the Spirit spoke and the mission began | **λειτουργούντων** (*leitourgountōn*), ministering |
-| 1 Peter 2:9 | "A royal priesthood... that ye should shew forth the praises of him" | **βασίλειον** (*basileion*), royal |
-| Revelation 1:5-6 | He loved us, freed us, and made us priests to His God and Father | **ἱερεῖς** (*hiereis*), priests |
-
-Acts 13 is worth a second look. Luke does not say that they were asking for a plan. They were giving God their attention, and the direction came while they did it.
-
-## Weigh it
-
-**Do I still need pastors and the church?** Yes. The word is a *priesthood*, and the picture is a *house*. One stone in a field is not a house. God gives pastors to care for the people (Ephesians 4:11-12). They do not stand between you and Him.
-
-**Does "sacrifice" mean that I must give money to be heard?** No. Jesus is the reason that you are heard. Giving is one good offering among several, and Hebrews names praise and kindness beside it. Nobody can sell you a place at the altar.
-
-**Can someone claim to be my priest and give orders for my life?** No. There is "one mediator between God and men, the man Christ Jesus" (1 Timothy 2:5). Good leaders bring you to Him.
-
-**What if I have nothing to bring?** Bring thanks. It is the first sacrifice in the list.
-
-## How to live it
-
-1. **Begin with Him.** Give the first five minutes to thanks and praise. Leave your requests for later.
-2. **Keep a place and a time.** Priests had both. A chair and an hour will do.
-3. **Carry someone in.** The high priest carried the names of the tribes on his heart (Exodus 28:29). Choose three names.
-4. **Do good as an offering.** Help someone today and say quietly, "Lord, this is for You."
-5. **Do it with others.** Find one or two people, and minister to the Lord together this week.
-
-**Say:** Lord Jesus, You are my High Priest, and You have brought me in. I come first to thank You. Receive my praise, and use my day.
-
-## Result: keep the belief
-
-- **Keep:** all who belong to Christ are priests, and we come to God first for God.
-- **Add:** we are priests *together*. The word is plural in its meaning.
-- **Take care:** the sacrifice that saves was His alone. Ours are thanks.
-
-**For His glory.** Peter says why God did it: "that ye should shew forth the praises of him who hath called you out of darkness" (1 Peter 2:9). A priesthood lives to make Him known.

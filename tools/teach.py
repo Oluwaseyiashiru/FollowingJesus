@@ -52,7 +52,7 @@ def tagged():
 def meaning(n):
     e = strongs("greek" if n[0] == "G" else "hebrew").get(n)
     if e:
-        return {"l": e["lemma"], "x": e.get("translit") or e.get("xlit", ""), "s": e.get("strongs_def", "").strip(" {}"), "k": e.get("kjv_def", "").strip(),
+        return {"l": e["lemma"], "x": e.get("translit") or e.get("xlit", ""), "s": e.get("strongs_def", "").strip(" {}") or e["derivation"], "k": e.get("kjv_def", "").strip(),
                 "lang": "gr" if n[0] == "G" else "he", "n": n}
 
 
