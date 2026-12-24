@@ -67,13 +67,13 @@ def hebrew(word):
     for i, (c, m) in enumerate(cells):
         end, dot = i == len(cells) - 1, "\u05bc" in m
         v = next((VOWEL[x] for x in m if x in VOWEL), "")
-        if c == "ו" and dot and not v and "\u05b0" not in m and not before:
+        if c == "ו" and dot and not v and "\u05b0" not in m and (not before or end):
             out, before, shewa = out + "u", "u", False
             continue
         if c == "ו" and v == "o" and i and not before:
             out, before, shewa = out + "o", "o", False
             continue
-        if c == "י" and not v and not dot and "\u05b0" not in m and (before in ("i", "e") or bases[i:] == "יו"):
+        if c == "י" and not v and not dot and "\u05b0" not in m and (before in ("i", "e") or before == "a" and bases[i:] == "יו" and not cells[-1][1]):
             continue
         if c == "א" and not v:
             continue
@@ -111,6 +111,10 @@ def strongs(lang):
     return json.loads(s[s.index('{"'):s.rindex("}") + 1])
 
 
+def plain(word):
+    return re.sub("[\u0300-\u036f]", "", bare(word))
+
+
 @lru_cache(maxsize=None)
 def verse(ref):
     """[(word as written, root as scripture.py gives it)]"""
@@ -126,6 +130,7 @@ def pick(mark, refs):
     lemma = strongs("greek" if number[0] == "G" else "hebrew")[number]["lemma"]
     for ref in refs:
         hits = [w for w, root in verse(ref) if root == number or bare(root) == bare(lemma)]
+        hits = hits or [w for w, root in verse(ref) if root[0] != "H" and plain(root)[:6] == plain(lemma)[:6]]  # Strong's spells some roots with another ending or accent
         if len(hits) >= int(nth or 1):
             return re.sub(r"[^\w\u0300-\u036f\u05b0-\u05c7]", "", hits[int(nth or 1) - 1]), unicodedata.normalize("NFC", lemma)
     have = {ref: " ".join(f"{w}<{root}>" for w, root in verse(ref)) for ref in refs}
@@ -189,5 +194,5 @@ def section(meta, body):
 if __name__ == "__main__":
     # the marks are easy to get wrong by one letter, so prove the hard cases each time
     assert (greek("υἱός"), greek("ἁγία"), greek("ἄγγελος"), greek("Ἰησοῦ"), greek("εὑρίσκω")) == ("huios", "hagia", "angelos", "Iēsou", "heuriskō")
-    assert (hebrew("שָׁלוֹם"), hebrew("רוּחַ"), hebrew("דָּבָר"), hebrew("יְהוָה"), hebrew("מִצְוָה")) == ("shalom", "ruach", "davar", "YHWH", "mitsvah")
+    assert (hebrew("שָׁלוֹם"), hebrew("רוּחַ"), hebrew("דָּבָר"), hebrew("יְהוָה"), hebrew("מִצְוָה"), hebrew("יִהְיוּ"), hebrew("וְהָיוּ"), hebrew("פָּנָיו")) == ("shalom", "ruach", "davar", "YHWH", "mitsvah", "yihyu", "vehayu", "panav")
     print(fill(Path(sys.argv[1]).read_text(encoding="utf-8")), end="")
