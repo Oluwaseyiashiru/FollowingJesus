@@ -213,11 +213,14 @@ def write(root, days, studies, full, collections):
     docs = root / "docs"
     (docs / "d").mkdir(parents=True, exist_ok=True)
     metas = [m for m, _ in days.values()]
+    meant = {}
     for i, (m, b) in enumerate(days.values()):
         told, data = day_page(m, b, metas[i - 1], metas[(i + 1) % len(metas)])
         (docs / "d" / f'{m["date"]}.html').write_text(told, encoding="utf-8")
         if data:
+            meant |= data.pop("W")  # the days share one list of words, or the saved site would be three times the size
             (docs / "d" / f'{m["date"]}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (docs / "d/words.json").write_text(json.dumps(dict(sorted(meant.items())), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     months, rows = "", ""
     for mm in range(1, 13):
@@ -302,7 +305,7 @@ def write(root, days, studies, full, collections):
     (docs / ".nojekyll").touch()
 
     # what the app saves at once. The archive is saved when it is first opened
-    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*.html", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
+    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "icon*", "d/*", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
                    for f in docs.glob(g) if f.name not in ("sw.js", "files.js"))
     mark = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
     names = ["./"] + [f.relative_to(docs).as_posix() for f in files]

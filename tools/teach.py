@@ -9,6 +9,7 @@ A page in studies/ is written in three parts:
 import html
 import json
 import re
+import unicodedata
 from functools import lru_cache
 
 from original import NT, OT, REF, bare, kjv, parse, sound, strongs, words, written
@@ -28,17 +29,33 @@ def said(gloss):
     return re.sub(r"[/\s]+", "-", gloss.strip(" /")).replace("(marks-the-object)", "[object]")
 
 
+def greek(c):
+    """[[word, Strong's number, plain English]] of one row of the Greek table, as the SBL edition reads. Where the editions differ, its word may stand in the next column."""
+    clean = lambda w: re.sub("[¶⸀⸁⸂⸃]", "", w).strip()
+    number = lambda n: {"6063": "G1492"}.get(n, "G" + n)  # "to know" has the number 1492 in Strong's
+    joined = next((x for x in c[11:] if re.fullmatch(r"G\d+", x.strip())), "") if " + " in c[3] else ""  # "no" and "longer" written as one word has a number of its own
+    if "SBL" in c[5] or c[0].startswith("Mrk.1.41#04"):  # there SBL alone has "angry", against nearly every manuscript and the KJV
+        return [[clean(c[1].split(" (")[0]), number(re.search(r"G0*(\d+)", joined or c[3])[1]), said(c[2])]]
+    for other in c[6].split(" ¦ "):
+        if m := re.match(r"(.+?) \(\w+=[^)]*\)(.*?) - (G\d.*) in: .*SBL", other):
+            ws, gloss, ns = m[1].split(), m[2].split(), re.findall(r"G0*(\d+)", m[3])
+            if len(ws) == len(ns) > 1:
+                return [[clean(w), number(n), said(gloss[i] if len(gloss) == len(ws) else m[2] if not i else "")] for i, (w, n) in enumerate(zip(ws, ns))]
+            return [[clean(m[1]), number(ns[0]), said(m[2])]]
+    return []
+
+
 @lru_cache(maxsize=None)
 def tagged():
     """Every verse as [[word, Strong's number, plain English]], by its English chapter and verse. Built once from STEPBible's tables."""
-    kept = CACHE / "tagged.json"
+    kept = CACHE / "tagged-3.json"  # a new name whenever the reading of the tables changes
     if not kept.exists():
         out = {}
         for part in ("Mat-Jhn", "Act-Rev"):
             for l in fetch(STEP.format("TAGNT%20" + part, "Greek%20NT", "CC-BY")).splitlines():
                 c = l.split("\t")
-                if (m := re.match(r"(\w{3}\.\d+\.\d+)\S*#", l)) and len(c) > 5 and "SBL" in c[5]:
-                    out.setdefault(m[1], []).append([re.sub("[¶⸀⸁⸂⸃]", "", c[1].split(" (")[0]).strip(), "G" + re.match(r"G0*(\d+)", c[3])[1], said(c[2])])
+                if (m := re.match(r"(\w{3}\.\d+\.\d+)\S*#", l)) and len(c) > 6:
+                    out.setdefault(m[1], []).extend(greek(c))
         for part in ("Gen-Deu", "Jos-Est", "Job-Sng", "Isa-Mal"):
             for l in fetch(STEP.format("TAHOT%20" + part, "Hebrew%20OT", "CC%20BY")).splitlines():
                 c = l.split("\t")
@@ -65,17 +82,25 @@ def split(body):
 IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me", "came": "come", "become": "come", "now": "present", "thought": "think", "shew": "show", "would": "will", "filled": "full"}
 
 
+def root(ref, word):
+    """The Strong's number of a word of this verse. Editions may differ by an accent or a vowel point."""
+    here = [(bare(w).strip("־"), n) for _, v in cells(ref) for w, n, _ in v]
+    letters = lambda s: "".join(c for c in unicodedata.normalize("NFD", s) if c.isalpha())
+    word = bare(word).strip("־")
+    return next((n for w, n in here if w == word), None) or next(n for w, n in here if letters(w) == letters(word))
+
+
 def keys(meta, main):
     """[(the English words, the word in the original, its Strong's number)] for the coloured words of the main verse"""
     english = re.findall(r"\*\*(.+?)\*\*", re.search(r"Key words: (.+)", main)[1])
-    roots = {bare(w).strip("־"): n for v in cells(meta["scripture"]) for w, n, _ in v[1]}
-    return [(e, w, roots[bare(w).strip("־")]) for e, w in zip(english, meta["word"].split(", "), strict=True)]
+    return [(e, w, root(meta["scripture"], w)) for e, w in zip(english, meta["word"].split(", "), strict=True)]
 
 
 def cells(ref):
     """[(verse key, its words)] for every verse of a reference"""
     book, ch, vs = parse(ref)
-    return [(f"{book.replace('Psalms', 'Psalm')}.{ch}.{v}", tagged()[f"{CODES[book]}.{ch}.{v}"]) for v in vs]
+    greek_ends = lambda v: 13 if (book, ch, v) == ("2 Corinthians", 13, 14) else v  # Greek Bibles end this chapter at verse 13
+    return [(f"{book.replace('Psalms', 'Psalm')}.{ch}.{v}", tagged()[f"{CODES[book]}.{ch}.{greek_ends(v)}"]) for v in vs]
 
 
 def coloured(meta, main):
@@ -105,7 +130,7 @@ def problems(meta, body):
         out = [f"{n} is not a Strong's number" for n in re.findall(r"\]\(([GH]\d+)\)", body) if not meaning(n)]
         told, more, _ = split(body)
         return out + [f"there is no Appendix {a}" for a in re.findall(r"\(Appendix (\w)\)", told) if f"### {a}. " not in more]
-    except (KeyError, ValueError, TypeError) as e:
+    except (KeyError, ValueError, TypeError, StopIteration) as e:
         return [f"teaching: {e!r}"]
 
 
@@ -113,6 +138,10 @@ def marker(refs):
     """Turns the verses and words of a page into buttons, and adds each new verse to refs."""
     def mark(h):
         def ref(m):
+            try:
+                cells(m[0])
+            except KeyError:
+                return m[0]  # not in this Greek text, such as John 8:10
             if m[0] not in refs:
                 refs.append(m[0])
             return f'<button class="ref" data-r="{refs.index(m[0])}">{m[0]}</button>'
@@ -137,15 +166,21 @@ def opens(refs, out, card=None):
     return {"R": [{"q": r, "k": [c for c, _ in cells(r)], "w": []} for r in refs], "V": V, "N": {}, "W": dict(sorted(W.items())), "C": {"0": card} if card else {}}
 
 
+SECOND = {("Mark 10:45", "for"), ("Colossians 3:23", "do"), ("James 2:13", "mercy")}  # here the word is the verse's second one, and the first is another word in Greek
+
+
 def day(meta, body, told):
     """A devotional in the same form: its verses and words open in the sheet, and the original text and the further scriptures wait closed. told is the page as it was."""
     refs = [meta["scripture"]]
-    roots = {bare(w).strip("־"): n for v in cells(meta["scripture"]) for w, n, _ in v[1]}
     title, top, rest = re.match(r"(.*?<blockquote[^>]*>)(.*?)(</blockquote>.*)", told, re.S).groups()
     for i, (w, line) in enumerate(zip(meta["word"].split(", "), re.findall(r"Usually translated as:\*\* (.+)", body)), 1):
-        n = roots[bare(w).strip("־")]
+        n = root(meta["scripture"], w)
         for e in re.findall(r"[A-Za-z' ]+", re.sub(r"\(.*?\)", "", line)):  # the first of its usual meanings that this verse has
+            before = rf"^.*?(?<!\w){e.strip()}(?!\w)" if (meta["scripture"], e.strip()) in SECOND else ""
+            skip = re.match(before, top, re.I | re.S).end() if before else 0
+            start, top = top[:skip], top[skip:]
             top, hit = re.subn(rf"(?<!\w)(?<!\d\">){re.escape(e.strip())}(?!\w)(?=[^<>]*(?:<|$))", lambda m: f'<b class="k k{i}"><button class="wd" data-w="{n}">{m[0]}</button></b>', top, count=1, flags=re.I) if fits(e, n) and e.strip() else (top, 0)
+            top = start + top
             if hit:
                 break
     lang = "Hebrew" if parse(meta["scripture"])[0] in OT else "Greek"
@@ -211,4 +246,6 @@ if __name__ == "__main__":
         a, b = ([bare(w) for w in x] for x in ([w for _, v in cells(r) for w, _, _ in v], [w for w, _, _ in words(r)]))
         assert len(set(a) & set(b)) > .7 * len(set(b)), (r, a, b)
     assert fits("heareth", "H8085") and not fits("in Christ", "G2537") and not fits("own", "G5413") and not fits("great", "G1096")
+    assert [w[0] for _, v in cells("Matthew 20:26") for w in v][6:8] == ["ὃς", "ἂν"] and "ἐνοικοῦν" in [w[0] for _, v in cells("Romans 8:11") for w in v]  # words where the editions differ
+    assert "G3765" in [w[1] for _, v in cells("Galatians 4:7") for w in v]
     print("teach.py is sound")

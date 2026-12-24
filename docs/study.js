@@ -1,4 +1,4 @@
-// The verses and words of a full study open in a sheet. Their text is in s/<name>.json, fetched on the first tap.
+// The verses and words of a full study open in a sheet. Their text is in s/<name>.json, fetched on the first tap. A day keeps its words in d/words.json.
 const sheet = document.getElementById('sheet'), told = document.getElementById('told'), back = document.getElementById('back');
 let D, stack = [];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -56,12 +56,12 @@ async function show() {
   const it = stack.at(-1);
   back.hidden = stack.length < 2;
   if (!sheet.open) sheet.showModal();
-  if (!D) {
+  if (!D || 'w' in it && !D.W) {
     told.innerHTML = '<p id="sh-h">Opening</p>';
     try {
-      const r = await fetch(`${document.body.dataset.study}.json`);
-      if (!r.ok) throw r.status;
-      D = await r.json();
+      const get = async f => { const r = await fetch(`${f}.json`); if (!r.ok) throw r.status; return r.json(); };
+      D ??= await get(document.body.dataset.study);
+      if ('w' in it) D.W ??= await get('words'); // the days share one list of words
     } catch {
       told.innerHTML = '<p id="sh-h">This could not be opened. Check your connection, close this and try again.</p>';
       return;
