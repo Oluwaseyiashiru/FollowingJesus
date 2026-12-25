@@ -1,4 +1,4 @@
-<a href="https://oluwaseyiashiru.github.io/FollowingJesus/"><img src="docs/cover.webp" alt="Following Jesus. A company of small lights follows one Light over the real hills and lakes of Scripture, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day." width="100%"></a>
+<a href="https://oluwaseyiashiru.github.io/FollowingJesus/"><img src="docs/cover.webp" alt="Following Jesus, with Oluwaseyi Ashiru. A company of small lights follows one Light over the real hills and lakes of Scripture, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day." width="100%"></a>
 
 <h3 align="center"><a href="https://oluwaseyiashiru.github.io/FollowingJesus/">Start the journey</a></h3>
 

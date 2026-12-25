@@ -94,7 +94,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1018">
 <meta property="og:title" content="{html.escape(title)}">
-<meta property="og:image" content="https://oluwaseyiashiru.github.io/FollowingJesus/docs/cover.png?v=2">
+<meta property="og:image" content="https://oluwaseyiashiru.github.io/FollowingJesus/docs/cover.png?v=3">
 <title>{html.escape(title)}</title>
 <link rel="icon" type="image/png" href="{up}icon-192.png">
 <link rel="apple-touch-icon" href="{up}icon-180.png">
