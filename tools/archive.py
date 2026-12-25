@@ -75,6 +75,7 @@ def contents(root, collections):
     for folder, days in collections.items():
         out = site.COLLECTIONS[folder]["out"]
         ids |= {out, f"{out}-ideology", *(f"{out}-{p.stem}" for p in days)}
+    talks = {f: sorted((private / "messages" / f).glob("*.md")) for f in collections}  # one page for each message: the points, scriptures and stories
 
     notes = {}
     for p in sorted((private / "shabbat").glob("*.md")):
@@ -125,6 +126,16 @@ def contents(root, collections):
         told = site.ideology((private / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
         add(f"{out}-ideology", f"{title}: his ideology", site.opened(told, back), scene, own=out)
         more = files(title, back, scene) if title in groups else ""
+        if talks[folder]:
+            rows = ""
+            for p in talks[folder]:
+                text = p.read_text(encoding="utf-8")
+                name_, _, about = re.search(r"^# (.+)", text, re.M)[1].partition(" · ")
+                body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(name_)}</h1>", page_html(text, site.render), count=1)
+                add(f"{out}-m-{p.stem}", name_, site.opened(body, f'{back}, <a href="#{out}-messages">His messages</a>'), scene)
+                rows += row(f"{out}-m-{p.stem}", name_, about)
+            add(f"{out}-messages", "His messages, one by one", site.opened(f"<h1>His messages, one by one</h1>\n<p>The point, the scripture, the story, and what to do. {len(talks[folder])} so far.</p>\n<section><ol>{rows}</ol></section>", back), scene)
+            more += row(f"{out}-messages", "His messages, one by one", "Every point, with its scripture and its story")
         add(out, title, site.opened(f"""<h1>{title}</h1>
 <p>What he believes, drawn from his messages, and devotionals on the topics he teaches. This is an independent study. He did not write it or endorse it.</p>
 <section><ol>{row(f"{out}-ideology", "His ideology", c["about"])}{more}</ol></section>

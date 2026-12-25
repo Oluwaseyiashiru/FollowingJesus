@@ -182,6 +182,21 @@ body:not(.day)>.scene img{object-position:38% 60%} /* the Light stands beside th
 .what{width:50%}.what q{display:none}}
 .app{padding-bottom:6rem}.app p{max-width:42rem;font:400 1.1rem/1.6 var(--plain);color:var(--soft)}.app .go{color:var(--night)}
 
+/* The Path of Jesus: the land with its places, and the stops beside it */
+.path{width:min(74rem,100vw - 2*var(--edge));margin-left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem}
+.hold{max-width:30rem;margin:0 auto 2rem}
+.land{display:block;width:100%;height:auto}
+.land polyline{fill:none;stroke:#ffe2b0;stroke-opacity:.3;stroke-width:1.2;stroke-linejoin:round}.land .lit{stroke-opacity:1;stroke-width:2.5}
+.land circle{fill:#ffe2b0}.land .tap{fill:transparent}
+.land text{font:500 18px var(--plain);fill:#fff;paint-order:stroke;stroke:rgba(6,11,20,.85);stroke-width:4px;stroke-linejoin:round}
+.land a:hover text,.land .here text{fill:var(--lamp)}.land .here circle:not(.tap){fill:#fff;filter:drop-shadow(0 0 9px #ffcd78) drop-shadow(0 0 4px #ffcd78)}
+.year .stops li{display:grid;grid-template-columns:2.6rem 1fr;scroll-margin-top:1rem}.stops li::before{content:attr(value);padding-top:.95rem;color:var(--soft);font:400 1rem/1.5 var(--plain)}
+.year .stops li>*{display:block;padding:.8rem 0;line-height:1.5}.stops :is(b,li span){display:block}.stops li div b{color:var(--soft)}.stops li a b{color:var(--lamp)}
+.stops li span{color:var(--soft);font:400 .95rem/1.5 var(--plain)}.stops li:target{background:linear-gradient(90deg,rgba(243,207,141,.16),transparent)}
+.stops section:first-child{padding-top:0}
+@media(min-width:60rem){.path .hold{position:sticky;top:1rem;align-self:start;margin:0;max-width:min(100%,54svh)}}
+@media(max-width:59.99rem){.land text{font-size:21px}.path{grid-template-columns:minmax(0,1fr);gap:0}}
+
 /* A full study: each verse beside its Greek or Hebrew, and a sheet that opens verses and words */
 .full{--b:#9fc6ee}
 .full :is(.ref,.wd){padding:0;text-align:left;line-height:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}

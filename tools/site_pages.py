@@ -10,6 +10,7 @@ import archive
 import journey
 import original
 import teach
+import the_path
 
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
@@ -84,7 +85,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
     """scene is the month whose picture stands at the top of the page."""
     mark = " aria-current=true" if up else " aria-current=page"  # a page inside a section marks the section it belongs to
     nav = "".join(f'<a href="{up}{f}"{mark if f == here else ""}>{t}</a>'
-                  for f, t in (("today.html", "Today"), ("index.html", "Journey"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
+                  for f, t in (("today.html", "Today"), ("index.html", "Journey"), ("path.html", "Path of Jesus"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
     sight = f'<div class="scene"><img src="{up}places/{scene:02}.webp" alt="" width="1600" height="1000"></div>\n' if scene else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -266,6 +267,21 @@ def write(root, days, studies, full, collections):
 {"".join(f'<section class="lettered" id="{k}"><h2>{k}</h2><ol>{v}</ol></section>' for k, v in held.items())}
 <p class="quiet"><a class="go" href="archive.html">Priest Archive</a></p>"""), "studies.html", scene=7), encoding="utf-8")
 
+    path = {int(p.stem[:2]): p for p in sorted((root / "path").glob("*.md"))}
+    (docs / "path.html").write_text(shell("The Path of Jesus", opened(f"""<h1>The Path of Jesus</h1>
+<p>{len(the_path.ALL)} stops, in order, from the manger to the mountain where He was taken up. Where He was, what He did, what He said, and what it means for you now.</p>
+<div class="path"><div class="hold">{the_path.land()}</div><div class="stops">{the_path.the_list({n: p.stem for n, p in path.items()})}</div></div>
+<details><summary>How we chose the order</summary>
+<p>The Gospels do not always tell things in the same order, so some stops could stand a little earlier or later. We put the ten lepers just before Jericho, and we count two cleansings of the temple, because John tells one at the start and the others tell one at the end.</p>
+<p>Some places are certain, such as Jerusalem, Nazareth and Capernaum. Others are likely, such as Cana and Sychar. Emmaus, the high mountain and the far shore are debated. The wilderness, Samaria and Decapolis are wide areas, so the light only marks the area. Bethany and the Mount of Olives are so close to Jerusalem that they share its light.</p></details>"""), "path.html", scene=9), encoding="utf-8")
+    for n, p in path.items():
+        title, where, _, ref = the_path.ALL[n - 1]
+        told = re.sub(r"<h1>.*?</h1>", f"<h1>{title}</h1>", render(p.read_text(encoding="utf-8")), count=1)
+        told = told.replace("<h2>Where He was</h2>", f'<h2>Where He was</h2><div class="hold">{the_path.land(n, "../")}</div>', 1)
+        told = teach.tappable(opened(told, f'<a href="../path.html">The Path of Jesus</a>, stop {n}. {where}'), refs := [])
+        (docs / "path" / f"{p.stem}.html").write_text(shell(title, told, "path.html", up="../", scene=9, attrs=f' class="full study" data-study="{p.stem}"', script=SCRIPT, foot=SHEET), encoding="utf-8")
+        (docs / "path" / f"{p.stem}.json").write_text(json.dumps(teach.opens(refs, told), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
     print(archive.write(root, collections))
 
     vision = render((root / "framework/a-people-for-his-glory.md").read_text(encoding="utf-8")).replace('href="../', 'href="')
@@ -314,7 +330,7 @@ def write(root, days, studies, full, collections):
     (docs / ".nojekyll").touch()
 
     # what the app saves at once. The archive is saved when it is first opened
-    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "people.json", "journey.json", "icon*", "d/*", "s/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
+    files = sorted(f for g in ("*.html", "*.js", "*.css", "*.webmanifest", "people.json", "journey.json", "icon*", "d/*", "s/*", "path/*", "fonts/*.woff2", "hours/*", "places/*", "scene/*")
                    for f in docs.glob(g) if f.name not in ("sw.js", "files.js"))
     mark = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
     names = ["./"] + [f.relative_to(docs).as_posix() for f in files]
