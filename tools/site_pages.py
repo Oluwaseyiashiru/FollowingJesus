@@ -104,7 +104,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 </head>
 <body{attrs}>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="name" href="{up}index.html"><img src="{up}icon-192.png" alt="" width="192" height="192">Following Jesus</a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>{nav}</nav></header>
+<header class="top"><a class="name" href="{up}index.html"><img src="{up}icon-192.png" alt="" width="192" height="192"><span>Following Jesus <small>with Oluwaseyi Ashiru</small></span></a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>{nav}</nav></header>
 {sight}<main id="main">
 {body}
 </main>
