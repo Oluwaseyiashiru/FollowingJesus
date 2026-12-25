@@ -32,7 +32,7 @@ a:hover{text-decoration-thickness:2px}
 .menu{display:none;font:500 1rem/1 var(--plain);min-height:44px;padding:0 1.1rem;border:1px solid rgba(255,255,255,.7)}
 .top a{text-decoration:none;padding:.5rem 0;border-bottom:1px solid transparent}.top nav a:hover{border-color:#fff}.top [aria-current]{color:var(--lamp);border-color:var(--lamp)}
 .top .name{font:400 clamp(1.75rem,2.3vw,2.2rem)/1.1 var(--display);white-space:nowrap;display:flex;align-items:center;gap:.8rem}
-.name small{display:block;font:400 1rem/1.3 var(--plain);margin-top:.2rem}.name img{width:3.2rem;height:3.2rem;border-radius:50%}.app img{display:block;width:6rem;height:6rem;border-radius:22%;margin-bottom:1.4rem}
+.name small{display:block;font:500 .367em/1.3 var(--plain);margin-top:.35em}/* .367em ends the line under the g of Following */.name img{width:3.2rem;height:3.2rem;border-radius:50%}.app img{display:block;width:6rem;height:6rem;border-radius:22%;margin-bottom:1.4rem}
 @media (max-width:22.5em){.top{gap:.8rem}.name img{width:2.5rem;height:2.5rem}.top .name{gap:.5rem;font-size:1.5rem}}
 h1,h2,h3,h4{font-family:var(--display);font-weight:400;text-wrap:balance}
 h1{font-size:clamp(2.75rem,6.2vw,5.6rem);line-height:1;letter-spacing:-.012em;margin:0 0 1.6rem}
