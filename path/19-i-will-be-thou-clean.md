@@ -48,7 +48,7 @@ The man did not keep silent. He told everyone, and Jesus could no longer go open
 2. **Hear His answer.** Read Mark 1:41 aloud, with your own name after "I will."
 3. **Touch someone who is left alone.** Sit beside the person whom others avoid. Shake their hand. Eat with them.
 4. **Help someone to come home.** Who has been forgiven and still stands outside? Invite them this week.
-5. **Do the simple thing that He says.** The man was happy, and he did not obey. Is there a small instruction that you have passed over?
+5. **Do the simple thing that He says.** The man was healed, and he did not obey. Is there a small instruction that you have passed over?
 
 ## What to take away
 
