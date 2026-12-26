@@ -24,7 +24,7 @@ SHEET = '<dialog id="sheet" class="full" aria-labelledby="sh-h"><div class="bar2
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
 
 GROUP = "https://chat.whatsapp.com/BdHqk17eOm1FZYPqn4ug3Y"
-REGISTER = ""  # the address of the script in the private Sheet that keeps the registrations. Without it the page has no form
+REGISTER = "https://script.google.com/macros/s/AKfycbyDQewUfVSCPSVCe4go-7tWQYPIC6KwbyTgEPQSxtxWB5Mum6KvK2CjbMhcTyfno67h/exec"  # the address of the script in the private Sheet that keeps the registrations. Without it the page has no form
 
 PRIVATE = Path(__file__).resolve().parent.parent / "private/archive.json"  # says what is in the archive. Each collection is a folder with an ideology.md and topic/NN-name.md
 ARCHIVE = json.loads(PRIVATE.read_text(encoding="utf-8")) if PRIVATE.exists() else {"collections": {}, "groups": {}}
