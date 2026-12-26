@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/today.html">Today's page</a> &nbsp;&nbsp;
 <a href="MENU.md">Find a page</a> &nbsp;&nbsp;
-<a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/studies.html">Studies</a>
+<a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/studies.html">School of Scriptures</a>
 </p>
 
 > God... hath in these last days spoken unto us by his Son. *(Hebrews 1:1-2)*

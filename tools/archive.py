@@ -178,7 +178,7 @@ def write(root, collections):
 <form id="open"><label for="code">Your code</label>
 <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
 <p><button type="submit" class="go">Open the archive</button></p>
-<p id="said" role="status"></p></form>""", '<a href="studies.html">Studies</a>')
+<p id="said" role="status"></p></form>""", '<a href="studies.html">School of Scriptures</a>')
     page = site.shell("Priest Archive", f'<div id="gate">{gate}</div>\n<div id="room" tabindex="-1" hidden></div>', "studies.html", scene=9, attrs=' class="full study"', foot=site.SHEET,
                       script='<script src="study.js" defer></script><script src="archive.js" type="module"></script>')  # a module, so that its names do not meet those of study.js
     (docs / "archive.html").write_text(page.replace("aria-current=page", "aria-current=true"), encoding="utf-8")

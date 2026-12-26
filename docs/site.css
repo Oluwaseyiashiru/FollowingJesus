@@ -168,11 +168,13 @@ input[type=search]{font:inherit;color:#fff;width:100%;padding:.7rem 1rem;border:
 #places li{flex:0 0 min(17rem,74vw);scroll-snap-align:center}
 #places :is(b,small){opacity:1}#places :is(span,b,small){left:1.2rem;right:1.2rem;width:auto;text-align:left}#places span{bottom:auto;top:1.1rem;font-size:1rem;text-shadow:0 1px 10px rgba(6,11,20,.9)}#places b{font-size:2rem}
 #places img{top:-16%;height:116%}}
-@media(max-width:52rem){
-.top{padding-block:1rem 2rem}.menu{display:block}
+@media(max-width:75rem){ /* seven names need this much room on one line */
+.menu{display:block}
 #menu{display:none}
 #menu:popover-open{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.1rem;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0 var(--edge);background:rgba(8,12,20,.97);color:#fff;font:400 2.5rem/1.15 var(--display)}
-#menu .menu{position:absolute;top:1rem;right:var(--edge)}
+#menu .menu{position:absolute;top:1rem;right:var(--edge)}}
+@media(max-width:52rem){
+.top{padding-block:1rem 2rem}
 .say{top:clamp(5.6rem,14svh,9rem);bottom:auto}#say h1{font-size:clamp(2.75rem,7.6vw,4.6rem);margin-bottom:1rem}#say .w{margin-bottom:.6rem}#say .r{margin:.4rem 0 1.1rem}
 .bar{grid-template-columns:1fr auto;gap:.3rem 1rem;padding-bottom:1.1rem}.bar #hour{grid-column:1/-1;grid-row:1}.ctl{gap:.1rem}.ctl button{padding-inline:.5rem}#play{min-width:6rem;margin-right:.2rem}#clock{min-width:0;white-space:nowrap}
 #hero::after{background:linear-gradient(180deg,rgba(6,11,20,.62),rgba(6,11,20,.24) 52%,transparent 62%,rgba(6,11,20,.6))}
@@ -283,3 +285,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 .full .told>details+p{border-top:1px solid var(--line);padding-top:1.3rem}
 /* The verses of a study, each opening to its Greek or Hebrew */
 .own details{border-top:1px solid var(--line)}.own summary{width:auto;padding:.7rem 0;min-height:46px;color:var(--ink)}.own details p{font-size:inherit;margin:0 0 .7rem}.own details p:first-of-type{color:var(--lamp);font-size:1.25rem;line-height:1.7}.own details[open]{padding-bottom:.8rem}
+.retreat form p{max-width:34rem;margin:0 0 1.3rem}.retreat label{display:block;font:400 1.05rem/1.5 var(--plain);margin-bottom:.4rem}
+.retreat :is(input:not([type=checkbox]),textarea){font:400 1.1rem/1.5 var(--plain);letter-spacing:0;color:#fff;width:100%;padding:.7rem 1rem;border:1px solid rgba(255,255,255,.75);border-radius:0;background:rgba(6,11,20,.6)}.retreat input::placeholder{color:var(--soft)}
+.retreat .tick{display:flex;gap:.9rem;align-items:flex-start}.retreat .tick input{flex:none;width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--lamp)}.retreat .go{color:var(--night)}#done{padding-top:3rem}#done:focus{outline:0}
+@media(max-width:34em){.retreat :is(table,tbody,tr,td){display:block;border:0;padding:0}.retreat tr{padding:.8rem 0;border-bottom:1px solid var(--line)}.retreat td:first-child{color:var(--lamp)}}

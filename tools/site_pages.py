@@ -15,13 +15,16 @@ import the_path
 HEBREW = re.compile(r"[\u0590-\u05ff\ufb1d-\ufb4f]+(?:[\s\u0590-\u05ff\ufb1d-\ufb4f]*[\u0590-\u05ff\ufb1d-\ufb4f])?")
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+(?:[\s,.;·’\u0370-\u03ff\u1f00-\u1fff]*[\u0370-\u03ff\u1f00-\u1fff])?")
 WALK = ["In Christ", "Receive", "Meditate", "Say", "Do", "Pray", "For His glory"]
-GROUPS = ["PO", "JP", "PC", "PP", "PS"]  # the letters a study stands under on the Studies page, in this order. Without a group line it is PO
+GROUPS = ["PO", "JP", "PC", "PP", "PS"]  # the letters a study stands under on the School of Scriptures page, in this order. Without a group line it is PO
 PAGES = {"a-people-for-his-glory.md": "people.html"}
 ARCHIVED = {"building-a-country", "ministering-to-the-lord", "hebrews-4-16-grace"}  # these open only inside the Priest Archive
-STUDIES = '<a href="../studies.html">Studies</a>'
+STUDIES = '<a href="../studies.html">School of Scriptures</a>'
 SCRIPT = '<script src="../study.js" defer></script>'  # verses and words open in this sheet
 SHEET = '<dialog id="sheet" class="full" aria-labelledby="sh-h"><div class="bar2"><button type="button" id="back" hidden>Back</button><button type="button" id="shut">Close</button></div><div id="told" tabindex="-1"></div></dialog>'
 WHEN = ["evening", "evening", "as you lie down", "as you rise", "on the way", "through the day", "at the table"]
+
+GROUP = "https://chat.whatsapp.com/BdHqk17eOm1FZYPqn4ug3Y"
+REGISTER = ""  # the address of the script in the private Sheet that keeps the registrations. Without it the page has no form
 
 PRIVATE = Path(__file__).resolve().parent.parent / "private/archive.json"  # says what is in the archive. Each collection is a folder with an ideology.md and topic/NN-name.md
 ARCHIVE = json.loads(PRIVATE.read_text(encoding="utf-8")) if PRIVATE.exists() else {"collections": {}, "groups": {}}
@@ -85,7 +88,7 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
     """scene is the month whose picture stands at the top of the page."""
     mark = " aria-current=true" if up else " aria-current=page"  # a page inside a section marks the section it belongs to
     nav = "".join(f'<a href="{up}{f}"{mark if f == here else ""}>{t}</a>'
-                  for f, t in (("today.html", "Today"), ("index.html", "Journey"), ("path.html", "Path of Jesus"), ("year.html", "Find a day"), ("studies.html", "Studies"), ("people.html", "Why country")))
+                  for f, t in (("today.html", "Today"), ("index.html", "Journey"), ("path.html", "Path of Jesus"), ("year.html", "Find a day"), ("studies.html", "School of Scriptures"), ("retreat.html", "Retreat"), ("people.html", "Why country")))
     sight = f'<div class="scene"><img src="{up}places/{scene:02}.webp" alt="" width="1600" height="1000"></div>\n' if scene else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -118,6 +121,35 @@ def shell(title, body, here="", up="", attrs="", foot="", scene=0, script=""):
 def four(to):
     """The teachers side by side, each under his letters. to is the page that holds them."""
     return '<ul class="four">' + "".join(f'<li><a href="{to}#{c["out"]}"><b>{c["mark"]}</b><span>{c["name"]}</span></a></li>' for c in COLLECTIONS.values()) + "</ul>"
+
+
+def retreat():
+    """The monthly retreat. retreat.js registers people for the first edition that is not over yet."""
+    def field(i, label, kind, fill, more=""):
+        return f'<p><label for="{i}">{label}</label><input id="{i}" name="{i}" type="{kind}" autocomplete="{fill}" maxlength="120" required{more}></p>'
+    join = f'<p><a class="go" href="{GROUP}">Join the WhatsApp group</a></p>'
+    form = f"""<h2 id="register">Register</h2>
+<form id="reg" action="{REGISTER}" method="post"><p>You are registering for <span id="which">the next edition</span>.</p><input type="hidden" name="edition">
+{field("name", "Full name", "text", "name")}{field("country", "Country", "text", "country-name")}{field("state", "State or region", "text", "address-level1")}
+{field("mobile", "Mobile number, with the country code", "tel", "tel", r' placeholder="+234 803 000 0000" pattern="[+0-9 \(\)\-]{7,20}" title="Use numbers, for example +234 803 000 0000"')}{field("email", "Email", "email", "email")}
+<p><label for="why">Why do you want to join?</label><textarea id="why" name="why" rows="4" maxlength="1000" required></textarea></p>
+<p class="tick"><input id="age" name="age" value="yes" type="checkbox" required><label for="age">I am 18 or older, or my parent or guardian has agreed.</label></p>
+<p class="tick"><input id="ok" name="ok" value="yes" type="checkbox" required><label for="ok">You may keep these details and contact me about the retreat. They are not shared with anyone else, and I can ask you to delete them at any time.</label></p>
+<p><button class="go">Register</button></p><p id="say" role="status"></p></form>
+<div id="done" tabindex="-1" hidden><h2>You are registered</h2><p>Now join the WhatsApp group. The meetings take place there.</p>{join}</div>"""
+    return opened(f"""<h1>Retreat</h1>
+<p>Three days with Jesus, every month. We read His word, we pray, and we learn to follow Him together.</p>
+<div class="retreat"><h2>Following Jesus</h2>
+<p>The first edition. Monday 28 to Wednesday 30 December 2026, 12 noon and 6 pm each day (Nigerian time). Online, by live voice chat in our WhatsApp group. Your host is Oluwaseyi Ashiru.</p>
+{'<p><a class="go" href="#register">Register</a></p>' if REGISTER else join}
+<table><tbody><tr><td>Monday 28</td><td>12 noon: He calls</td><td>6 pm: We hear</td></tr>
+<tr><td>Tuesday 29</td><td>12 noon: We stay</td><td>6 pm: We lay it down</td></tr>
+<tr><td>Wednesday 30</td><td>12 noon: We walk</td><td>6 pm: We are sent</td></tr></tbody></table>
+<h2>The next editions</h2>
+<ul><li><strong>Following Jesus: January Edition.</strong> Online, Monday 25 to Wednesday 27 January 2027.</li>
+<li><strong>Following Jesus: February Edition.</strong> Online, Monday 22 to Wednesday 24 February 2027.</li>
+<li><strong>Following Jesus: March Edition.</strong> We meet in person, for a camp with fasting. The place and the dates will be here soon.</li></ul>
+{form if REGISTER else ""}</div>""")
 
 
 def opened(told, label=""):
@@ -261,7 +293,7 @@ def write(root, days, studies, full, collections):
         (docs / "s" / f"{p.stem}.html").write_text(tapped(p.stem, m, b) if "taught" in m else full_study(p.stem, m, b), encoding="utf-8")
         groups["PO"] += f'<li><a href="s/{p.stem}.html"><b>{m["title"]}</b><span>{m["about"]}. {m["scripture"]}</span></a></li>'
     held = {k: v for k, v in groups.items() if v}
-    (docs / "studies.html").write_text(shell("Studies", opened(f"""<h1>Studies</h1>
+    (docs / "studies.html").write_text(shell("School of Scriptures", opened(f"""<h1>School of Scriptures</h1>
 <p>Each one teaches a single topic, from what it means to how to live it. Tap a verse or an underlined word to see the Hebrew or Greek.</p>
 <ul class="letters">{"".join(f'<li><a href="#{k}">{k}</a></li>' for k in held)}</ul>
 {"".join(f'<section class="lettered" id="{k}"><h2>{k}</h2><ol>{v}</ol></section>' for k, v in held.items())}
@@ -289,6 +321,8 @@ def write(root, days, studies, full, collections):
     told = teach.tappable(opened(vision), refs := [])
     verses("people", refs, told)
     (docs / "people.html").write_text(shell("A people for His glory", told, "people.html", scene=12, attrs=' class="full study" data-study="people"', script=SCRIPT.replace("../", ""), foot=SHEET), encoding="utf-8")
+
+    (docs / "retreat.html").write_text(shell("Retreat", retreat(), "retreat.html", scene=3, script='<script src="retreat.js" defer></script>' if REGISTER else ""), encoding="utf-8")
 
     # today.html works out the date in the browser and opens that day's page
     (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=' data-go', scene=1), encoding="utf-8")
