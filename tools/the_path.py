@@ -1,4 +1,4 @@
-"""The Path of Jesus: every main place the Gospels take us, in order. A stop opens once path/NN-name.md is written."""
+"""The Path of Jesus: every main place the Gospels take us, in order, then where He is now and His coming again. A stop opens once path/NN-name.md is written."""
 import math
 
 # place: lat, lon, which side its name stands on (b is left and below), how sure we are of the spot
@@ -96,6 +96,24 @@ STOPS = {
         ("Lovest thou me?", "The Sea of Galilee", "Capernaum", "John 21:1-25"),
         ("Go ye", "A mountain in Galilee", "Capernaum", "Matthew 28:16-20"),
         ("Taken up", "The Mount of Olives", "Jerusalem", "Acts 1:1-12"),
+    ],
+    "He reigns now": [
+        ("He sat down", "At the right hand of God", "", "Hebrews 10:11-14"),
+        ("He ever liveth", "Before the Father, for you", "", "Hebrews 7:23-28"),
+        ("He stood for Stephen", "The heavens opened over Jerusalem", "Jerusalem", "Acts 7:54-60"),
+        ("Among the candlesticks", "In the middle of His churches", "", "Revelation 1:9-20"),
+        ("At the door", "Outside the door of Laodicea", "", "Revelation 3:14-22"),
+    ],
+    "He comes again": [
+        ("I will come again", "Promised on the Mount of Olives", "Jerusalem", "John 14:1-6"),
+        ("With a shout", "In the clouds", "", "1 Thessalonians 4:13-18"),
+        ("We shall be changed", "In our own bodies", "", "1 Corinthians 15:50-58"),
+        ("Every eye shall see Him", "The Mount of Olives", "Jerusalem", "Revelation 1:7"),
+        ("The marriage of the Lamb", "At the wedding table", "", "Revelation 19:6-9"),
+        ("King of kings", "Heaven opened", "", "Revelation 19:11-16"),
+        ("The throne of His glory", "Before all nations", "", "Matthew 25:31-46"),
+        ("All things new", "The new Jerusalem", "", "Revelation 21:1-22:5"),
+        ("Come, Lord Jesus", "On His way, and here with you", "", "Revelation 22:12-21"),
     ],
 }
 ALL = [s for part in STOPS.values() for s in part]

@@ -55,4 +55,4 @@ On the Mount of Olives, near Bethany, a sabbath day's journey from Jerusalem (Lu
 
 Luke tells of the ascension twice, at the end of his Gospel and at the beginning of Acts. The cloud is, in the Bible, a sign that God is present, and so it says more than how the weather was. Heaven is not a place somewhere above the clouds that one could fly to. When He will come again nobody knows, and He said so Himself. Do not believe anybody who names a date.
 
-This is where the path on earth ends. It goes on where you are standing. Go back to the beginning, and walk it once more with Him.
+His path does not end here. The next stops ask where He is now, what He is doing for you there, and how He is coming back.

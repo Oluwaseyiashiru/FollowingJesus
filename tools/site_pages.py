@@ -269,15 +269,16 @@ def write(root, days, studies, full, collections):
 
     path = {int(p.stem[:2]): p for p in sorted((root / "path").glob("*.md"))}
     (docs / "path.html").write_text(shell("The Path of Jesus", opened(f"""<h1>The Path of Jesus</h1>
-<p>{len(the_path.ALL)} stops, in order, from the manger to the mountain where He was taken up. Where He was, what He did, what He said, and what it means for you now.</p>
+<p>{len(the_path.ALL)} stops, in order, from the manger to the day when He makes all things new. Where He is, what He does, what He says, and what it means for you now.</p>
 <div class="path"><div class="hold">{the_path.land()}</div><div class="stops">{the_path.the_list({n: p.stem for n, p in path.items()})}</div></div>
 <details><summary>How we chose the order</summary>
 <p>The Gospels do not always tell things in the same order, so some stops could stand a little earlier or later. We put the ten lepers just before Jericho, and we count two cleansings of the temple, because John tells one at the start and the others tell one at the end.</p>
-<p>Some places are certain, such as Jerusalem, Nazareth and Capernaum. Others are likely, such as Cana and Sychar. Emmaus, the high mountain and the far shore are debated. The wilderness, Samaria and Decapolis are wide areas, so the light only marks the area. Bethany and the Mount of Olives are so close to Jerusalem that they share its light.</p></details>"""), "path.html", scene=9), encoding="utf-8")
+<p>Some places are certain, such as Jerusalem, Nazareth and Capernaum. Others are likely, such as Cana and Sychar. Emmaus, the high mountain and the far shore are debated. The wilderness, Samaria and Decapolis are wide areas, so the light only marks the area. Bethany and the Mount of Olives are so close to Jerusalem that they share its light.</p>
+<p>The last two parts tell where He is now and how He is coming back. Most of those stops have no place on the map. Christians differ about the order of the last things, so the order here is no timetable. Nobody knows the day.</p></details>"""), "path.html", scene=9), encoding="utf-8")
     for n, p in path.items():
         title, where, _, ref = the_path.ALL[n - 1]
         told = re.sub(r"<h1>.*?</h1>", f"<h1>{title}</h1>", render(p.read_text(encoding="utf-8")), count=1)
-        told = told.replace("<h2>Where He was</h2>", f'<h2>Where He was</h2><div class="hold">{the_path.land(n, "../")}</div>', 1)
+        told = re.sub("<h2>Where He (?:was|is)</h2>", lambda m: f'{m[0]}<div class="hold">{the_path.land(n, "../")}</div>', told, count=1)
         told = teach.tappable(opened(told, f'<a href="../path.html">The Path of Jesus</a>, stop {n}. {where}'), refs := [])
         (docs / "path" / f"{p.stem}.html").write_text(shell(title, told, "path.html", up="../", scene=9, attrs=f' class="full study" data-study="{p.stem}"', script=SCRIPT, foot=SHEET), encoding="utf-8")
         (docs / "path" / f"{p.stem}.json").write_text(json.dumps(teach.opens(refs, told), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
