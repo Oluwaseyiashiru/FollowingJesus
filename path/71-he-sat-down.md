@@ -54,4 +54,4 @@ At the right hand of God, the place of highest honour (Mark 16:19). David had su
 
 ## How sure is this?
 
-That Jesus is at the right hand of God stands in the Gospels, in Acts, in the letters and in Revelation. All Christians confess it. God is Spirit, and "right hand" is a picture of honour and power. We should not think of a chair above the clouds. The writer to the Hebrews himself draws the lesson from the sitting. In Hebrews 4 the rest is also a promise that is still before us.
+That Jesus is at the right hand of God stands in the Gospels, in Acts, in the letters and in Revelation. All Christians confess it. The last verses of Mark, from 16:9 on, are missing in the oldest copies, but the other books say the same. God is Spirit, and "right hand" is a picture of honour and power. We should not think of a chair above the clouds. The writer to the Hebrews himself draws the lesson from the sitting. In Hebrews 4 the rest is also a promise that is still before us.
