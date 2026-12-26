@@ -124,32 +124,33 @@ def four(to):
 
 
 def retreat():
-    """The monthly retreat. retreat.js registers people for the first edition that is not over yet."""
+    """The monthly retreat, laid out as the home page is. retreat.js registers people for the first edition that is not over yet."""
     def field(i, label, kind, fill, more=""):
         return f'<p><label for="{i}">{label}</label><input id="{i}" name="{i}" type="{kind}" autocomplete="{fill}" maxlength="120" required{more}></p>'
-    join = f'<p><a class="go" href="{GROUP}">Join the WhatsApp group</a></p>'
-    form = f"""<h2 id="register">Register</h2>
-<form id="reg" action="{REGISTER}" method="post"><p>You are registering for <span id="which">the next edition</span>.</p><input type="hidden" name="edition">
+    six = (("places/01", "Monday, 12 noon", "He calls", "Matthew 4:19"), ("hours/01", "Monday, 6 pm", "We hear", "John 10:27"),
+           ("hours/08", "Tuesday, 12 noon", "We stay", "John 15:4"), ("hours/10", "Tuesday, 6 pm", "We lay it down", "Luke 9:23"),
+           ("hours/11", "Wednesday, 12 noon", "We walk", "Galatians 5:25"), ("hours/12", "Wednesday, 6 pm", "We are sent", "John 20:21"))
+    meetings = "".join(f'<li><img src="{p}.webp" alt="" loading="lazy"><span>{when}</span><b>{name}</b><small>{ref}</small></li>' for p, when, name, ref in six)
+    return f"""<section class="say in" id="say"><p class="w" id="which">Monday 28 to Wednesday 30 December, online</p>
+<h1>Three days with Jesus</h1>
+<p class="v">Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p>
+<p><a class="go" href="#register">Register</a><span class="both">12 noon and 6 pm<br>Nigerian time</span></p></section>
+<section class="six wide" id="six"><h2>Six meetings on one road</h2>
+<p>Each one is a live voice chat in our WhatsApp group, with Oluwaseyi Ashiru.</p>
+<ol>{meetings}</ol></section>
+<section class="ahead"><img src="places/12.webp" alt="" loading="lazy"><div class="wide"><h2>Then every month</h2>
+<ol><li><b>January</b><span>25 to 27 January 2027</span><span>Online</span></li>
+<li><b>February</b><span>22 to 24 February 2027</span><span>Online</span></li>
+<li><b>March</b><span>A camp with fasting, in person</span><span>Place and dates soon</span></li></ol></div></section>
+<section class="join wide" id="register"><div><h2>Register</h2><p id="for"></p></div>
+<div><form id="reg" action="{REGISTER}" method="post"><input type="hidden" name="edition">
 {field("name", "Full name", "text", "name")}{field("country", "Country", "text", "country-name")}{field("state", "State or region", "text", "address-level1")}
-{field("mobile", "Mobile number, with the country code", "tel", "tel", r' placeholder="+234 803 000 0000" pattern="[+0-9 \(\)\-]{7,20}" title="Use numbers, for example +234 803 000 0000"')}{field("email", "Email", "email", "email")}
-<p><label for="why">Why do you want to join?</label><textarea id="why" name="why" rows="4" maxlength="1000" required></textarea></p>
+{field("mobile", "Mobile, with country code", "tel", "tel", r' placeholder="+234 803 000 0000" pattern="[+0-9 \(\)\-]{7,20}" title="Use numbers, for example +234 803 000 0000"')}{field("email", "Email", "email", "email")}
+<p><label for="why">Why do you want to join?</label><textarea id="why" name="why" rows="3" maxlength="1000" required></textarea></p>
 <p class="tick"><input id="age" name="age" value="yes" type="checkbox" required><label for="age">I am 18 or older, or my parent or guardian has agreed.</label></p>
-<p class="tick"><input id="ok" name="ok" value="yes" type="checkbox" required><label for="ok">You may keep these details and contact me about the retreat. They are not shared with anyone else, and I can ask you to delete them at any time.</label></p>
-<p><button class="go">Register</button></p><p id="say" role="status"></p></form>
-<div id="done" tabindex="-1" hidden><h2>You are registered</h2><p>Now join the WhatsApp group. The meetings take place there.</p>{join}</div>"""
-    return opened(f"""<h1>Retreat</h1>
-<p>Three days with Jesus, every month. We read His word, we pray, and we learn to follow Him together.</p>
-<div class="retreat"><h2>Following Jesus</h2>
-<p>The first edition. Monday 28 to Wednesday 30 December 2026, 12 noon and 6 pm each day (Nigerian time). Online, by live voice chat in our WhatsApp group. Your host is Oluwaseyi Ashiru.</p>
-{'<p><a class="go" href="#register">Register</a></p>' if REGISTER else join}
-<table><tbody><tr><td>Monday 28</td><td>12 noon: He calls</td><td>6 pm: We hear</td></tr>
-<tr><td>Tuesday 29</td><td>12 noon: We stay</td><td>6 pm: We lay it down</td></tr>
-<tr><td>Wednesday 30</td><td>12 noon: We walk</td><td>6 pm: We are sent</td></tr></tbody></table>
-<h2>The next editions</h2>
-<ul><li><strong>Following Jesus: January Edition.</strong> Online, Monday 25 to Wednesday 27 January 2027.</li>
-<li><strong>Following Jesus: February Edition.</strong> Online, Monday 22 to Wednesday 24 February 2027.</li>
-<li><strong>Following Jesus: March Edition.</strong> We meet in person, for a camp with fasting. The place and the dates will be here soon.</li></ul>
-{form if REGISTER else ""}</div>""")
+<p class="tick"><input id="ok" name="ok" value="yes" type="checkbox" required><label for="ok">Keep my details and contact me about the retreat. Do not share them, and delete them if I ask.</label></p>
+<p><button class="go">Register</button></p><p id="told" role="status"></p></form>
+<div id="done" tabindex="-1" hidden><h2>You are registered</h2><p>Now join the WhatsApp group. The meetings take place there.</p><p><a class="go" href="{GROUP}">Join the WhatsApp group</a></p></div></div></section>"""
 
 
 def opened(told, label=""):
@@ -322,7 +323,7 @@ def write(root, days, studies, full, collections):
     verses("people", refs, told)
     (docs / "people.html").write_text(shell("A people for His glory", told, "people.html", scene=12, attrs=' class="full study" data-study="people"', script=SCRIPT.replace("../", ""), foot=SHEET), encoding="utf-8")
 
-    (docs / "retreat.html").write_text(shell("Retreat", retreat(), "retreat.html", scene=3, script='<script src="retreat.js" defer></script>' if REGISTER else ""), encoding="utf-8")
+    (docs / "retreat.html").write_text(shell("Retreat", retreat(), "retreat.html", attrs=' class="retreat"', scene=1, script='<script src="retreat.js" defer></script>'), encoding="utf-8")
 
     # today.html works out the date in the browser and opens that day's page
     (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=' data-go', scene=1), encoding="utf-8")
