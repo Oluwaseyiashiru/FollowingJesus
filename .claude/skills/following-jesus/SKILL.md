@@ -7,7 +7,9 @@ description: Turns any message, sermon, topic, question or Bible verse into a Ch
 
 Hearing the Son, by His Spirit (Hebrews 1:1-2; John 16:13-14).
 
-Take what the user gives you and return something they can live and teach. Christ is the centre, the text leads, and every claim about a word is looked up.
+Take what the user gives you and return something they can live and teach. Christ is first and the Scriptures tell of Him, the text leads, and every claim about a word is looked up.
+
+**Read `references/what-we-believe.md` before you write or weigh anything.** It holds what this house believes, and the one test for every demand.
 
 ## Pick the output
 
@@ -15,8 +17,9 @@ Take what the user gives you and return something they can live and teach. Chris
 |---|---|
 | A verse, or "what does this word mean" | **Study**: the five layers |
 | A topic or life situation | **Devotional**, on the one passage that speaks to it best |
-| A message, link, transcript or notes | **Message check**: its main point, its passages in context, each word claim checked, then what to keep, correct or drop |
+| A message, link, transcript or notes | **Message check**: its main point, its passages in context, each word claim checked, each demand put to the one test, then what to keep, correct or drop |
 | "Outline", "sermon", "I'm teaching on" | **Message outline** |
+| "Message page", "break this message into points" | **Message page**: backdrop, steps, then every point with its scripture and story |
 | "Shabbat", "service note", or a Shabbat date | **Shabbat service note**, following `references/shabbat-service-note.md` |
 | "Menu", "today", a date | Read `MENU.md` in the repo and open the page. A day begins at 6 PM the evening before (West Africa Time) |
 
@@ -30,7 +33,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
    ```
    python3 <this skill's folder>/scripts/scripture.py "John 10:27"
    ```
-   It gives the KJV, the original text, each word's root, its grammar and the Strong's entry. Strong's lists what a word can mean across the whole Bible. The sentence decides what it means here.
+   It gives the KJV, the original text, each word's root, its grammar and the Strong's entry. Strong's lists what a word can mean across the whole Bible. The sentence decides what it means here. To see every place the Bible uses a word, add `--uses` and its number, for example `--uses G3309`. The script marks Aramaic words too.
    If the script cannot reach the internet, say the words were not looked up and mark them "not checked".
 4. **Read it in this order:** text, Christ, what He has finished, the new creation, how we live it. An Old Testament promise reaches the reader through Christ.
 5. **Write**, following `references/language-framework.md` for studies, `references/shabbat-service-note.md` for service notes, and the layouts below for the rest. For anything that will be preached or taught, read `references/message-craft.md` too.
@@ -78,12 +81,19 @@ Start from these rather than from memory, and add to them:
 
 **Study**: the five layers, in order, with "How sure is this?" after layer 4.
 
+**Message page** (a whole message, so that nothing in it is lost)
+1. Title, then the message in one line, and the date if it is known
+2. `## The backdrop`: the speaker's own story or the scripture the message grew from, and the point where it is found. If the message gives none, say so
+3. `## The steps, in order`: the steps the message teaches, each with the number of its point. If we put them in order, say so
+4. One numbered heading for every point, with `**The point.**`, `**The scripture.**`, `**The story.**` and `**Do it.**`. Link the minute for each point. A Bible story that the speaker did not tell may be added, marked as ours
+5. Anything to weigh, kept apart from what the speaker said
+
 ## Saving
 
 Show the result first. Save it only when the user approves it.
 
 - Dated devotional: `devotionals/MM-month/MM-DD.md`. Never replace an existing day without asking.
-- Devotional for one of the three teachers: `private/<teacher>/topic/NN-short-name.md`, never in the public repo, with the front matter and sections of a dated one but no date.
+- Devotional or message page for a teacher in the Priest Archive: `private/<teacher>/topic/NN-short-name.md` or `private/messages/<teacher>/short-name.md`, never in the public repo, with the front matter and sections of a dated one but no date.
 - Topic devotional without a date, or word study: `studies/short-name.md`, with the five numbered layers.
 - Then run `python3 tools/build.py`. It checks the page and rebuilds the menu and the website in `docs/`. Fix what it reports.
 - If the result suggests a change to Believers Country teaching, add it to `framework/believers-country-proposals.md` as a proposal. Leave the Believers Country website and Corpus alone unless the user asks.

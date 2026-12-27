@@ -31,3 +31,21 @@ Ask five things. What picture is it trying to change? What detail in the story d
 - Pray for the sick at once, and honour medicine. A doctor's report is information you need.
 - Leave out numbers and famous stories that nobody can trace, such as "95% of decisions are subconscious".
 - The speaker's own story stays `[your story]`.
+
+## Short steps people can use
+
+Give the ones that fit the need. Each is something a person can do today.
+
+**Pray for a sick person.** Ask what is wrong, and listen. Ask the Holy Spirit what to do. Pray in Jesus' name, in a normal voice. Give thanks for any change, and pray again if there is none. Never say that they lacked faith. Never tell them to stop treatment.
+
+**When the prayer was not answered.** Do not blame the sick person or yourself. Do not make up a reason for God. Go to Jesus alone and ask Him. Then pray for the next person.
+
+**Grieve without losing God.** Say what hurts, honestly, to God. Settle again that God is good. Give up the right to understand. Bring thanks for who He is, even with tears. Stay close to people.
+
+**Pray with a promise.** Find what God has said, and read the whole chapter around it. See how it stands in Christ. Ask for it plainly. Hold on, and leave the time and the way with the Father.
+
+**Keep a quiet place.** Choose the place and shut the door. Go there before the news and the work, at a time you can keep. Bring the Bible. Do not leave because it feels dry. We go in because the door is already open, and not to open it.
+
+**Hand over a worry.** Say it to Jesus as if He were in the room. Ask Him to take it. Thank Him that He has. When it comes back, say who has it now.
+
+**End strife at home.** Stop at the first sign of it. Take your part of the blame first, and say sorry. Forgive. Agree together. This is for quarrels. Where there is abuse, get to safety and get real help.

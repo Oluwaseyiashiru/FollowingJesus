@@ -37,6 +37,8 @@ This framework provides a repeatable, transparent structure for presenting Scrip
   * **Likely:** well supported, with some open points. Name them.
   * **Disputed:** scholars read it differently. Give both readings.
 
+* **How it is used:** *(added)* One line per key word: how many times the Bible uses it, and two or three other verses that show what it does in a sentence. Get this from `scripture.py --uses`. Usage decides the meaning. The root only shows where the word came from.
+
 ### Layer 5: Reframed Takeaway
 * **Goal:** Close the loop between assumption and clarity.
 * **Elements:** A direct side-by-side contrast:
@@ -69,6 +71,7 @@ No scripture stands in English alone. The main verse goes through all five layer
 * **`[Transliterated Word]`** (root: *`[lemma]`* — `[Original Script]`)
   * **Usually translated as:** `[Standard English word]`
   * **Also means / carries the sense of:** `[Full plain-English range and imagery]`
+  * **How it is used:** [count, and two or three other verses that show the sense]
   * **Why it matters:** [1–2 sentences contrasting the implied English tone with the original intent.]
 
 **How sure is this?** [Settled | Likely | Disputed, with the reason in one line]
@@ -77,6 +80,15 @@ No scripture stands in English alone. The main verse goes through all five layer
 * **Conventional reading:** [How it often sounds at a glance]
 * **Original-language reading:** [What the verse clearly shows]
 ```
+
+---
+
+## Aramaic
+
+* **Old Testament passages in Aramaic:** Genesis 31:47 (two words, Laban's name for the heap), Jeremiah 10:11, Daniel 2:4b to 7:28, Ezra 4:8 to 6:18, and Ezra 7:12-26. The script labels these words ARAMAIC. Tag the study "Aramaic".
+* **Aramaic words inside the Greek New Testament:** *Talitha koum* (Mark 5:41), *Ephphatha* (Mark 7:34), *Abba* (Mark 14:36; Romans 8:15; Galatians 4:6), *Eloi, lema sabachthani* (Mark 15:34), *Marana tha* (1 Corinthians 16:22), *Rabbouni* (John 20:16), *mamōnas* (Matthew 6:24). Tag the study "Greek, with an Aramaic word" and lead with the Bible's own translation, where it gives one.
+* **Everything else in the New Testament is Greek.** Jesus very likely taught in Aramaic, but the words we have are the Greek ones. The Peshitta is a later Syriac translation. Do not present it, or a guess at "what Jesus said in Aramaic", as the original text.
+* **Do not add Aramaic to a message that has none.** If the user wants all three languages, choose supporting verses that really are in each language, such as Daniel 2:20-22 for wisdom or Daniel 3:17-18 for trust.
 
 ---
 
