@@ -142,7 +142,7 @@ def contents(root, collections):
 {"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in topics.items())}""", prefix), scene)
     add("home", "Priest Archive", site.opened(f"""<h1>Priest Archive</h1>
 <p>The teachers, the blueprints and the finished messages.</p>
-<section><h2>The four teachers</h2>{site.four("")}<ol>{files("The four together", prefix, 7)}</ol></section>{home}"""), 9)
+<section><h2>The teachers</h2>{site.four("")}<ol>{files("The four together", prefix, 7)}</ol></section>{home}"""), 9)
     clash = ids & {i for p in pages.values() for i in re.findall(r' id="([^"]+)"', p["html"])}
     if clash:
         raise SystemExit(f"These sections have the same name as an archive page: {clash}")
