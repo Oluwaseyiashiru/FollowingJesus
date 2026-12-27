@@ -139,7 +139,7 @@ def retreat():
 <p>Each one is a live voice chat in our WhatsApp group, with Oluwaseyi Ashiru.</p>
 <ol>{meetings}</ol></section>
 <section class="ahead"><img src="places/12.webp" alt="" loading="lazy"><div class="wide"><h2>Then every month</h2>
-<ol><li><b>January</b><span>25 to 27 January 2027</span><span>Online</span></li>
+<ol><li><b>January</b><span>In His Steps, 25 to 27 January 2027</span><span>Online</span></li>
 <li><b>February</b><span>22 to 24 February 2027</span><span>Online</span></li>
 <li><b>March</b><span>A camp with fasting, in person</span><span>Place and dates soon</span></li></ol></div></section>
 <section class="join wide" id="register"><div><h2>Register</h2><p id="for"></p></div>
