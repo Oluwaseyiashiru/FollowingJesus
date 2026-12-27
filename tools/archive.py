@@ -111,7 +111,7 @@ def contents(root, collections):
             rows += row(q, theme, f"From Shabbat To Shabbat. {len(held)} service notes, by date and by topic")
         home += f"<section><h2>Shabbat services</h2><ol>{rows}</ol></section>"
 
-    for group in ("Blueprints", "Balanced messages"):
+    for group in ("Blueprints", "Balanced messages", *(g for g in groups if g.startswith("Retreat"))):
         home += f"<section><h2>{group}</h2><ol>{files(group, prefix, 9)}</ol></section>"
     for folder, days in collections.items():
         c = site.COLLECTIONS[folder]
