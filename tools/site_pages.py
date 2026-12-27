@@ -161,7 +161,7 @@ def opened(told, label=""):
     return f'<div class="dusk">\n{label}{h1}\n{verse}{ref}{lead}</div>\n<div class="w told year">{rest}</div>'
 
 
-def ideology(text, days, videos):
+def ideology(text, days, videos, noun="videos"):
     """The long study of one teacher: links to its parts, his devotionals under their topics, and every video listed at the end.
     days maps a topic to its list items."""
     told, parts = render(text), ""
@@ -173,7 +173,7 @@ def ideology(text, days, videos):
             told = re.sub(rf'(<h2 id="{at}">.*?)(?=\n<h2>|\Z)', lambda m: f'{m[1]}\n<section><h3>Devotionals</h3><ol>{"".join(days[head])}</ol></section>', told, count=1, flags=re.S)
     told = told.replace("<h2 ", f'<ul class="months parts">{parts}</ul>\n<h2 ', 1)
     if videos:
-        told += f"<details><summary>All {len(videos):,} videos</summary><ul>" + "".join(
+        told += f"<details><summary>All {len(videos):,} {noun}</summary><ul>" + "".join(
             f'<li><a href="{v["link"]}">{html.escape(v["title"])}</a> <small>{html.escape(", ".join(filter(None, (v["channel"], v["length"], v["note"]))))}</small></li>' for v in videos) + "</ul></details>"
     return told
 

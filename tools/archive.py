@@ -123,7 +123,7 @@ def contents(root, collections):
             add(f"{out}-{p.stem}", m["title"], teach.day(m, b, site.day(m, b, f"{back}, {site.topic(p)}"), refs) + foot, scene, True)
             topics.setdefault(site.topic(p), []).append(row(f"{out}-{p.stem}", m["title"], m["scripture"]))
         videos = list(csv.DictReader((private / c["videos"]).read_text(encoding="utf-8").splitlines())) if "videos" in c else []
-        told = site.ideology((private / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos)
+        told = site.ideology((private / folder / "ideology.md").read_text(encoding="utf-8"), topics, videos, c.get("list", "videos"))
         add(f"{out}-ideology", f"{title}: his ideology", site.opened(told, back), scene, own=out)
         more = files(title, back, scene) if title in groups else ""
         if talks[folder]:
