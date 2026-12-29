@@ -303,3 +303,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid rg
 .join .tick{display:flex;gap:.9rem;align-items:flex-start}.join .tick label{margin:0}.join .tick input{flex:none;width:1.5rem;height:1.5rem;margin:0;accent-color:var(--lamp)}.join .go{color:var(--night)}#done:focus{outline:0}
 @media(max-width:60rem){.six ol{grid-template-columns:repeat(3,1fr)}.six li{height:min(22rem,60svh)}.join{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:40rem){#reg p:nth-of-type(n+4):nth-of-type(-n+5){grid-column:1/-1!important}.retreat>.scene img{object-position:66% 60%!important}.retreat #say{justify-content:flex-start;padding-top:7rem}.six ol{grid-template-columns:1fr 1fr}.six li{height:16rem;padding:1rem}.six span{top:.9rem;left:1rem;font-size:.95rem}.ahead ol{grid-template-columns:1fr;gap:2.6rem;margin-top:2.6rem;padding-left:0;background:radial-gradient(circle,#ffe2b0 1.5px,transparent 2px) 0 0/14px 14px repeat-y}.ahead li{padding:0 0 0 2.6rem}.ahead li::before{top:.8rem}}
+/* The vision, and the road from "Come and see" to "with me where I am" */
+.vision{padding-block:5rem 6rem}.vision h2{font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.05;margin-bottom:2rem}
+.aims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:2rem 4rem}
+.aims p{margin:0;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.4;text-wrap:pretty}.aims b{display:block;font:400 1rem/1.6 var(--plain);color:var(--lamp);margin-bottom:.4rem}
+.walk{list-style:none;margin:3.5rem 0 2.5rem;padding:0;border-bottom:1px solid var(--line)}
+.walk li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 9rem;gap:.2rem 2rem;align-items:baseline;margin:0;padding:1.1rem 0;border-top:1px solid var(--line)}
+.walk q{font:400 clamp(1.5rem,2.6vw,2.1rem)/1.15 var(--display)}.walk span,.grows{font:400 1.05rem/1.6 var(--plain);color:var(--soft)}.walk small{font-size:1rem}.grows{max-width:42rem;margin:0}
+@media(max-width:44em){.walk li{grid-template-columns:1fr}}

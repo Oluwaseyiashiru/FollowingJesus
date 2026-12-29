@@ -14,6 +14,26 @@ He said "Follow me", and people got up and walked. This is a road for doing the 
 
 We want to become a people for His glory and a people for His dealings. That is why this work says "country". By extension it is what we mean by kingdom: a King, with a people who are glad to live under Him. [Read why we say country](framework/a-people-for-his-glory.md).
 
+## Vision and mission
+
+**Vision.** A family of sons and daughters in whom the Father sees His Son.
+
+**Mission.** We walk with people from "Come and see" to "so send I you", hearing Jesus in the Scriptures by His Spirit, until Christ is formed in us.
+
+**In one line.** He increases. (John 3:30)
+
+| | What He says | What changes |
+|---|---|---|
+| 1 | "Come and see" (John 1:39) | I stop looking on from far away |
+| 2 | "Follow me, and I will make you" (Matthew 4:19) | He leads, and He does the making |
+| 3 | "Abide in me" (John 15:4) | I stop trying to bear fruit by myself |
+| 4 | "I have called you friends" (John 15:15) | He tells me what He heard from His Father |
+| 5 | "My Father, and your Father" (John 20:17) | After the cross, I am family |
+| 6 | "So send I you" (John 20:21) | I go to others as He came to me |
+| 7 | "With me where I am" (John 17:24) | I see His glory, and I am like Him |
+
+What never grows is how much the Father loves you, or how much you are His child. That was given whole on the first day. What grows is how much of His Son can be seen in you (Romans 8:29).
+
 ## Two journeys
 
 **One day, round the clock.** Our day starts at 6 PM, so the road starts at sunset. It passes twelve moments in Scripture, most of them at the hour the Bible gives.

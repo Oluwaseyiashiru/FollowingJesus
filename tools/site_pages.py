@@ -123,6 +123,25 @@ def four(to):
     return '<ul class="four">' + "".join(f'<li><a href="{to}#{c["out"]}"><b>{c["mark"]}</b><span>{c["name"]}</span></a></li>' for c in COLLECTIONS.values()) + "</ul>"
 
 
+# what He says, the verse, and what changes. The order is ours and the words are His
+STEPS = (("Come and see", "John 1:39", "I stop looking on from far away."), ("Follow me, and I will make you", "Matthew 4:19", "He leads, and He does the making."),
+        ("Abide in me", "John 15:4", "I stop trying to bear fruit by myself."), ("I have called you friends", "John 15:15", "He tells me what He heard from His Father."),
+        ("My Father, and your Father", "John 20:17", "After the cross, I am family."), ("So send I you", "John 20:21", "I go to others as He came to me."),
+        ("With me where I am", "John 17:24", "I see His glory, and I am like Him."))
+
+
+def aims():
+    """Why this work exists, and the road the Father has in mind. It stands on the home page."""
+    steps = "".join(f"<li><q>{said}</q><span>{what}</span><small>{ref}</small></li>" for said, ref, what in STEPS)
+    return f"""<section class="wide vision full" id="vision">
+<h2>He increases</h2>
+<div class="aims"><p><b>Our vision</b>A family of sons and daughters in whom the Father sees His Son.</p>
+<p><b>Our mission</b>We walk with people from “Come and see” to “so send I you”, hearing Jesus in the Scriptures by His Spirit, until Christ is formed in us.</p></div>
+<ol class="walk">{steps}</ol>
+<p class="grows">What never grows is how much the Father loves you, or how much you are His child. That was given whole on the first day. What grows is how much of His Son can be seen in you (Romans 8:29).</p>
+</section>"""
+
+
 def retreat():
     """The monthly retreat, laid out as the home page is. retreat.js registers people for the first edition that is not over yet."""
     def field(i, label, kind, fill, more=""):
@@ -331,7 +350,8 @@ def write(root, days, studies, full, collections):
     refs = ["Matthew 4:19"]  # the opening verse, then the hours in their order: road.js counts on it
     refs += [r for r in re.findall(r'data-r="([^"]+)"', journey.day_list(html.escape))]
     road = teach.tappable(journey.year_road(metas), refs)
-    verses("journey", refs, road)
+    aim = teach.tappable(aims(), refs)
+    verses("journey", refs, road + aim)
     (docs / "index.html").write_text(shell("Following Jesus", f"""<section id="hero">
 <canvas id="gl" role="img" aria-label="A flight over the real hills and lakes of Scripture. A company of small lights follows one Light along the road, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day."></canvas><canvas id="ov" aria-hidden="true"></canvas>
 <div class="say"><div id="say"><p class="w"></p><h1>Follow me</h1><p class="v">And he saith unto them, Follow me, and I will make you fishers of men.</p><p class="r full"><button type="button" class="ref" data-r="0">Matthew 4:19</button></p></div>
@@ -339,6 +359,7 @@ def write(root, days, studies, full, collections):
 <div class="bar"><div class="ctl"><button type="button" id="play" aria-pressed="false">Walk on</button><button type="button" id="prev" aria-label="Back to the last place">Back</button><button type="button" id="next" aria-label="Next place">Next</button></div>
 <input id="hour" type="range" min="0" max="1439" value="0" aria-label="Hour of the day"><span id="clock"></span></div>
 </section>
+{aim}
 <section class="places">
 <div class="wide"><h2>One day with Him</h2>
 <p>Our day starts in the evening, as it does in Genesis. Choose an hour to go there.</p></div>
