@@ -20,10 +20,12 @@ self.addEventListener("activate", (e) => e.waitUntil(clients.claim()));
 self.addEventListener("fetch", (e) => {
   const { request: req } = e;
   if (req.method !== "GET" || !req.url.startsWith(registration.scope)) return;
-  const net = fetch(req).then((res) => {
+  const get = () => fetch(req).then((res) => {
     if (res.status === 200) e.waitUntil(save(req, res.clone()).catch(() => {})); // a full phone must not stop the page
     return res;
   });
+  if (req.url.includes("/locked/")) return e.respondWith(caches.match(req, { cacheName: NAME }).then((old) => old || get())); // named by content, so a saved one is never out of date
+  const net = get();
   e.respondWith((async () => {
     const old = await caches.match(req, { cacheName: NAME, ignoreSearch: true });
     if (old) return Promise.race([net.catch(() => old), new Promise((done) => setTimeout(done, 3000, old))]);

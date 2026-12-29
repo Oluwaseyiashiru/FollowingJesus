@@ -4,7 +4,7 @@ The studies live in a private repo. Clone it into a folder named private (git ig
 The code is never stored in the repo. Put it in the ARCHIVE_CODE environment variable, or in a file named
 .archive-code (git ignores it), then run tools/build.py. Without the code or the private folder, the locked page is left as it is.
 """
-import base64, csv, gzip, html, json, os, re
+import base64, csv, gzip, hashlib, html, json, os, re
 from datetime import date
 from pathlib import Path
 
@@ -149,30 +149,81 @@ def contents(root, collections):
     opens = teach.opens(refs, "".join(p["html"] for p in pages.values()))
     for r in opens["R"]:
         r["q"] += ", KJV"  # some notes quote another translation
-    return json.dumps(dict(pages=pages, opens=opens), ensure_ascii=False)
+    return pages, opens
 
 
 def key(c, salt):
-    import hashlib
     return hashlib.pbkdf2_hmac("sha256", c.encode(), salt, ROUNDS)
 
 
 def unlock(c, box):
+    """The first page and the list of pieces. The private repo's rebuild button checks the code with this."""
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    raw = {k: base64.b64decode(box[k]) for k in ("salt", "iv", "data")}
+    raw = {k: base64.b64decode(v) for k, v in box.items()}
     return AESGCM(key(c, raw["salt"])).decrypt(raw["iv"], raw["data"], None)
 
 
-def lock(c, text):
-    """Locked bytes do not shrink, so the text is made small first."""
+def parts(pages, opens, size=400_000):
+    """The archive in small pieces, so that a page opens without waiting for the rest: ({page id: its piece}, {Bible book, or G or H for the words: its piece}, the pieces)."""
+    out, where, books = [], {}, {}
+    room = size
+    for i, p in pages.items():
+        if room >= size:
+            out.append(dict(pages={}, R={}))
+            room = 0
+        out[-1]["pages"][i], where[i] = p, len(out) - 1
+        out[-1]["R"].update({r: opens["R"][int(r)] for r in re.findall(r'data-r="(\d+)"', p["html"])})
+        room += len(p["html"])
+    for name, first in (("V", lambda k: k.split(".")[0]), ("W", lambda k: k[0])):
+        for k, v in opens[name].items():
+            if first(k) not in books:
+                books[first(k)] = len(out)
+                out.append({name: {}})
+            out[books[first(k)]][name][k] = v
+    return where, books, out
+
+
+def lock(root, c, pages, opens):
+    """Writes docs/archive.json, which holds the first page and the list of pieces, and the pieces in docs/locked. A piece is named by its content, and one that has not changed is left alone."""
+    from cryptography.exceptions import InvalidTag
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    salt, iv = os.urandom(16), os.urandom(12)
-    data = AESGCM(key(c, salt)).encrypt(iv, gzip.compress(text.encode(), mtime=0), None)
-    return {k: base64.b64encode(v).decode() for k, v in (("salt", salt), ("iv", iv), ("data", data))}
+    store, folder = root / "docs/archive.json", root / "docs/locked"
+    folder.mkdir(exist_ok=True)
+    salt, was, have = os.urandom(16), None, {}
+    if store.exists():
+        box = json.loads(store.read_text())
+        try:
+            was, old_salt = gzip.decompress(unlock(c, box)), base64.b64decode(box["salt"])
+            old = AESGCM(key(c, old_salt))
+            have = {gzip.decompress(old.decrypt(b[:12], b[12:], None)): f.name for f in folder.glob("*.bin") for b in [f.read_bytes()]}
+            salt = old_salt
+        except InvalidTag:
+            was, have = None, {}
+            print("Note: this is a new code. The old one will stop working.")
+    safe, names = AESGCM(key(c, salt)), []
+    plain = lambda data: json.dumps(data, ensure_ascii=False).encode()
+    small = lambda text: gzip.compress(text, mtime=0)  # locked bytes do not shrink, so this comes first
+    where, books, out = parts({i: p for i, p in pages.items() if i != "home"}, opens)
+    for text in map(plain, out):
+        if text not in have:
+            iv = os.urandom(12)
+            data = iv + safe.encrypt(iv, small(text), None)
+            have[text] = hashlib.sha256(data).hexdigest()[:16] + ".bin"
+            (folder / have[text]).write_bytes(data)
+        names.append(have[text])
+    for f in folder.glob("*.bin"):
+        if f.name not in names:
+            f.unlink()
+    text = plain(dict(home=pages["home"], where=where, books=books, parts=names))
+    if text == was:
+        return False
+    iv = os.urandom(12)
+    store.write_text(json.dumps({k: base64.b64encode(v).decode() for k, v in (("salt", salt), ("iv", iv), ("data", safe.encrypt(iv, small(text), None)))}), encoding="utf-8")
+    return True
 
 
 def write(root, collections):
-    docs, store = root / "docs", root / "docs/archive.json"
+    docs = root / "docs"
     gate = site.opened("""<h1>Priest Archive</h1>
 <p>This page is locked. Enter the code to open it.</p>
 <form id="open"><label for="code">Your code</label>
@@ -187,13 +238,4 @@ def write(root, collections):
     c = code(root)
     if not c:
         return "The archive code was not given, so the locked archive was left as it was."
-    text = contents(root, collections)
-    if store.exists():
-        from cryptography.exceptions import InvalidTag
-        try:
-            if unlock(c, json.loads(store.read_text())) == gzip.compress(text.encode(), mtime=0):
-                return "The archive has not changed."
-        except InvalidTag:
-            print("Note: this is a new code. The old one will stop working.")
-    store.write_text(json.dumps(lock(c, text)), encoding="utf-8")
-    return "The archive was locked with your code."
+    return "The archive was locked with your code." if lock(root, c, *contents(root, collections)) else "The archive has not changed."

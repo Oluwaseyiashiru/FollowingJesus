@@ -56,12 +56,14 @@ async function show() {
   const it = stack.at(-1);
   back.hidden = stack.length < 2;
   if (!sheet.open) sheet.showModal();
-  if (!D || 'w' in it && !D.W) {
+  const wait = D?.need?.(it); // the archive brings its verses and words in pieces
+  if (!D || wait || 'w' in it && !D.W) {
     told.innerHTML = '<p id="sh-h">Opening</p>';
     try {
       const get = async f => { const r = await fetch(`${f}.json`); if (!r.ok) throw r.status; return r.json(); };
       D ??= await get(document.body.dataset.study);
       if ('w' in it) D.W ??= await get('words'); // the days share one list of words
+      await wait;
     } catch {
       told.innerHTML = '<p id="sh-h">This could not be opened. Check your connection, close this and try again.</p>';
       return;
