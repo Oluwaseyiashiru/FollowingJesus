@@ -46,9 +46,9 @@ This is where we must be honest and careful.
 
 We can say that God is good, all the time. "Thou art good, and doest good" (Psalm 119:68). His gifts are good, and He does not change (James 1:17).
 
-We cannot say that God has never used sickness. The Bible tells of a few times when He did so in judgment or to correct people, and in Corinth it was an apostle who told them the reason (1 Corinthians 11:30-32). We have no such word about our neighbour in the hospital. So we must never say to a sick person, "God is teaching you a lesson."
+We cannot say that God has never used sickness. The Bible tells of a few times when He did so in judgment or to correct people, and in Corinth it was an apostle who told them the reason (1 Corinthians 11:30-32). Even there He was rescuing them, so that they "should not be condemned with the world". We have no such word about our neighbour in the hospital. So we must never say to a sick person, "God is teaching you a lesson."
 
-And very often we must say, "I do not know." Job's friends were sure that they knew why he suffered. God told them that they were wrong (Job 42:7). When the disciples asked whose sin had made a man blind, Jesus said that it was nobody's (John 9:3). We live in a world where bodies break, and all creation is groaning (Romans 8:22). (Appendix B)
+And very often we must say, "I do not know." Job's friends were sure that they knew why he suffered. God told them that they were wrong (Job 42:7). He Himself said that Job was struck "without cause" (Job 2:3). When the disciples asked whose sin had made a man blind, Jesus said that it was nobody's (John 9:3). We live in a world where bodies break, and all creation is groaning (Romans 8:22). It will not always be so. Where Christ reigns fully there is no sickness at all, and no more pain (Revelation 21:4). (Appendix B)
 
 ## Jesus is the centre of it
 

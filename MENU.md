@@ -2,7 +2,7 @@
 
 *Built by `tools/build.py`. Do not edit by hand.*
 
-**366 of 366 days written · 56 separate studies**
+**366 of 366 days written · 57 separate studies**
 
 [By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · [By Scripture](#by-scripture) · [Word studies](#word-studies)
 
@@ -575,6 +575,7 @@
 - **intercession of Jesus:** [I Have Prayed for You](devotionals/08-august/08-29.md)
 - **invitation:** [Come](devotionals/12-december/12-30.md)
 - **Jesus:** [Doing Good](devotionals/06-june/06-29.md) · [Come Away and Rest](devotionals/10-october/10-26.md) · [Look at Jesus](devotionals/12-december/12-02.md) · [Someone at the Door](devotionals/12-december/12-19.md) · [Little Bethlehem](devotionals/12-december/12-20.md) · [God with Us](devotionals/12-december/12-21.md) · [Unto You](devotionals/12-december/12-24.md) · [The Gift Beyond Words](devotionals/12-december/12-25.md) · [Come](devotionals/12-december/12-30.md) · [The Word Became Flesh](studies/the-word-became-flesh.md)
+- **Job:** [Without a Cause](studies/without-a-cause.md)
 - **joy:** [God Is Singing](devotionals/05-may/05-23.md) · [What the Kingdom Is Made Of](devotionals/06-june/06-24.md) · [I Ate Them](devotionals/07-july/07-22.md) · [A Cheerful Giver](devotionals/10-october/10-12.md) · [Happier to Give](devotionals/10-october/10-27.md) · [If One Suffers](devotionals/11-november/11-20.md) · [Look at Jesus](devotionals/12-december/12-02.md) · [Count It Joy](devotionals/12-december/12-08.md) · [Joy Goes First](devotionals/12-december/12-09.md) · [The God of Hope](devotionals/12-december/12-10.md) · [Morning Is Coming](devotionals/12-december/12-16.md) · [The Joy of the Lord](devotionals/12-december/12-17.md) · [Mercy](studies/mercy.md) · [The Joy of the Lord](studies/the-joy-of-the-lord.md)
 - **judgement:** [Mercy Has the Last Word](devotionals/11-november/11-12.md)
 - **justice:** [What Does He Want?](devotionals/09-september/09-20.md) · [Remember the Poor](devotionals/11-november/11-10.md) · [The Fast That He Chose](devotionals/11-november/11-25.md) · [Open Your Mouth](devotionals/11-november/11-26.md)
@@ -665,6 +666,7 @@
 - **righteousness of God:** [The Mercy Seat](devotionals/03-march/03-21.md)
 - **safety:** [The Open Door](devotionals/02-february/02-08.md)
 - **salvation:** [His Name Is His Work](devotionals/02-february/02-05.md) · [Looking for You](devotionals/02-february/02-16.md) · [Unto You](devotionals/12-december/12-24.md) · [Look at the Cross](studies/look-at-the-cross.md) · [Saved and Made Whole](studies/saved-and-made-whole.md)
+- **Satan:** [Without a Cause](studies/without-a-cause.md)
 - **satisfaction:** [Bread for Today](devotionals/02-february/02-06.md)
 - **Scripture:** [God Has Spoken in a Son](devotionals/01-january/01-01.md) · [Say It Under Your Breath](devotionals/01-january/01-05.md) · [The Small Light](devotionals/01-january/01-13.md) · [Faith Comes from the Message Heard](devotionals/01-january/01-14.md) · [Do It Before It Fades](devotionals/01-january/01-16.md) · [Make Your Home in His Word](devotionals/01-january/01-23.md) · [He Will Remind You](devotionals/01-january/01-27.md) · [The Scriptures Point to a Person](devotionals/01-january/01-28.md) · [A Lamp for My Feet](devotionals/01-january/01-29.md) · [Hearts on Fire](devotionals/01-january/01-31.md) · [Murmuring in the Morning](devotionals/07-july/07-06.md) · [A Straight Furrow](devotionals/07-july/07-20.md) · [I Ate Them](devotionals/07-july/07-22.md) · [Hidden Treasure](devotionals/07-july/07-23.md) · [Day and Night in the Word](studies/day-and-night-in-the-word.md)
 - **seasons:** [A Season for It](devotionals/09-september/09-27.md)
@@ -694,7 +696,7 @@
 - **spiritual gifts:** [Talking to God in His language](studies/tongues.md)
 - **stewardship:** [Small Things](devotionals/09-september/09-24.md) · [Speak Well of Your Five Loaves](devotionals/10-october/10-04.md) · [Passing It On](devotionals/10-october/10-20.md) · [Start With What You Have](studies/start-with-what-you-have.md)
 - **strength:** [Eagles, Runners, Walkers](devotionals/09-september/09-29.md) · [The Joy of the Lord](devotionals/12-december/12-17.md) · [The Joy of the Lord](studies/the-joy-of-the-lord.md)
-- **suffering:** [Heirs Together](devotionals/05-may/05-09.md) · [More Than Conquerors](devotionals/07-july/07-21.md) · [Songs at Midnight](devotionals/08-august/08-24.md) · [Planted](devotionals/12-december/12-03.md) · [A Weight of Glory](devotionals/12-december/12-05.md) · [Not Worth Comparing](devotionals/12-december/12-06.md) · [What Trouble Makes](devotionals/12-december/12-07.md) · [He Will Do It Himself](devotionals/12-december/12-12.md) · [All Things Together](devotionals/12-december/12-14.md) · [Through the Waters](devotionals/12-december/12-15.md) · [God Is Good](studies/god-is-good.md) · [Meant for Good](studies/meant-for-good.md)
+- **suffering:** [Heirs Together](devotionals/05-may/05-09.md) · [More Than Conquerors](devotionals/07-july/07-21.md) · [Songs at Midnight](devotionals/08-august/08-24.md) · [Planted](devotionals/12-december/12-03.md) · [A Weight of Glory](devotionals/12-december/12-05.md) · [Not Worth Comparing](devotionals/12-december/12-06.md) · [What Trouble Makes](devotionals/12-december/12-07.md) · [He Will Do It Himself](devotionals/12-december/12-12.md) · [All Things Together](devotionals/12-december/12-14.md) · [Through the Waters](devotionals/12-december/12-15.md) · [God Is Good](studies/god-is-good.md) · [Meant for Good](studies/meant-for-good.md) · [Without a Cause](studies/without-a-cause.md)
 - **summons:** [Summons, When the Lord Calls You to Himself](studies/summons.md)
 - **surrender:** [His Word, Not My Wish](devotionals/01-january/01-18.md) · [Not What I Will](devotionals/03-march/03-01.md) · [Surrender Comes First](studies/surrender-comes-first.md)
 - **teaching:** [He Teaches You](devotionals/06-june/06-27.md)
@@ -702,6 +704,8 @@
 - **thanksgiving:** [Build the Altar First](devotionals/08-august/08-02.md) · [Keep At It, Keep Awake](devotionals/08-august/08-16.md) · [Come In with Thanks](devotionals/08-august/08-20.md) · [Speak Well of Your Five Loaves](devotionals/10-october/10-04.md) · [The Gift Beyond Words](devotionals/12-december/12-25.md) · [In Every Thing Give Thanks](studies/in-every-thing-give-thanks.md)
 - **the cross:** [Every Day, This Road](devotionals/01-january/01-17.md) · [He Came to Serve](devotionals/02-february/02-12.md) · [Behold the Lamb](devotionals/02-february/02-24.md) · [Not What I Will](devotionals/03-march/03-01.md) · [Given for You](devotionals/03-march/03-02.md) · [Laid on Him](devotionals/03-march/03-03.md) · [While We Were Still](devotionals/03-march/03-04.md) · [The Great Exchange](devotionals/03-march/03-05.md) · [He Took the Curse](devotionals/03-march/03-06.md) · [By His Wounds](devotionals/03-march/03-07.md) · [Freely](devotionals/03-march/03-08.md) · [Sent Away](devotionals/03-march/03-09.md) · [The Paper Is Gone](devotionals/03-march/03-10.md) · [The Losing Side](devotionals/03-march/03-11.md) · [Once for All](devotionals/03-march/03-12.md) · [Finished and Growing](devotionals/03-march/03-13.md) · [It Is Finished](devotionals/03-march/03-14.md) · [For Us, and Not Only for Us](devotionals/03-march/03-15.md) · [The War Is Over](devotionals/03-march/03-16.md) · [No Condemnation](devotionals/03-march/03-17.md) · [Free from the Fear of Death](devotionals/03-march/03-18.md) · [What You Cost](devotionals/03-march/03-19.md) · [Brought Near](devotionals/03-march/03-20.md) · [The Mercy Seat](devotionals/03-march/03-21.md) · [Walk Right In](devotionals/03-march/03-22.md) · [To Bring You to God](devotionals/03-march/03-23.md) · [Father, Forgive Them](devotionals/03-march/03-24.md) · [Today, with Me](devotionals/03-march/03-25.md) · [Into Your Hands](devotionals/03-march/03-26.md) · [The Quiet Saturday](devotionals/03-march/03-27.md) · [He Has Already Given the Most](devotionals/05-may/05-26.md)
 - **the Father:** [The Way Home](devotionals/02-february/02-11.md) · [He Already Knows](devotionals/05-may/05-10.md) · [Our Father](devotionals/05-may/05-11.md) · [Watch the Birds](devotionals/05-may/05-12.md) · [How Much More](devotionals/05-may/05-13.md) · [He Saw Him First](devotionals/05-may/05-14.md) · [You Are Always with Me](devotionals/05-may/05-15.md) · [The Way In](devotionals/05-may/05-17.md) · [Show Us the Father](devotionals/05-may/05-18.md) · [Loved as Jesus Is Loved](devotionals/05-may/05-19.md) · [A Father Who Trains](devotionals/05-may/05-20.md) · [Love Throws Fear Out](devotionals/05-may/05-21.md) · [He Went First](devotionals/05-may/05-22.md) · [God Is Singing](devotionals/05-may/05-23.md) · [He Remembers We Are Dust](devotionals/05-may/05-24.md) · [He Will Not Forget](devotionals/05-may/05-25.md) · [He Has Already Given the Most](devotionals/05-may/05-26.md) · [Nothing Can](devotionals/05-may/05-27.md) · [To Know Him](devotionals/05-may/05-28.md) · [The Father of Lights](devotionals/05-may/05-29.md) · [Little Flock](devotionals/05-may/05-30.md) · [The God of All Comfort](devotionals/05-may/05-31.md)
+- **the finished work of Christ:** [Without a Cause](studies/without-a-cause.md)
+- **the goodness of God:** [Without a Cause](studies/without-a-cause.md)
 - **thoughts:** [What to Think About](devotionals/07-july/07-02.md) · [Keep the Water Out](devotionals/07-july/07-03.md) · [Every Thought](devotionals/07-july/07-08.md) · [What Is He Really Thinking?](devotionals/07-july/07-18.md) · [Day and Night in the Word](studies/day-and-night-in-the-word.md) · [Put to Death by the Spirit](studies/put-to-death-by-the-spirit.md)
 - **time:** [A Season for It](devotionals/09-september/09-27.md) · [Teach Us to Count](devotionals/12-december/12-31.md)
 - **tongue:** [Your Words Bear Fruit](studies/your-words-bear-fruit.md)
@@ -812,7 +816,7 @@
 - **asking who Jesus really is:** [The Word Became Flesh](studies/the-word-became-flesh.md)
 - **asking why:** [Meant for Good](studies/meant-for-good.md)
 - **asking why Jesus had to die:** [The Mercy Seat](devotionals/03-march/03-21.md)
-- **asking why this happened:** [God Is Good](studies/god-is-good.md)
+- **asking why this happened:** [God Is Good](studies/god-is-good.md) · [Without a Cause](studies/without-a-cause.md)
 - **bad news:** [Take Care What You Hear](devotionals/01-january/01-15.md) · [What to Think About](devotionals/07-july/07-02.md) · [Keep the Water Out](devotionals/07-july/07-03.md)
 - **bad news in the morning:** [Open My Eyes](studies/open-my-eyes.md)
 - **beginning a hard day:** [Mercy](studies/mercy.md)
@@ -821,6 +825,7 @@
 - **bitter:** [Father, Forgive Them](devotionals/03-march/03-24.md)
 - **bitterness:** [Do Not Make Him Sad](devotionals/06-june/06-19.md)
 - **blamed for not receiving:** [Faith Receives](studies/faith-receives.md)
+- **blamed for your own trouble:** [Without a Cause](studies/without-a-cause.md)
 - **blaming my own faith:** [Believe That You Receive](devotionals/08-august/08-10.md)
 - **blaming others:** [Carry Your Own Load](studies/carry-your-own-load.md)
 - **borrowed faith:** [Who Do You Say I Am?](devotionals/02-february/02-13.md)
@@ -1225,6 +1230,7 @@
 - **tired of trying to believe harder:** [Faith Receives](studies/faith-receives.md)
 - **tired of waiting:** [Pray and Do Not Give Up](devotionals/08-august/08-04.md) · [Until He Comes](studies/until-he-comes.md)
 - **tired of your country:** [Seek the Peace of the City](studies/seek-the-peace-of-the-city.md)
+- **told that God sent it:** [Without a Cause](studies/without-a-cause.md)
 - **told to be happy:** [The Joy of the Lord](studies/the-joy-of-the-lord.md)
 - **too ashamed to pray:** [Walk Right In](devotionals/03-march/03-22.md)
 - **too busy:** [While It Was Still Dark](devotionals/08-august/08-05.md)
@@ -1346,6 +1352,7 @@
 - Nehemiah 8:10: [The Joy of the Lord](devotionals/12-december/12-17.md)
 - Nehemiah 8:10: [The Joy of the Lord](studies/the-joy-of-the-lord.md)
 - Esther 4:14: [For Such a Time as This](devotionals/09-september/09-30.md)
+- Job 2:3: [Without a Cause](studies/without-a-cause.md)
 - Psalms 1:2: [Murmuring in the Morning](devotionals/07-july/07-06.md)
 - Psalm 1:2: [Day and Night in the Word](studies/day-and-night-in-the-word.md)
 - Psalms 19:14: [Acceptable Words](devotionals/07-july/07-19.md)
@@ -1797,5 +1804,6 @@
 - [Talking to God in His language](studies/tongues.md) (Acts 2:4)
 - [Until He Comes](studies/until-he-comes.md) (James 5:7)
 - [What Fills the Heart](studies/what-fills-the-heart.md) (Luke 6:45)
+- [Without a Cause](studies/without-a-cause.md) (Job 2:3)
 - [Your Words Bear Fruit](studies/your-words-bear-fruit.md) (Proverbs 18:21)
 - [Meditate](https://oluwaseyiashiru.github.io/FollowingJesus/docs/s/meditate.html), what it means, and how to do it (Joshua 1:8)
