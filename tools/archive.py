@@ -111,26 +111,47 @@ def contents(root, collections):
             rows += row(q, theme, f"From Shabbat To Shabbat. {len(held)} service notes, by date and by topic")
         home += f"<section><h2>Shabbat services</h2><ol>{rows}</ol></section>"
 
-    lord = ""  # the messages of Jesus stand first, and apart from the teachers
-    if (private / "jesus-christ").exists():
-        told = (private / "jesus-christ/ideology.md").read_text(encoding="utf-8")
+    # Jesus stands first, then Paul, both apart from the teachers
+    lord = ""
+    for folder, i_, who, scene, heading, told_as, intro, idea in (
+            ("jesus-christ", "jc", "Jesus Christ", 12, "The Lord", "His ideology, in His own words",
+             "Everything He said, from Matthew to Revelation. {} messages, under the {} matters He spoke about.",
+             "The one idea behind everything, twelve great beliefs in His own words, and how He makes a disciple"),
+            ("paul", "paul", "Paul, who was called Saul", 10, "The apostle", "his ideology, in the order he wrote",
+             "Every verse of his thirteen letters, in the order we think he wrote them, and then his words in Acts. {} messages, under the {} matters he focused on.",
+             "The one idea behind everything, his letters beside his life, twelve great beliefs, and how he builds a message")):
+        if not (private / folder).exists():
+            continue
+        told = (private / folder / "ideology.md").read_text(encoding="utf-8")
         order = re.findall(r"^### \d+\. (.+)", told.split("## The same ideology in each matter")[1].split("\n## ")[0], re.M)
-        back, matters, ids = f'{prefix}, <a href="#jc">Jesus Christ</a>', {k: [] for k in order}, ids | {"jc", "jc-ideology"}
-        for p in sorted((private / "jesus-christ").glob("*/*.md")):
+        back, matters, ids = f'{prefix}, <a href="#{i_}">{who}</a>', {k: [] for k in order}, ids | {i_, f"{i_}-ideology"}
+        for p in sorted((private / folder).glob("*/*.md")):
             text = p.read_text(encoding="utf-8")
             m = dict(l.split(": ", 1) for l in text.split("---\n")[1].splitlines())
-            matters[m["matter"]].append((f"jc-{p.parent.name}-{p.stem}", m, text))
-        walk = [x for held in matters.values() for x in held]
+            matters[m["matter"]].append((f"{i_}-{p.parent.name}-{p.stem}", m, text))
+        walk, letters = [x for held in matters.values() for x in held], {}
+        if folder == "paul":  # his pages are numbered in the order he wrote, and messages.csv has a row for each in that order
+            number = lambda x: int(re.search(r"-(\d+)-", x[0])[1])
+            walk.sort(key=number)
+            for held in matters.values():
+                held.sort(key=number)
+            for x, r in zip(walk, csv.DictReader((private / folder / "messages.csv").read_text(encoding="utf-8").splitlines()), strict=True):
+                letters.setdefault((r["Letter"], r["When"]), []).append(x)
         for n, (i, m, text) in enumerate(walk):
             near = [dict(date=k, title=v["title"]) for k, v, _ in (walk[n - 1], walk[(n + 1) % len(walk)])]
-            add(i, m["title"], site.opened(page_html(text, site.render), f"{back}, {m['matter']}") + site.beside(*near, "Other messages", "#{}"), 12)
-        add("jc-ideology", "Jesus Christ: His ideology, in His own words", site.opened(long(told), back), 12)
-        folds = "".join(f"<details><summary style='padding:.6rem 0'>{k} ({len(v)})</summary><ol>{''.join(row(i, m['title'], m['scripture']) for i, m, _ in v)}</ol></details>" for k, v in matters.items())
-        add("jc", "Jesus Christ", site.opened(f"""<h1>Jesus Christ</h1>
-<p>Everything He said, from Matthew to Revelation. {len(walk)} messages, under the {len(matters)} matters He spoke about.</p>
-<section><ol>{row("jc-ideology", "His ideology", "The one idea behind everything, twelve great beliefs in His own words, and how He makes a disciple")}</ol></section>
-<section><h2>His messages</h2>{folds}</section>""", prefix), 12)
-        lord = f'<section><h2>The Lord</h2><ol>{row("jc", "Jesus Christ", f"His ideology, and {len(walk)} messages under {len(matters)} matters")}</ol></section>'
+            add(i, m["title"], site.opened(page_html(text, site.render), f"{back}, {m['matter']}") + site.beside(*near, "Other messages", "#{}"), scene)
+        add(f"{i_}-ideology", f"{who}: {told_as}", site.opened(long(told), back), scene)
+        fold = lambda k, v, about="": f"<details><summary style='padding:.6rem 0'>{k} ({len(v)})</summary>{about}<ol>{''.join(row(i, m['title'], m['scripture']) for i, m, _ in v)}</ol></details>"
+        folds = "".join(fold(k, v) for k, v in matters.items())
+        lists = f"<section><h2>His messages</h2>{folds}</section>"
+        if letters:
+            lists = f"""<section><h2>In the order he wrote</h2>{"".join(fold(k, v, f"<p>{when[:1].upper()}{when[1:]}.</p>") for (k, when), v in letters.items())}</section>
+<section><h2>By matter</h2>{folds}</section>"""
+        add(i_, who, site.opened(f"""<h1>{who}</h1>
+<p>{intro.format(len(walk), len(matters))}</p>
+<section><ol>{row(f"{i_}-ideology", told_as.split(",")[0].capitalize(), idea)}</ol></section>
+{lists}""", prefix), scene)
+        lord += f'<section><h2>{heading}</h2><ol>{row(i_, who, f"His ideology, and {len(walk)} messages under {len(matters)} matters")}</ol></section>'
 
     for group in ("Blueprints", "Balanced messages", *(g for g in groups if g.startswith("Retreat"))):
         home += f"<section><h2>{group}</h2><ol>{files(group, prefix, 9)}</ol></section>"
@@ -162,7 +183,7 @@ def contents(root, collections):
 <section><ol>{row(f"{out}-ideology", "His ideology", c["about"])}{more}</ol></section>
 {"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in topics.items())}""", prefix), scene)
     add("home", "Priest Archive", site.opened(f"""<h1>Priest Archive</h1>
-<p>The Lord first, then the teachers, the blueprints and the finished messages.</p>
+<p>The Lord first, then Paul, the teachers, the blueprints and the finished messages.</p>
 {lord}<section><h2>The teachers</h2>{site.four("")}<ol>{files("The four together", prefix, 7)}</ol></section>{home}"""), 9)
     clash = ids & {i for p in pages.values() for i in re.findall(r' id="([^"]+)"', p["html"])}
     if clash:
