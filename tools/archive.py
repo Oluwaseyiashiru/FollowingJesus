@@ -65,7 +65,7 @@ def contents(root, collections):
         for f, title in groups[group]:
             text = (private / f if (private / f).exists() else root / f).read_text(encoding="utf-8")
             title, _, about = (title or re.search(r"^# (.+)", text, re.M)[1]).partition(" · ")
-            body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, long if group == "The four together" else site.render), count=1)
+            body = re.sub(r"<h1>.*?</h1>", lambda _: f"<h1>{site.inline(title)}</h1>", page_html(text, long if group == "The builders together" else site.render), count=1)
             add(name(f), title, site.opened(teach.closed(body) if group == "Balanced messages" else body, back), scene)
             rows += row(name(f), title, about)
         return rows
@@ -183,8 +183,8 @@ def contents(root, collections):
 <section><ol>{row(f"{out}-ideology", "His ideology", c["about"])}{more}</ol></section>
 {"".join(f"<section><h2>{t}</h2><ol>{''.join(v)}</ol></section>" for t, v in topics.items())}""", prefix), scene)
     add("home", "Priest Archive", site.opened(f"""<h1>Priest Archive</h1>
-<p>The Lord first, then Paul, the teachers, the blueprints and the finished messages.</p>
-{lord}<section><h2>The teachers</h2>{site.four("")}<ol>{files("The four together", prefix, 7)}</ol></section>{home}"""), 9)
+<p>The Lord first, then Paul, the builders, the blueprints and the finished messages.</p>
+{lord}<section><h2>The builders</h2>{site.four("")}<ol>{files("The builders together", prefix, 7)}</ol></section>{home}"""), 9)
     clash = ids & {i for p in pages.values() for i in re.findall(r' id="([^"]+)"', p["html"])}
     if clash:
         raise SystemExit(f"These sections have the same name as an archive page: {clash}")
