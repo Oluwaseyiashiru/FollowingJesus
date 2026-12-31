@@ -15,7 +15,8 @@ Take what the user gives you and return something they can live and teach. Chris
 
 | The user gives | Return |
 |---|---|
-| A verse, or "what does this word mean" | **Study**: the five layers |
+| "Study", "School of Scriptures", or a verse to be taught | **Study**, following `references/school-of-scriptures.md` |
+| "What does this word mean" | The five layers alone, from `references/language-framework.md` |
 | A topic or life situation | **Devotional**, on the one passage that speaks to it best |
 | A message, link, transcript or notes | **Message check**: its main point, its passages in context, each word claim checked, each demand put to the one test, then what to keep, correct or drop |
 | "Outline", "sermon", "I'm teaching on" | **Message outline** |
@@ -35,7 +36,7 @@ If the user names an output, use that one. Otherwise pick from the table and say
    ```
    It gives the KJV, the original text, each word's root, its grammar and the Strong's entry. Strong's lists what a word can mean across the whole Bible. The sentence decides what it means here. To see every place the Bible uses a word, add `--uses` and its number, for example `--uses G3309`. The script marks Aramaic words too.
    If the script cannot reach the internet, say the words were not looked up and mark them "not checked".
-4. **Read it in this order:** text, Christ, what He has finished, the new creation, how we live it. An Old Testament promise reaches the reader through Christ.
+4. **Read it in this order:** text, Christ, what He has finished, the new creation, how we live it. An Old Testament promise reaches the reader through Christ. Then put the passage through the six principles in `references/reading-scripture.md`, so that Christ is unveiled from the text and not added to it.
 5. **Write**, following `references/language-framework.md` for studies, `references/shabbat-service-note.md` for service notes, and the layouts below for the rest. For anything that will be preached or taught, read `references/message-craft.md` too.
 6. **Read `references/house-rules.md` before you finish** and fix anything that breaks a rule.
 
@@ -56,7 +57,7 @@ Start from these rather than from memory, and add to them:
 
 ## Layouts
 
-**Devotional** (10 to 15 minutes with the walk, about 900 to 1,100 words). Copy the headings and front matter of `devotionals/01-january/01-06.md` when the repo is there. In order: title, KJV verse, teaching (the setting first: who is speaking, to whom, when), The word (three words from the verse, in full), How sure is this?, What changes when you see it, Across the Scriptures (two or three passages, each with its own Greek or Hebrew word beside the English), Quote (two, checked), Where this meets you, the daily walk, Read further.
+**Devotional** (10 to 15 minutes with the walk, about 900 to 1,100 words). Copy the headings and front matter of `devotionals/2027/01-january/2027-01-01.md` when the repo is there. In order: title, KJV verse, teaching (the setting first: who is speaking, to whom, when), The word (three words from the verse, in full), How sure is this?, What changes when you see it, Across the Scriptures (two or three passages, each with its own Greek or Hebrew word beside the English), Quote (two, checked), Where this meets you, the daily walk, Read further.
 
 **The daily walk goes on every page.** It is one path and not a set of topics, because a culture is made of the same small things done daily. After the teaching and the parts above, use these headings in this order:
 
@@ -79,7 +80,7 @@ Start from these rather than from memory, and add to them:
 8. Three steps people can do this week
 9. A short prayer
 
-**Study**: the five layers, in order, with "How sure is this?" after layer 4.
+**Study** (School of Scriptures): follow `references/school-of-scriptures.md`. The teaching comes first in plain words. The five layers stand at the end, for those who want to go deeper.
 
 **Message page** (a whole message, so that nothing in it is lost)
 1. Title, then the message in one line, and the date if it is known
@@ -92,9 +93,10 @@ Start from these rather than from memory, and add to them:
 
 Show the result first. Save it only when the user approves it.
 
-- Dated devotional: `devotionals/MM-month/MM-DD.md`. Never replace an existing day without asking.
+- Dated devotional: `devotionals/2027/MM-month/2027-MM-DD.md`, with `date: 2027-MM-DD`. Copy `devotionals/2027/01-january/2027-01-01.md`. The heading carries both calendars: weekday (Shabbat for Saturday), date, Hebrew date, title. Take the Hebrew date from `scripts/shabbat.py` and never from memory. Leave no gap between days, use a main passage that no earlier day has used, and when a month begins add its line to `THEMES` in `tools/journey.py`.
+- The first year lives in `devotionals/MM-month/MM-DD.md`. It stays open to everyone and its links keep working. Never replace or move a day in it without asking.
 - Devotional or message page for a teacher in the Priest Archive: `private/<teacher>/topic/NN-short-name.md` or `private/messages/<teacher>/short-name.md`, never in the public repo, with the front matter and sections of a dated one but no date.
-- Topic devotional without a date, or word study: `studies/short-name.md`, with the five numbered layers.
+- Study: `studies/short-name.md`, in the School of Scriptures layout.
 - Then run `python3 tools/build.py`. It checks the page and rebuilds the menu and the website in `docs/`. Fix what it reports.
 - If the result suggests a change to Believers Country teaching, add it to `framework/believers-country-proposals.md` as a proposal. Leave the Believers Country website and Corpus alone unless the user asks.
 

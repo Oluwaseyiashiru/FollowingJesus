@@ -5,6 +5,8 @@ Taken from `what-we-believe.md`, the CMI Master Leadership Corpus and the choice
 ## Teaching
 - Christ is first, and the Scriptures tell of Him. He is the centre of the story, and our pain, needs and success are not. Every claim about Him is tested by the text. The New Creation shapes how a believer reads earlier promises.
 - Ask of every demand: has Christ already fulfilled this, or does He expect it of us now? If neither, leave it out. It is legalism.
+- Jesus is unveiled in the Old Testament. He was concealed there and never lost, so do not say that we "find" Him in it.
+- Application is part of the work. A page that only explains is not finished.
 - Finished work first, response second. Never make obedience, giving, confession or feelings the price of life in Christ.
 - *Basileia* means reign or kingdom. "Country" is chosen house language: by extension it means the kingdom, a King and the people who gladly live under Him. Do not claim it is the translation. The Bible's own "country" is *patris*, a homeland (Hebrews 11:14-16).
 - The aim is a people for His glory and His dealings (Isaiah 43:21; Titus 2:14; 1 Peter 2:9). Every page ends by looking at us together.
