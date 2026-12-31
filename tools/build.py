@@ -55,7 +55,7 @@ def problems(path, meta, body, study=False):
     try:
         quoted = re.search(r"^> (.+?)$", body, re.M)[1]
         clean = lambda s: re.sub(r"\W+", " ", s).strip().lower()
-        if clean(quoted) not in clean(kjv(meta["scripture"])):
+        if any(clean(part) not in clean(kjv(meta["scripture"])) for part in quoted.split("...")):
             out.append("the first quoted verse does not match the KJV")
         if not study:
             held = re.search(r"## Meditate\n\n\*\*\*(.+?)\*\*\*", body)

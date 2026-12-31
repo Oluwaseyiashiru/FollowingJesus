@@ -116,7 +116,7 @@ def coloured(meta, main):
 def fits(english, n):
     """Does the King James use this English for this word? Beginnings are compared: "heareth", "hear"."""
     m, starts = meaning(n), lambda s: {IRREGULAR.get(w, w)[:3] for w in re.findall(r"[a-z]+", s.lower()) if w not in ("in", "is", "are", "was", "hath")}
-    return not starts(english) or bool(starts(english) & starts(m["k"]))
+    return bool(m) and (not starts(english) or bool(starts(english) & starts(m["k"])))  # a word only the oldest copies have is not in Strong's
 
 
 def problems(meta, body):
