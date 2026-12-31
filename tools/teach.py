@@ -85,7 +85,7 @@ IRREGULAR = {"wrought": "work", "given": "give", "stood": "stand", "mine": "me",
 def root(ref, word):
     """The Strong's number of a word of this verse. Editions may differ by an accent or a vowel point."""
     here = [(bare(w).strip("־"), n) for _, v in cells(ref) for w, n, _ in v]
-    letters = lambda s: "".join(c for c in unicodedata.normalize("NFD", s) if c.isalpha())
+    letters = lambda s: "".join(c for c in unicodedata.normalize("NFD", s) if c.isalpha()).rstrip("ν")  # some editions write the last ν of a verb, some do not
     word = bare(word).strip("־")
     return next((n for w, n in here if w == word), None) or next(n for w, n in here if letters(w) == letters(word))
 
