@@ -21,7 +21,7 @@ SURE = {"Settled", "Likely", "Disputed"}
 PARTS = ["## The word", "## Quote", *(f"## {w}" for w in site_pages.WALK)]  # in this order
 LAYERS = [f"### {i}." for i in range(1, 6)]
 
-SITE = "https://oluwaseyiashiru.github.io/FollowingJesus/docs/"
+SITE = "https://oluwaseyiashiru.com/followingjesus/"
 
 
 def load(path):
@@ -84,6 +84,7 @@ def loose(path, body):
 
 def main():
     days = {p: load(p) for p in sorted((ROOT / "devotionals").glob("*/*.md"))}
+    year = {p: load(p) for p in sorted((ROOT / "devotionals/2027").glob("*/*.md"))}  # the dated year; the days above are the first year
     studies = {p: load(p) for p in sorted((ROOT / "studies").glob("*.md")) if p.stem != "README"}
     full = {p: load(p) for p in sorted((ROOT / "studies/full").glob("*.html"))}  # written out in NASB 1995, so only their buttons are checked
     private = ROOT / "private"  # the archive's own repo, when it is cloned here
@@ -91,8 +92,13 @@ def main():
     collections = {c: {p: load(p) for p in sorted((private / c).glob("*/*.md"))} for c in site_pages.COLLECTIONS} if private.exists() else {}
     for pages in collections.values():  # undated, so the file name stands in for the date
         pages.update({p: ({**m, "date": p.stem}, b) for p, (m, b) in pages.items()})
-    bad = {p: e for d, s in ((days, False), (studies, True), (locked, True), *((c, False) for c in collections.values())) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
+    bad = {p: e for d, s in ((days, False), (year, False), (studies, True), (locked, True), *((c, False) for c in collections.values())) for p, (m, b) in d.items() if (e := problems(p, m, b, s))}
     bad.update({p: e for p, (_, b) in full.items() if (e := loose(p, b))})
+    read = {m.get("scripture") for m, _ in days.values()}
+    for p, (m, _) in year.items():  # a new year opens new passages
+        if m.get("scripture") in read:
+            bad.setdefault(p, []).append(f"{m['scripture']} already has a day")
+        read.add(m.get("scripture"))
     if bad:
         for p, e in bad.items():
             print(f"{p.relative_to(ROOT)}: {'; '.join(e)}")
@@ -100,19 +106,21 @@ def main():
 
     link = lambda p, m: f"[{m['title']}]({p.relative_to(ROOT).as_posix()})"
     lines = ["# Menu", "", "*Built by `tools/build.py`. Do not edit by hand.*", "",
-             f"**{len(days)} of 366 days written · {len(studies) + len(full)} separate studies**", "",
-             "[By date](#by-date) · [By topic](#by-topic) · [By life situation](#by-life-situation) · "
-             "[By Scripture](#by-scripture) · [Word studies](#word-studies)", "", "## By date"]
+             f"**{len(year)} of 365 days written for 2027 · {len(days)} days in the first year · {len(studies) + len(full)} separate studies**", "",
+             "[2027](#2027) · [The first year](#the-first-year) · [By topic](#by-topic) · [By life situation](#by-life-situation) · "
+             "[By Scripture](#by-scripture) · [Word studies](#word-studies)", "", "## 2027"]
     month = None
-    for p, (m, _) in days.items():
-        mm, dd = m["date"].split("-")
-        if mm != month:
-            month = mm
+    for p, (m, _) in [*year.items(), *days.items()]:
+        *y, mm, dd = m["date"].split("-")
+        if (y, mm) != month:
+            if not y and (not month or month[0]):
+                lines += ["", "## The first year"]
+            month = (y, mm)
             lines += ["", f"### {month_name[int(mm)]}", "", "| Day | Devotional | Scripture | Word |", "|---|---|---|---|"]
         star = " ★" if "full_study" in m else ""
         lines.append(f"| {int(dd)} | {link(p, m)}{star} | {m['scripture']} | {m['word']} |")
     lines += ["", "★ = full five-layer study"]
-    both = {**days, **studies}
+    both = {**year, **days, **studies}
     for head, key in (("By topic", "topics"), ("By life situation", "situations")):
         idx = defaultdict(list)
         for p, (m, _) in both.items():
@@ -126,8 +134,8 @@ def main():
     lines += ["", "## Word studies", ""] + [f"- {link(p, m)} ({m['scripture']})" for p, (m, _) in studies.items()]
     lines += [f"- [{m['title']}]({SITE}s/{p.stem}.html), {m['about'][0].lower() + m['about'][1:]} ({m['scripture']})" for p, (m, _) in full.items()]
     (ROOT / "MENU.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    site_pages.write(ROOT, days, studies, full, collections)
-    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(days)} days, {len(studies) + len(full)} studies, {sum(map(len, collections.values()))} collection pages.")
+    site_pages.write(ROOT, year, days, studies, full, collections)
+    print(f"All pages passed. MENU.md and docs/ rebuilt: {len(year)} + {len(days)} days, {len(studies) + len(full)} studies, {sum(map(len, collections.values()))} collection pages.")
 
 
 if __name__ == "__main__":

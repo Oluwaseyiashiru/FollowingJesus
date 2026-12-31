@@ -3,7 +3,8 @@ import hashlib
 import html
 import json
 import re
-from calendar import month_name
+from calendar import day_name, month_name
+from datetime import date, timedelta
 from pathlib import Path, PurePosixPath
 
 import archive
@@ -235,9 +236,15 @@ def beside(prev, nxt, others="Other days", link="{}.html"):
 
 def day_page(meta, body, prev, nxt):
     """(the page, what its verses and words open)"""
-    mm, dd = meta["date"].split("-")
+    *year, mm, dd = meta["date"].split("-")
     label = f"{int(dd)} {month_name[int(mm)]}"
-    told = teach.day(meta, body, day(meta, body, label), refs := [meta["scripture"]])
+    if year:
+        name = day_name[date.fromisoformat(meta["date"]).weekday()]
+        label = f'{"Shabbat" if name == "Saturday" else name} {label} {year[0]}'
+    told = day(meta, body, label)
+    if not year:
+        told = told.replace("<h1 data-open>", '<p data-open><a href="../first-year.html">From the first year</a></p>\n<h1 data-open>', 1)
+    told = teach.day(meta, body, told, refs := [meta["scripture"]])
     data = teach.opens(refs, told)
     return shell(f'{meta["title"]} ({label})', told, "year.html", up="../",
                  attrs=f' class="day full study" data-day="{meta["date"]}" data-study="{meta["date"]}"',
@@ -265,37 +272,51 @@ def verses(name, refs, told):
     (PRIVATE.parent.parent / f"docs/{name}.json").write_text(json.dumps(teach.opens(refs, told), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def write(root, days, studies, full, collections):
-    """days, studies, full studies and each collection map a path to (front matter, body)."""
-    docs = root / "docs"
-    (docs / "d").mkdir(parents=True, exist_ok=True)
-    metas = [m for m, _ in days.values()]
-    meant = {}
-    for i, (m, b) in enumerate(days.values()):
-        told, data = day_page(m, b, metas[i - 1], metas[(i + 1) % len(metas)])
-        (docs / "d" / f'{m["date"]}.html').write_text(told, encoding="utf-8")
-        meant |= data.pop("W")  # the days share one list of words, or the saved site would be three times the size
-        (docs / "d" / f'{m["date"]}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (docs / "d/words.json").write_text(json.dumps(dict(sorted(meant.items())), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
+def find_page(title, about, metas, other):
+    """The list of one year's days, with a way across to the other year."""
     months, rows = "", ""
     for mm in range(1, 13):
-        mine = [m for m in metas if m["date"].startswith(f"{mm:02}")]
+        mine = [m for m in metas if m["date"][-5:].startswith(f"{mm:02}")]
         if not mine:
             continue
         months += f'<li><a href="#m{mm}">{month_name[mm]}</a></li>'
         rows += f'<section id="m{mm}"><h2>{month_name[mm]}</h2><ol>' + "".join(
             f'<li data-t="{html.escape(" ".join((m["title"], m["scripture"], m["topics"], m["situations"], month_name[mm])).lower())}">'
-            f'<a href="d/{m["date"]}.html">{int(m["date"][3:])} <b>{inline(m["title"])}</b>'
+            f'<a href="d/{m["date"]}.html">{int(m["date"][-2:])} <b>{inline(m["title"])}</b>'
             f'<span>{m["scripture"]}{", full study" if "full_study" in m else ""}</span></a></li>' for m in mine) + "</ol></section>"
     words = sorted({t for m in metas for k in ("topics", "situations") for t in m[k].split(", ")}, key=lambda w: (w.lower(), w))
     options = "".join(f'<option value="{html.escape(w)}">' for w in words)
-    (docs / "year.html").write_text(shell("Find a day", opened(f"""<h1>Find a day</h1>
+    return shell(title, opened(f"""<h1>{title}</h1>
+<p>{about}</p>
+<p class="quiet">{other}</p>
 <label for="find">Find a day by topic, situation, verse or title</label>
 <input id="find" type="search" list="words" autocomplete="off"><datalist id="words">{options}</datalist>
 <p id="found" role="status"></p>
 <ul class="months">{months}</ul>
-{rows}"""), "year.html", scene=1), encoding="utf-8")
+{rows}"""), "year.html", scene=1)
+
+
+def write(root, year, days, studies, full, collections):
+    """year (the dated one), days (the first year), studies, full studies and each collection map a path to (front matter, body)."""
+    docs = root / "docs"
+    (docs / "d").mkdir(parents=True, exist_ok=True)
+    first, dated = ({m["date"]: m for m, _ in d.values()} for d in (days, year))
+    walk = [dated.get(str(d), first[f"{d:%m-%d}"]) for d in (date(2027, 1, 1) + timedelta(n) for n in range(365))]  # a day not yet written opens the first year's page
+    last = max(dated)
+    assert len(dated) == (date.fromisoformat(last) - date(2027, 1, 1)).days + 1, "a day is missing: today.html counts on every day up to the last one"
+    meant = {}
+    for m, b in [*days.values(), *year.values()]:
+        road = walk if m["date"] in dated else [*first.values()]
+        i = road.index(m)
+        told, data = day_page(m, b, road[i - 1], road[(i + 1) % len(road)])
+        (docs / "d" / f'{m["date"]}.html').write_text(told, encoding="utf-8")
+        meant |= data.pop("W")  # the days share one list of words, or the saved site would be three times the size
+        (docs / "d" / f'{m["date"]}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (docs / "d/words.json").write_text(json.dumps(dict(sorted(meant.items())), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    left = "" if len(dated) == 365 else f" The days after {date.fromisoformat(last).day} {month_name[int(last[5:7])]} are still being written. Until then, each of them opens the page from the first year."
+    (docs / "year.html").write_text(find_page("Find a day", f"This is the road for 2027, which is 5787 to 5788 in the Hebrew calendar.{left}", [*dated.values()], '<a class="go" href="first-year.html">Open the first year</a>'), encoding="utf-8")
+    (docs / "first-year.html").write_text(find_page("The first year", "All 366 days of our first road together. They stay open to everyone.", [*first.values()], '<a class="go" href="year.html">Go to 2027</a>'), encoding="utf-8")
 
     (docs / "s").mkdir(exist_ok=True)
     for p, (m, b) in studies.items():
@@ -345,11 +366,11 @@ def write(root, days, studies, full, collections):
     (docs / "retreat.html").write_text(shell("Retreat", retreat(), "retreat.html", attrs=' class="retreat"', scene=1, script='<script src="retreat.js" defer></script>'), encoding="utf-8")
 
     # today.html works out the date in the browser and opens that day's page
-    (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=' data-go', scene=1), encoding="utf-8")
+    (docs / "today.html").write_text(shell("Today", opened('<h1>Today</h1><p><a id="go" href="year.html">Choose a day</a></p>'), attrs=f' data-go="{last}"', scene=1), encoding="utf-8")
 
     refs = ["Matthew 4:19"]  # the opening verse, then the hours in their order: road.js counts on it
     refs += [r for r in re.findall(r'data-r="([^"]+)"', journey.day_list(html.escape))]
-    road = teach.tappable(journey.year_road(metas), refs)
+    road = teach.tappable(journey.year_road(walk), refs)
     aim = teach.tappable(aims(), refs)
     verses("journey", refs, road + aim)
     (docs / "index.html").write_text(shell("Following Jesus", f"""<section id="hero">
@@ -369,7 +390,7 @@ def write(root, days, studies, full, collections):
 </section>
 <section class="year-road full">
 <div class="wide"><h2>One year, one road</h2>
-<p>366 days run from the shore where He said "Follow me" to the City He lights. Each month passes a place in Scripture. Every light is a day. Choose one to stop there.</p>
+<p>365 days run from the shore where He said "Follow me" to the City He lights. Each month passes a place in Scripture. Every light is a day. Choose one to stop there. The <a href="first-year.html">first year</a> is still open too.</p>
 <p id="count" role="status"></p></div>
 {road}
 <p class="wide end"><a class="go" href="year.html">Find a day by topic, situation or verse</a></p>
@@ -377,7 +398,7 @@ def write(root, days, studies, full, collections):
 <section class="wide app" id="app">
 <img src="icon-192.png" alt="The Following Jesus app icon" width="192" height="192" loading="lazy">
 <h2>Keep it on your phone</h2>
-<p>Install Following Jesus as an app. All 366 days and every study then open without internet.</p>
+<p>Install Following Jesus as an app. Every day of both years and every study then open without internet.</p>
 <p><button type="button" class="go" id="install" hidden>Install the app</button></p>
 <p>On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the Chrome menu, then tap Add to Home screen or Install app.</p>
 </section>""", "index.html", attrs=' data-study="journey"', foot=SHEET, script='<script src="study.js" defer></script><script src="road.js" type="module"></script>'), encoding="utf-8")

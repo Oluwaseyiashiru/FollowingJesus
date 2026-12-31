@@ -1,16 +1,16 @@
-<a href="https://oluwaseyiashiru.github.io/FollowingJesus/"><img src="docs/cover.webp" alt="Following Jesus, with Oluwaseyi Ashiru. A company of small lights follows one Light over the real hills and lakes of Scripture, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day." width="100%"></a>
+<a href="https://oluwaseyiashiru.com/followingjesus/"><img src="docs/cover.webp" alt="Following Jesus, with Oluwaseyi Ashiru. A company of small lights follows one Light over the real hills and lakes of Scripture, past landmarks such as the cross and the garden, as the sky turns from sunset to night, sunrise and day." width="100%"></a>
 
-<h3 align="center"><a href="https://oluwaseyiashiru.github.io/FollowingJesus/">Start the journey</a></h3>
+<h3 align="center"><a href="https://oluwaseyiashiru.com/followingjesus/">Start the journey</a></h3>
 
 <p align="center">
-<a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/today.html">Today's page</a> &nbsp;&nbsp;
+<a href="https://oluwaseyiashiru.com/followingjesus/today.html">Today's page</a> &nbsp;&nbsp;
 <a href="MENU.md">Find a page</a> &nbsp;&nbsp;
-<a href="https://oluwaseyiashiru.github.io/FollowingJesus/docs/studies.html">School of Scriptures</a>
+<a href="https://oluwaseyiashiru.com/followingjesus/studies.html">School of Scriptures</a>
 </p>
 
 > God... hath in these last days spoken unto us by his Son. *(Hebrews 1:1-2)*
 
-He said "Follow me", and people got up and walked. This is a road for doing the same: 366 daily pages, from the shore of Galilee to the City He lights.
+He said "Follow me", and people got up and walked. This is a road for doing the same: a page for every day, from the shore of Galilee to the City He lights.
 
 We want to become a people for His glory and a people for His dealings. That is why this work says "country". By extension it is what we mean by kingdom: a King, with a people who are glad to live under Him. [Read why we say country](framework/a-people-for-his-glory.md).
 
@@ -55,7 +55,7 @@ What never grows is how much the Father loves you, or how much you are His child
 | May | The road home | Children of the Father | November | Philippi | Home, church and nation |
 | June | Jerusalem | The Holy Spirit | December | The City | Endurance and hope |
 
-There are 366 pages, with one for 29 February. Days 7, 14, 21 and 28 of each month are full five-layer studies.
+The table is the first year: 366 pages, with one for 29 February. Days 7, 14, 21 and 28 of each month are full five-layer studies.
 
 ## The daily walk
 Every page takes the same path, until it becomes a culture (Deuteronomy 6:7):
@@ -78,12 +78,13 @@ Open this repo in Claude Code and type:
 You see the result first. When you approve it, it is saved and the menu updates.
 
 ## What is where
-- `devotionals/` the daily pages
+- `devotionals/2027/` the daily pages for 2027 (5787 to 5788), written month by month. A day not written yet opens the first year's page
+- `devotionals/01-january/` to `12-december/` the first year, always open from "Find a day"
 - `docs/app.webmanifest`, `docs/sw.js` make the site an app that opens without internet. The build writes the list of saved pages, `docs/files.js`
 - `studies/` word studies and claim checks. `studies/full/` holds Meditate, which is in NASB 1995. Its verses and words are in `docs/s/meditate.json`
 - `docs/archive.html` the Priest Archive: the studies and frameworks, locked with a code. Their text is in a private repo. `tools/archive.py` says how to rebuild it
 - `framework/` the vision and the frameworks
-- `docs/` the website. It is built from the pages, so edit the pages and not the HTML
+- `docs/` the website, copied from here to oluwaseyiashiru.com/followingjesus, its one public address. It is built from the pages, so edit the pages and not the HTML
 - `tools/scenery/` makes the land and the month pictures from open height measurements. The hills are drawn about twice their real height
 - `sources/` where the texts and quotes come from
 - `.claude/skills/following-jesus/` the skill, your language framework and the house rules

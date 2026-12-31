@@ -1,4 +1,4 @@
-"""The two journeys: twelve places in one day, and 366 days on one road."""
+"""The two journeys: twelve places in one day, and the days of this year on one road."""
 import math
 from calendar import month_name
 
@@ -35,6 +35,8 @@ YEAR = [
     ("Endurance and hope", "The City", "The glory of God did lighten it, and the Lamb is the light thereof.", "Revelation 21:23"),
 ]
 
+THEMES = {1: "Come and see"}  # 2027 walks another road past the same places. A month gets its line here when its days are written
+
 
 def day_list(esc):
     """Twelve pictures in a row, one day from sunset to evening. The verse is spoken above, when the road gets there."""
@@ -49,14 +51,14 @@ def road(t):
 
 
 def year_road(metas):
-    """366 lights on one road. The lists in year.html are the way in for keyboards and screen readers."""
+    """A light for each day of this year. A day not yet written for it opens the first year's page. The lists in year.html are the way in for keyboards and screen readers."""
     out = ""
     for i, (theme, place, verse, ref) in enumerate(YEAR):
-        days = [m["date"] for m in metas if m["date"].startswith(f"{i + 1:02}")]
+        days = [m["date"] for m in metas if m["date"][-5:].startswith(f"{i + 1:02}")]
         line = "M" + "L".join(f"{road(i + k / 20):.1f} {k * 5}" for k in range(21))
-        dots = "".join(f'<a href="d/{d}.html" tabindex="-1" data-k="{d}" title="{int(d[3:])} {month_name[i + 1]}" style="left:{road(i + (n + .5) / len(days)):.1f}%;top:{(n + .5) / len(days) * 100:.1f}%"></a>'
+        dots = "".join(f'<a href="d/{d}.html" tabindex="-1" data-k="{d}" title="{int(d[-2:])} {month_name[i + 1]}" style="left:{road(i + (n + .5) / len(days)):.1f}%;top:{(n + .5) / len(days) * 100:.1f}%"></a>'
                        for n, d in enumerate(days))
         out += (f'<section class="month{" back" if i % 2 else ""}"><img src="places/{i + 1:02}.webp" alt="" width="1600" height="1000" loading="lazy">'
                 f'<div class="on"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{line}"/></svg><div class="dots" aria-hidden="true">{dots}</div>'
-                f'<div class="what"><h3><a href="year.html#m{i + 1}">{month_name[i + 1]}</a></h3><p>{theme}</p><p class="at">{place}</p><p class="at"><q>{verse}</q> {ref}</p></div></div></section>')
+                f'<div class="what"><h3><a href="year.html#m{i + 1}">{month_name[i + 1]}</a></h3><p>{THEMES.get(i + 1, theme)}</p><p class="at">{place}</p><p class="at"><q>{verse}</q> {ref}</p></div></div></section>')
     return out
