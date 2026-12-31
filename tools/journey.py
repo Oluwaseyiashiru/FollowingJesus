@@ -35,7 +35,7 @@ YEAR = [
     ("Endurance and hope", "The City", "The glory of God did lighten it, and the Lamb is the light thereof.", "Revelation 21:23"),
 ]
 
-THEMES = {1: "Come and see", 2: "I will make you", 3: "Learn of me", 4: "Behold the Lamb", 5: "My Father, and your Father", 6: "Receive ye the Holy Ghost", 7: "Abide in me", 8: "I have called you friends", 9: "Return unto me"}  # 2027 walks another road past the same places. A month gets its line here when its days are written
+THEMES = {1: "Come and see", 2: "I will make you", 3: "Learn of me", 4: "Behold the Lamb", 5: "My Father, and your Father", 6: "Receive ye the Holy Ghost", 7: "Abide in me", 8: "I have called you friends", 9: "Return unto me", 10: "God with us"}  # 2027 walks another road past the same places. A month gets its line here when its days are written
 
 
 def day_list(esc):
