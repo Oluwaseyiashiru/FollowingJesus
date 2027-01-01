@@ -152,7 +152,7 @@ def retreat():
                  (("places/01", "Monday, 12 noon", "He calls", "Matthew 4:19"), ("hours/01", "Monday, 6 pm", "We hear", "John 10:27"),
                   ("hours/08", "Tuesday, 12 noon", "We stay", "John 15:4"), ("hours/10", "Tuesday, 6 pm", "We lay it down", "Luke 9:23"),
                   ("hours/11", "Wednesday, 12 noon", "We walk", "Galatians 5:25"), ("hours/12", "Wednesday, 6 pm", "We are sent", "John 20:21"))),
-                ("2027-01-27", "Monday 25 to Wednesday 27 January, online", "Christ also suffered for us, leaving us an example, that ye should follow his steps.", "1 Peter 2:21",
+                ("2027-01-27", "Monday 25 to Wednesday 27 January, online", "Christ also suffered for you, leaving you an example for you to follow in His steps.", "1 Peter 2:21",
                  (("places/05", "Monday, 12 noon", "He went first", "1 Peter 2:21-25"), ("hours/11", "Monday, 6 pm", "Loved before He worked", "Matthew 3:13-17"),
                   ("hours/06", "Tuesday, 12 noon", "The quiet step", "Mark 1:32-38"), ("hours/08", "Tuesday, 6 pm", "The low step", "John 13:1-17"),
                   ("hours/10", "Wednesday, 12 noon", "The step only He could take", "1 Peter 2:23-24"), ("places/07", "Wednesday, 6 pm", "He walks with us", "Luke 24:13-35"))))
