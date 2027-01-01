@@ -147,20 +147,27 @@ def retreat():
     """The monthly retreat, laid out as the home page is. retreat.js registers people for the first edition that is not over yet."""
     def field(i, label, kind, fill, more=""):
         return f'<p><label for="{i}">{label}</label><input id="{i}" name="{i}" type="{kind}" autocomplete="{fill}" maxlength="120" required{more}></p>'
-    six = (("places/01", "Monday, 12 noon", "He calls", "Matthew 4:19"), ("hours/01", "Monday, 6 pm", "We hear", "John 10:27"),
-           ("hours/08", "Tuesday, 12 noon", "We stay", "John 15:4"), ("hours/10", "Tuesday, 6 pm", "We lay it down", "Luke 9:23"),
-           ("hours/11", "Wednesday, 12 noon", "We walk", "Galatians 5:25"), ("hours/12", "Wednesday, 6 pm", "We are sent", "John 20:21"))
-    meetings = "".join(f'<li><img src="{p}.webp" alt="" loading="lazy"><span>{when}</span><b>{name}</b><small>{ref}</small></li>' for p, when, name, ref in six)
-    return f"""<section class="say in" id="say"><p class="w" id="which">Monday 28 to Wednesday 30 December, online</p>
-<h1>Three days with Jesus</h1>
-<p class="v">Follow me, and I will make you fishers of men.</p><p class="r">Matthew 4:19</p>
-<p><a class="go" href="#register">Register</a><span class="both">12 noon and 6 pm<br>Nigerian time</span></p></section>
-<section class="six wide" id="six"><h2>Six meetings on one road</h2>
+    # each edition's six meetings, keyed by its last day as in retreat.js. retreat.js shows the one for the first edition that is not over yet
+    programs = (("2026-12-30", "Monday 28 to Wednesday 30 December, online", "Follow me, and I will make you fishers of men.", "Matthew 4:19",
+                 (("places/01", "Monday, 12 noon", "He calls", "Matthew 4:19"), ("hours/01", "Monday, 6 pm", "We hear", "John 10:27"),
+                  ("hours/08", "Tuesday, 12 noon", "We stay", "John 15:4"), ("hours/10", "Tuesday, 6 pm", "We lay it down", "Luke 9:23"),
+                  ("hours/11", "Wednesday, 12 noon", "We walk", "Galatians 5:25"), ("hours/12", "Wednesday, 6 pm", "We are sent", "John 20:21"))),
+                ("2027-01-27", "Monday 25 to Wednesday 27 January, online", "Christ also suffered for us, leaving us an example, that ye should follow his steps.", "1 Peter 2:21",
+                 (("places/05", "Monday, 12 noon", "He went first", "1 Peter 2:21-25"), ("hours/11", "Monday, 6 pm", "Loved before He worked", "Matthew 3:13-17"),
+                  ("hours/06", "Tuesday, 12 noon", "The quiet step", "Mark 1:32-38"), ("hours/08", "Tuesday, 6 pm", "The low step", "John 13:1-17"),
+                  ("hours/10", "Wednesday, 12 noon", "The step only He could take", "1 Peter 2:23-24"), ("places/07", "Wednesday, 6 pm", "He walks with us", "Luke 24:13-35"))))
+    first = programs[0]
+    sixes = "\n".join(f'''<section class="six wide" data-day="{day}" data-which="{html.escape(which)}" data-v="{html.escape(v)}" data-r="{r}"{"" if day == first[0] else " hidden"}><h2>Six meetings on one road</h2>
 <p>Each one is a live voice chat in our WhatsApp group, with Oluwaseyi Ashiru.</p>
-<ol>{meetings}</ol></section>
+<ol>{"".join(f'<li><img src="{p}.webp" alt="" loading="lazy"><span>{when}</span><b>{name}</b><small>{ref}</small></li>' for p, when, name, ref in six)}</ol></section>''' for day, which, v, r, six in programs)
+    return f"""<section class="say in" id="say"><p class="w" id="which">{first[1]}</p>
+<h1>Three days with Jesus</h1>
+<p class="v" id="verse">{first[2]}</p><p class="r" id="ref">{first[3]}</p>
+<p><a class="go" href="#register">Register</a><span class="both">12 noon and 6 pm<br>Nigerian time</span></p></section>
+{sixes}
 <section class="ahead"><img src="places/12.webp" alt="" loading="lazy"><div class="wide"><h2>Then every month</h2>
-<ol><li><b>January</b><span>In His Steps, 25 to 27 January 2027</span><span>Online</span></li>
-<li><b>February</b><span>22 to 24 February 2027</span><span>Online</span></li>
+<ol><li data-day="2027-01-27"><b>January</b><span>In His Steps, 25 to 27 January 2027</span><span>Online</span></li>
+<li data-day="2027-02-24"><b>February</b><span>22 to 24 February 2027</span><span>Online</span></li>
 <li><b>March</b><span>A camp with fasting, in person</span><span>Place and dates soon</span></li></ol></div></section>
 <section class="join wide" id="register"><div><h2>Register</h2><p id="for"></p></div>
 <div><form id="reg" action="{REGISTER}" method="post"><input type="hidden" name="edition">
