@@ -13,7 +13,7 @@ if (mine) {
   document.getElementById("verse").textContent = mine.dataset.v;
   document.getElementById("ref").textContent = mine.dataset.r;
 } else document.getElementById("which").textContent = next ? next[1] : "Every month"; // no meetings written yet for this edition
-// "Then every month" lists only the editions after the next one
+// "Mark your calendar" lists only the editions after the next one
 document.querySelectorAll(".ahead li[data-day]").forEach((li) => li.hidden = !next || li.dataset.day <= next[0]);
 form.addEventListener("submit", async (e) => {
   e.preventDefault();

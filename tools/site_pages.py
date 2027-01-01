@@ -165,7 +165,7 @@ def retreat():
 <p class="v" id="verse">{first[2]}</p><p class="r" id="ref">{first[3]}</p>
 <p><a class="go" href="#register">Register</a><span class="both">12 noon and 6 pm<br>Nigerian time</span></p></section>
 {sixes}
-<section class="ahead"><img src="places/12.webp" alt="" loading="lazy"><div class="wide"><h2>Then every month</h2>
+<section class="ahead"><img src="places/12.webp" alt="" loading="lazy"><div class="wide"><h2>Mark your calendar</h2>
 <ol><li data-day="2027-01-27"><b>January</b><span>In His Steps, 25 to 27 January 2027</span><span>Online</span></li>
 <li data-day="2027-02-24"><b>February</b><span>22 to 24 February 2027</span><span>Online</span></li>
 <li><b>March</b><span>A camp with fasting, in person</span><span>Place and dates soon</span></li></ol></div></section>
